@@ -1,4 +1,10 @@
 {
-    "workbench.colorCustomizations": {},
-    "editor.tokenColorCustomizations": {}
+  "workbench.colorCustomizations": {},
+  "editor.tokenColorCustomizations": {},
+  "claudeCode.environmentVariables": [
+    {
+      "name": "ENABLE_CLAUDEAI_MCP_SERVERS",
+      "value": "false"
+    }
+  ]
 }

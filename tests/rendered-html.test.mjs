@@ -30,6 +30,6 @@ test("renders published Project Journey metadata", async () => {
     /^text\/html\b/i,
   );
   const html = await response.text();
-  assert.match(html, /<title>Patrick(?:&#x27;|&apos;|')s Project Journey<\/title>/i);
+  assert.match(html, /<title>NeuroDevergents \| Idéer skal mærkes<\/title>/);
   assert.doesNotMatch(html, developmentPreviewMeta);
 });

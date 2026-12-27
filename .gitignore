@@ -46,13 +46,26 @@ next-env.d.ts
 
 # TypeScript incremental build cache
 tsconfig.tsbuildinfo
-.sema/
 
-# Sema MCP: machine-specific absolute paths (command + --project root)
-.codex/config.toml
-.continue/mcpServers/sema.yaml
-
-# Local review/build state
+# Workflow (fra website-templaten)
+.impeccable/questions/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/live/
+/.agents/skills/impeccable/scripts/bin/
+/.audit-tools/
+/.private-ops/
+.dev.vars*
+/assets-src/
+qa/**/foer/
+qa/**/efter/
+qa/**/browser/
+qa/**/motion/
+__pycache__/
 .vite-review/
 .sites-runtime/
 review-dist/
+qa/browser-check/
+qa/02-film/kontrol/
+qa/02-film/midte/
+qa/01-synlige-fejl/foer-efter.html

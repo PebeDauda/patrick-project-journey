@@ -1,6 +1,7 @@
 import type {StructureResolver} from 'sanity/structure'
 import {ColorWheelIcon} from '@sanity/icons/ColorWheel'
 import {DocumentTextIcon} from '@sanity/icons/DocumentText'
+import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
 import {RocketIcon} from '@sanity/icons/Rocket'
 
 /**
@@ -66,4 +67,6 @@ export const structure: StructureResolver = (S) =>
               S.initialValueTemplateItem('project-by-locale', {locale: 'en'}),
             ]),
         ),
+      S.divider(),
+      S.documentTypeListItem('website').title('Hjemmesider').icon(EarthGlobeIcon),
     ])

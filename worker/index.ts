@@ -25,6 +25,23 @@ interface ExecutionContext {
 // dangerouslyAllowSVG: true in next.config.js and uncomment below:
 // const imageConfig: ImageConfig = { dangerouslyAllowSVG: true };
 
+// Sanity Studio viser siden i en ramme (Presentation), så netop de adresser må
+// indlejre den. X-Frame-Options kan ikke udtrykke det og udelades derfor.
+const SECURITY_HEADERS: Record<string, string> = {
+  "Content-Security-Policy":
+    "frame-ancestors 'self' http://localhost:3333 https://patrick-project-journey.sanity.studio https://www.sanity.io; object-src 'none'; base-uri 'self'; form-action 'self'",
+  "Strict-Transport-Security": "max-age=31536000",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+};
+
+function withSecurityHeaders(response: Response): Response {
+  const secured = new Response(response.body, response);
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) secured.headers.set(name, value);
+  return secured;
+}
+
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
@@ -40,7 +57,7 @@ const worker = {
       }, allowedWidths);
     }
 
-    return handler.fetch(request, env, ctx);
+    return withSecurityHeaders(await handler.fetch(request, env, ctx));
   },
 };
 

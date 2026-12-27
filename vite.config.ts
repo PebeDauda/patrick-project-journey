@@ -44,7 +44,6 @@ export default defineConfig(async () => {
   const { cloudflare } = await import("@cloudflare/vite-plugin");
 
   return {
-    cacheDir: ".vite-review",
     // `next-sanity/live/client-components` indlæses dovent via `next/dynamic`
     // inde i <SanityLive />, så Vites cold-start-scanner finder den ikke. Uden
     // dette optimeres den først midt i den første render ("new dependencies

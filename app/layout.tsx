@@ -3,6 +3,7 @@ import "./globals.css";
 import "./experience.css";
 import "./kinetic.css";
 import "./launch.css";
+import "./film/film.css";
 import { draftMode } from "next/headers";
 import { VisualEditing } from "next-sanity/visual-editing";
 
@@ -14,13 +15,16 @@ import {
 import { SanityLive, sanityFetch } from "./sanity/live";
 import { designSettingsQuery } from "./sanity/queries";
 
+const title = "NeuroDevergents | Idéer skal mærkes";
+const description = "Et levende univers af projekter, mennesker og forbindelser. Patrick Bennett viser arbejdet bag NeuroDevergents, fra første spørgsmål til færdig løsning.";
+
 export const metadata: Metadata = {
-  title: "Patrick's Project Journey",
-  description: "Et levende overblik over Patricks projekter, processen og den langsigtede retning.",
-  icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
-  },
+  metadataBase: new URL("https://patrick-project-journey.patrickbennett.chatgpt.site"),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", url: "/", siteName: "NeuroDevergents", title, description, locale: "da_DK", images: [{ url: "/assets/deling.jpg", width: 1200, height: 630, alt: "NeuroDevergents: Idéer skal mærkes." }] },
+  twitter: { card: "summary_large_image" },
 };
 
 async function loadDesignSettings() {
@@ -50,8 +54,11 @@ export default async function RootLayout({
   const {palette, fontPairing} = await loadDesignSettings();
 
   return (
-    <html lang="da" data-palette={palette} data-font={fontPairing}>
+    <html lang="da" data-theme="dark" data-palette={palette} data-font={fontPairing}>
       <body className="antialiased">
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/favicon.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         {children}
         {/* Holder indhold hentet med sanityFetch opdateret uden genindlæsning. */}
         <SanityLive />

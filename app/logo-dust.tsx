@@ -24,14 +24,14 @@ export default function LogoDust({elapsed,active,reduced}:{elapsed:RefObject<num
   const ro=new ResizeObserver(()=>{if(image.naturalWidth)prepare()});ro.observe(el);
   image.src="/assets/neurodevergents.png";image.decode().then(()=>{if(alive)prepare()}).catch(()=>{el.dataset.fallback="true"});
   const draw=(now:number)=>{frame=requestAnimationFrame(draw);if(!ready||document.hidden||now-last<30)return;last=now;
-   const ms=reduced?3000:elapsed.current;if(ms<2050)return;ctx!.clearRect(0,0,w,h);
-   const fadeIn=reduced?1:Math.min(1,Math.max(0,(ms-2050)/450));ctx!.globalAlpha=fadeIn;
-   const dust=reduced?-1:(ms-3650)/1000;
+   const ms=reduced?3000:elapsed.current;if(ms<1500)return;ctx!.clearRect(0,0,w,h);
+   const fadeIn=reduced?1:Math.min(1,Math.max(0,(ms-1500)/450));ctx!.globalAlpha=fadeIn;
+   const dust=reduced?-1:(ms-2600)/1000;
    if(dust<=0){ctx!.drawImage(image,left,top,lw,lh);el.dataset.state="intact";return}
    // An organic erosion front frees real pixels; the un-eroded area stays exact.
    el.dataset.state=dust<1.12?"dissolving":"dust";
    ctx!.save();ctx!.beginPath();for(let y=0;y<=lh+4;y+=4){const front=Math.max(0,Math.min(lw,(dust/1.08+edge(y))*lw));if(y===0)ctx!.moveTo(left+front,top);else ctx!.lineTo(left+front,top+y)}ctx!.lineTo(left+lw,top+lh+4);ctx!.lineTo(left+lw,top);ctx!.closePath();ctx!.clip();ctx!.drawImage(image,left,top,lw,lh);ctx!.restore();
-   const endFade=Math.min(1,Math.max(0,(6250-ms)/550));
+   const endFade=Math.min(1,Math.max(0,(5080-ms)/550));
    for(const grain of grains){const age=dust-grain.release;if(age<0||age>1.9)continue;const life=Math.max(0,1-age/1.9),flow=Math.pow(age,1.23),bend=Math.sin(age*4.2+grain.phase)-Math.sin(grain.phase);const x=left+grain.x+flow*(120+grain.depth*180)+bend*30*age,y=top+grain.y-flow*(65+grain.depth*90)+Math.cos(age*3+grain.phase)*age*55;
     const radius=grain.r*(.9+grain.depth*.25)*Math.max(.18,life);ctx!.globalAlpha=fadeIn*endFade*Math.min(1,life*1.8);ctx!.fillStyle=grain.color;ctx!.beginPath();ctx!.arc(x,y,radius,0,Math.PI*2);ctx!.fill();
    }

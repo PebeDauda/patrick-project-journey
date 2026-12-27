@@ -8,6 +8,11 @@ export const projectsQuery = defineQuery(`*[_type == "project"] | order(index as
   "accent": accentColor, summary, now, next, destination, milestones
 }`)
 
+export const websitesQuery = defineQuery(`*[_type == "website"] | order(index asc){
+  locale, "id": siteId, index, name, state, url, text, next, "link": linkLabel,
+  "screenshots": screenshots[].asset->url
+}`)
+
 export const pageContentQuery = defineQuery(`*[_type == "pageContent"]{
   locale,
   control, heroA, heroB, heroEm, intro,

@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Tredjeparts-skills og færdigbygget Studio er ikke projektets egen kode.
+    ".agents/**",
+    ".claude/**",
+    "studio/dist/**",
   ]),
 ]);
 
