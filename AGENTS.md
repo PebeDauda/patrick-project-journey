@@ -1,7 +1,7 @@
 # Project Journey · projektregler
 
 ## Projektets egne regler (vinder over resten af filen)
-- **Den rigtige version er version 4 og frem** (chatgpt.site, grenen `neurodevergents-film`). August-versionen er forældet. Hold altid koden op mod den udgivne side, før en ny pakke startes.
+- **Den rigtige version er version 4 og frem**, grenen `neurodevergents-film`, udgivet på https://patrick-project-journey.ppbb94.workers.dev. Der må kun være én version. August-versionen og chatgpt.site er forældede. Hold altid koden op mod den udgivne side, før en ny pakke startes. Udgivelse: se «Udgivelse» i `NOW.md`.
 - Læs `NOW.md`, og kontrollér derefter Git-status. Arbejd kun på den opgave og til det stop, der står i `NOW.md`.
 - Læs ikke hele README, `PROJECT_MEMORY.md`, idébanken eller `docs/ASSISTANT_REFERENCE.md`, medmindre opgaven kræver det.
 - Bevar tilgængelighed, responsiv adfærd, DK/EN, mørk tilstand, begge paletter og hostingstrukturen (vinext, Cloudflare Workers, `.openai/hosting.json`).

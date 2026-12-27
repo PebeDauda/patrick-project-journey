@@ -14,6 +14,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "patrick-project-journey",
   "main": "dist/server/index.js",
+  // Kun én offentlig version: gamle prøvelinks er lukket.
+  "workers_dev": true,
+  "preview_urls": false,
   "compatibility_date": "2026-08-18",
   "compatibility_flags": ["nodejs_compat"],
 

@@ -19,7 +19,7 @@ const title = "NeuroDevergents | Idéer skal mærkes";
 const description = "Et levende univers af projekter, mennesker og forbindelser. Patrick Bennett viser arbejdet bag NeuroDevergents, fra første spørgsmål til færdig løsning.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://patrick-project-journey.patrickbennett.chatgpt.site"),
+  metadataBase: new URL("https://patrick-project-journey.ppbb94.workers.dev"),
   title,
   description,
   alternates: { canonical: "/" },

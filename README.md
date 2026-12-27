@@ -2,6 +2,8 @@
 
 ## Aktuel preview · 30. oktober 2026
 
+**Aktuel side (27.12.2026):** https://patrick-project-journey.ppbb94.workers.dev, fra grenen `neurodevergents-film`. Se `NOW.md`. Resten af filen er historik.
+
 Denne gren (`preview/project-journey-redesign`) gemmer den nye Project Journey-version. Den er offentligt hostet på [Project Journey](https://patrick-project-journey.patrickbennett.chatgpt.site), uafhængigt af en lokal computer. GitHub-grenen `main` og den separate Workers-adresse er ikke ændret.
 
 ### Projektstatus
