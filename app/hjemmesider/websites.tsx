@@ -26,8 +26,8 @@ export type Website = {
 };
 
 const copy = {
-  da: { titleA: "Hjemmesider,", titleB: "jeg bygger.", intro: "Her er de færdige hjemmesider og dem, der er på vej.", live: "Live", building: "Under opbygning", next: "Næste skridt", shot: "Skærmbillede af", bench: "På værkstedet", benchText: "Mine andre projekter: apps og værktøjer. Tryk på et navn med pil for at læse mere.", back: "Tilbage til rejsen", list: "Hjemmesider" },
-  en: { titleA: "Websites", titleB: "I build.", intro: "Here are the finished websites and the ones on their way.", live: "Live", building: "In progress", next: "Next step", shot: "Screenshot of", bench: "In the workshop", benchText: "My other projects: apps and tools. Choose a name with an arrow to read more.", back: "Back to the journey", list: "Websites" },
+  da: { titleA: "Hjemmesider,", titleB: "jeg bygger.", intro: "Hver side begyndte som en historie, nogen ville fortælle. Nogle er ude i verden. Andre er midt i første kapitel.", live: "Live", building: "Under opbygning", next: "Næste skridt", shot: "Skærmbillede af", bench: "På værkstedet", benchText: "Mine andre projekter: apps og værktøjer. Tryk på et navn med pil for at læse mere.", back: "Tilbage til rejsen", list: "Hjemmesider" },
+  en: { titleA: "Websites", titleB: "I build.", intro: "Every site began as a story someone wanted to tell. Some are out in the world. Others are still in their first chapter.", live: "Live", building: "In progress", next: "Next step", shot: "Screenshot of", bench: "In the workshop", benchText: "My other projects: apps and tools. Choose a name with an arrow to read more.", back: "Back to the journey", list: "Websites" },
 };
 
 const workshop: Record<Locale, [string, string, string, string?][]> = {
