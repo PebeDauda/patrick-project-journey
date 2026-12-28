@@ -1,13 +1,14 @@
 # Project Journey · status
 
-**Næste handling:** Gennemgå og ret PageSpeed-rapporten fra 29.12.2026 kl. 00.09: mobil 56 (blokeringstid 28 sekunder, Googles maskine har intet grafikkort), computerrapporten gik i stå med DEADLINE_EXCEEDED. Resten er 100, 96 og 100.
+**Næste handling:** Patrick kører en ny PageSpeed-rapport på https://neurodevergents.pages.dev. Sammenlign med 29.12. kl. 00.09 (mobil 56, blokeringstid 28 sekunder, computerrapporten gik i stå). Er mobil stadig lav, så find de tunge flader (slør, masker, korn), som tegnes uden grafikkort.
 
 **Derefter:** Når Patricks nye portfolio er udgivet (en anden agent arbejder på den), gennemgås den, og Portfolio opdateres her: tekst, billeder og filmklip i `content/websites.json` og `public/assets/sider/` (`scripts/sidebilleder.mjs` og `scripts/sidefilm.mjs`). Kontrollér først, at https://patrick-bennett-portfolio.ppbb94.workers.dev er skiftet.
 
 ## Senest, natten til 29.12.2026 (udgivet, kontrolleret og på GitHub til og med 3737119)
 - **Salgstalen** er én fortælling uden eksempler på arbejde og fylder præcis én skærm på computer med kontakt i bunden (`--h` i `film.css`). De fire grunde handler om flere besøg og kunder, uden tal og garantier.
 - **Hjemmesider:** hel skærm inden for kanten, topbjælke i scenens farve, ny intro, og Patricks rækkefølge fra `content/websites.json`.
-- **SiteOne-rapporten 29.12. kl. 00.09:** 0 døde links og 0 omdirigeringer, sikkerhedshoveder på plads. Intet alvorligt. Små ting: beskrivelsen af `/hjemmesider` har gammel rækkefølge, 404-siden er ren tekst, og `robots.txt` er Cloudflares standard uden henvisning til `sitemap.xml`.
+- **SiteOne-rapporten 29.12. kl. 00.09:** intet alvorligt. De tre små ting er rettet og udgivet: egen 404-side, `robots.txt` med sitemap, rækkefølgen i beskrivelsen af `/hjemmesider`.
+- **PageSpeed-rettelser (udgivet, Worker 31acbc25):** 3D kun med grafikkort, spurgt i en baggrundstråd. Uden grafikkort vises stilbilleder. Logobåndet er AVIF (3,5 til 0,94 MB). Målt lokalt uden grafikkort, før og efter: computer 60 og 62, mobil 52 og 57, vægt 5,7 og 2,1 til 2,3 MB, øvrige kategorier 100. Blokeringstiden er stadig høj lokalt (3 og 9,7 sekunder), men sporet viser intet langt stop i sidens egen kode.
 
 ## Tidligere 28.12.2026 (udgivet og kontrolleret)
 - **Bunden:** bio, logo og salgstale er én sektion (`app/film/pitch.tsx`). Teksten er skrevet med skillen `copywriting` og handler om AI, hastighed og filmiske sider. Intet fra portfolioen må bruges.
