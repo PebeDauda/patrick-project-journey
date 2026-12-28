@@ -5,31 +5,30 @@ import type { Locale } from "../types";
 import IdeaFlow from "./idea-flow";
 
 // Skrevet med skillen «copywriting». Alle påstande står i .agents/product-marketing.md med kilde. Tilføj aldrig tal uden bevis.
-const inkArt = "https://inkandart.dk/", teamNord = "https://teamnord-demo.pages.dev";
 const text = {
   da: {
     title: "Du har idéen.", words: ["Jeg tegner den.", "Jeg bygger den.", "Jeg udgiver den."],
     intro: "Jeg bygger med AI. Derfor er der kort vej, fra du fortæller mig en idé, til du kan se den bevæge sig på en skærm.",
-    proof: "AI tager det tunge arbejde. Jeg finder historien, former den og bliver ved, til den føles rigtig.",
+    proof: "AI tager det tunge arbejde. Jeg finder historien, og du prøver siden, før den går i luften.",
     why: "Hvorfor vælge mig?",
     reasons: [
-      { name: "Fra idé til app på en eftermiddag", line: "Lidt i tre begyndte jeg på en app til min smartring. Et par minutter over fire lå den første udgave på min telefon.", href: "/projekter", link: "Se NEURO Ring" },
-      { name: "Din historie som film", line: "Jeg bygger sider, der fortæller. Hos Team Nord følger film og tegninger med, når du scroller, og selv en nedrivning får en begyndelse og en slutning.", href: teamNord, link: "Se demoen" },
-      { name: "Flot, og til at bruge", line: "Ink & Art i Larsbjørnsstræde har fået onlinebooking, priser, artister og deres egen butikskalender. Siden er i brug, så du kan selv prøve den.", href: inkArt, link: "Prøv Ink & Art" },
-      { name: "Prøv den, før den går i luften", line: "Du får en prototype, du kan klikke rundt i. Først når du har sagt god for den, bliver den udgivet." },
+      { name: "Hurtigt i gang", line: "Med AI er vejen kort fra idé til færdig side. Så kan kunderne møde din idé, mens den stadig er ny." },
+      { name: "Flere besøg", line: "Siden åbner hurtigt, også på mobilen, og er bygget, så Google forstår, hvad du laver. Det gør dig lettere at finde." },
+      { name: "Flere, der bliver", line: "En historie, der bevæger sig, giver folk lyst til at scrolle videre. Undervejs lærer de dig at kende." },
+      { name: "Flere kunder", line: "Der er altid kort vej til at købe, booke eller skrive. Når siden er i luften, ser vi på, hvad der virker, og gør den bedre." },
     ],
     act: "Fortæl mig om din idé",
   },
   en: {
     title: "You have the idea.", words: ["I design it.", "I build it.", "I launch it."],
     intro: "I build with AI. That makes it a short trip from telling me an idea to seeing it move on a screen.",
-    proof: "AI does the heavy lifting. I find the story, shape it and keep going until it feels right.",
+    proof: "AI does the heavy lifting. I find the story, and you try the site before it goes live.",
     why: "Why choose me?",
     reasons: [
-      { name: "From idea to app in an afternoon", line: "Just before three I started on an app for my smart ring. A few minutes past four, the first version was on my phone.", href: "/projekter", link: "See NEURO Ring" },
-      { name: "Your story as a film", line: "I build sites that tell stories. For Team Nord, film and drawings move along as you scroll, and even a demolition gets a beginning and an end.", href: teamNord, link: "See the demo" },
-      { name: "Beautiful, and made to be used", line: "Ink & Art in Copenhagen now has online booking, prices, artists and its own studio calendar. The site is in use, so you can try it yourself.", href: inkArt, link: "Try Ink & Art" },
-      { name: "Try it before it goes live", line: "You get a prototype you can click through. It is published once you have approved it." },
+      { name: "Off to a fast start", line: "With AI it is a short trip from idea to finished site. Customers get to meet your idea while it is still new." },
+      { name: "More visits", line: "The site opens fast, on phones too, and is built so Google understands what you do. That makes you easier to find." },
+      { name: "More who stay", line: "A story that moves makes people want to keep scrolling. Along the way they get to know you." },
+      { name: "More customers", line: "Buying, booking or writing is always close at hand. Once the site is live, we look at what works and make it better." },
     ],
     act: "Tell me about your idea",
   },
@@ -45,7 +44,7 @@ export default function Pitch({ locale }: { locale: Locale }) {
       <div className="pitch-story"><p>{t.intro}</p><p>{t.proof}</p></div>
     </div>
     <div className="pitch-why"><h3>{t.why}</h3>
-      <ul>{t.reasons.map(({ name, line, href, link }) => <li key={name}><h4>{name}</h4><p>{line}</p>{href && <a href={href} {...(href.startsWith("/") ? {} : { target: "_blank", rel: "noreferrer" })}>{link}</a>}</li>)}</ul>
+      <ul>{t.reasons.map(({ name, line }) => <li key={name}><h4>{name}</h4><p>{line}</p></li>)}</ul>
     </div>
     <a className="footer-type pitch-act" href={mailTo(locale, "project")}><span>{t.act}</span><Arrow /></a>
   </section>;
