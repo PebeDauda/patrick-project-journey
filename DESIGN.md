@@ -44,3 +44,6 @@ Hjernen er Patricks eksisterende illustration, gjort skarp uden at ændre motive
 - Portfolio er en hjemmeside og må ikke stå under Projekter (Patrick).
 - «Sådan bliver en idé» bruger NEURO Ring, WOBS og hjemmesiderne (Team Nord og Ink & Art på én delt skærm, Ink & Art på telefonen). Billederne laves med `node scripts/processbilleder.mjs`.
 - Introen viser hverken projektnavne øverst eller logo: «den fremgår nok på hjemmesiden». Den varer 3,8 sekunder.
+- Logobåndet viser kun WOBS, NEURO, NEURO Ring og PatrickOS. NEURO Ring er en 3D-ring, der drejer, med NEURO-logoet rundt om (Patricks idé). Laves med `node scripts/neuro-ring.mjs`. Website-templates er fjernet fra båndet.
+- Hjernen ved «Forbindelser» styres kun af ordet i overskriften, aldrig af scroll (Patrick 28.12.2026). Sektionen er én skærm høj. De løse folder bruger samme relief og lys (`reliefLight`) som den hele hjerne, ellers ses et hop fra fladt til 3D.
+- Projekternes udkast står stille øverst i kortet og følger aldrig med ned over status. «Se status» får ingen boks, tastaturfokus vises som en tykkere streg (Patrick 28.12.2026).

@@ -11,7 +11,6 @@ import {MAIL,mailTo} from "./kontakt";
 import KineticNavigation from "./kinetic-navigation";
 import {AboutPatrick,Arrow,NeuralExperience} from "./journey-experience";
 import type {Locale,Project} from "./types";
-import {projectOrder} from "./project-list";
 
 // Hvert kapitels lys. De ligger oven på hinanden bag siden og glider over i det næste.
 const lights=[
@@ -25,13 +24,12 @@ const lights=[
  {target:"#slut",glow:"radial-gradient(ellipse 80% 60% at 50% 100%,#54294c 0,transparent 80%)"},
 ];
 
-// Kun projekter. Hjemmesiderne har deres egen fane.
+// Kun projekter. Hjemmesiderne har deres egen fane. Ringen drejer og laves med scripts/neuro-ring.mjs.
 const ribbon = [
   { id: "wobs", name: "WOBS", width: 338, height: 83 },
   { id: "neuro", name: "NEURO", width: 817, height: 260 },
-  { id: "neuro-ring", name: "NEURO Ring" },
+  { id: "neuro-ring", name: "NEURO Ring", width: 340, height: 251 },
   { id: "patrickos", name: "PatrickOS", width: 900, height: 223 },
-  { id: "templates", name: "Website-templates" },
 ];
 
 export default function Journey({projects}:{projects:Record<Locale,Project[]>}) {
@@ -45,8 +43,8 @@ export default function Journey({projects}:{projects:Record<Locale,Project[]>}) 
    <div>{[0,1,2,3,4,5].map(copy => (
      <div className="ribbon-group" key={copy} aria-hidden={copy > 0 || undefined}>
        {ribbon.map(({id,name,width,height}) => (
-         <a key={id} href={projectOrder.includes(id) ? `/projekter#${id}` : "/hjemmesider#vaerksted"} tabIndex={copy ? -1 : 0}>
-           {width ? <img src={`/assets/baand/${id}.webp`} alt={name} width={width} height={height}/> : <strong>{name}</strong>}
+         <a key={id} href={`/projekter#${id}`} tabIndex={copy ? -1 : 0}>
+           <picture>{id==="neuro-ring"&&<source media="(prefers-reduced-motion: reduce)" srcSet="/assets/baand/neuro-ring-stille.webp"/>}<img className={`mark-${id}`} src={`/assets/baand/${id}.webp`} alt={name} width={width} height={height}/></picture>
          </a>
        ))}
      </div>

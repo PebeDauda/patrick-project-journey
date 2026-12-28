@@ -3,15 +3,15 @@
 import * as THREE from "three";
 import { formGlsl, formLines } from "./former";
 import { LOGO_POSE, LOGO_SHARE, solidLogo } from "./logo3d";
-import { orbitLogo, reliefFragment, reliefMap, reliefVertex } from "./relief";
+import { orbitLogo, reliefFragment, reliefLight, reliefMap, reliefVertex } from "./relief";
 import folds from "./folder.json";
 import { beat, clamp, pinned, ramp } from "./tid";
 
 const FOV = 40;
-const STATES = 9; // 0 frit · 1 spørgsmål · 2 skitse · 3 rigtigt billede · 4 ring · 5 felt · 6 hjerne · 7 frit · 8 logo
-const JITTER = [16, 2.4, 0.9, 0, 5, 16, 0.8, 16, 0];
-const ALPHA = [0.42, 1, 0.95, 1, 0.75, 0.5, 1, 0.42, 1];
-const SHARE = [0.08, 1, 1, 1, 0.4, 0.22, 1, 0.08, 1]; // hvor stor en del af støvet der ses
+const STATES = 9; // 0 frit · 1 spørgsmål · 2 skitse · 3 rigtigt billede · 4 ring · 5, 6 og 7 frit · 8 logo
+const JITTER = [16, 2.4, 0.9, 0, 5, 16, 16, 16, 0];
+const ALPHA = [0.42, 1, 0.95, 1, 0.75, 0.42, 0.42, 0.42, 1];
+const SHARE = [0.08, 1, 1, 1, 0.4, 0.08, 0.08, 0.08, 1]; // hvor stor en del af støvet der ses
 const PALETTE = ["#edb2ba", "#d1808a", "#fff2df", "#e2a0ab", "#b783a6"].map((hex) => new THREE.Color(hex));
 
 const openUp = /* glsl */ `
@@ -96,7 +96,7 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
   const shared = { uSize: { value: 600 }, uSpread: { value: 0 }, uLeave: { value: 0 }, uTime: { value: 0 }, uAlpha: { value: 1 }, uDpr: { value: dpr }, uDepth: { value: 1000 }, uMorph: { value: 0 }, uForm: { value: new THREE.Vector3(1, 0, 0) } };
   const whole = new THREE.ShaderMaterial({
     transparent: true, depthTest: true, depthWrite: true,
-    uniforms: { ...shared, uMap: { value: null }, uRelief: { value: null }, uRise: { value: 0 }, uLight: { value: new THREE.Vector2(-0.5, 0.7) } },
+    uniforms: { ...shared, uMap: { value: null }, uRelief: { value: null }, uRise: { value: 1 }, uLight: { value: new THREE.Vector2(-0.5, 0.7) } },
     vertexShader: reliefVertex, fragmentShader: reliefFragment,
   });
   const base = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.992, small ? 130 : 220, small ? 130 : 220), whole);
@@ -104,8 +104,10 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
   brain.add(base);
 
   const plate = new THREE.InstancedBufferGeometry();
-  plate.setAttribute("position", new THREE.BufferAttribute(new Float32Array([0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0]), 3));
-  plate.setIndex([0, 2, 1, 0, 3, 2]);
+  // Et fint net pr. fold, så folderne buer præcis som den hele hjerne.
+  const grid = new THREE.PlaneGeometry(1, 1, small ? 20 : 32, small ? 20 : 32).translate(0.5, 0.5, 0);
+  plate.setAttribute("position", grid.getAttribute("position"));
+  plate.setIndex(grid.getIndex());
   const centers = folds.map(([x0, y0, x1, y1]) => new THREE.Vector2((x0 + x1) / 2 - 0.5, 0.5 - (y0 + y1) / 2));
   const seeds = folds.map((_, i) => new THREE.Vector3(random(i + 100), random(i + 200), random(i + 300)));
   plate.setAttribute("aBox", new THREE.InstancedBufferAttribute(new Float32Array(folds.flatMap((f) => f.slice(0, 4))), 4));
@@ -118,11 +120,11 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
   plate.instanceCount = folds.length;
   const pieces = new THREE.ShaderMaterial({
     side: THREE.DoubleSide, transparent: true, depthTest: false, depthWrite: false,
-    uniforms: { ...shared, uMap: { value: null } },
+    uniforms: { ...shared, uMap: { value: null }, uRelief: whole.uniforms.uRelief, uRise: whole.uniforms.uRise, uLight: whole.uniforms.uLight },
     vertexShader: /* glsl */ `
       attribute vec4 aBox, aArt, aBranch; attribute vec3 aRnd; attribute float aTurn;
-      uniform float uSize, uSpread, uLeave, uTime;
-      varying vec2 vUv; varying float vGlow;
+      uniform sampler2D uRelief; uniform float uSize, uSpread, uLeave, uTime, uRise;
+      varying vec2 vUv, vHome; varying float vGlow, vSpin;
       ${openUp}
       ${formGlsl}
       void main() {
@@ -130,7 +132,7 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
         vec2 local = (position.xy - .5) * vec2(aBox.z - aBox.x, aBox.w - aBox.y) * vec2(1., .992);
         float open = uSpread + uLeave;
         float a = (aRnd.x - .5) * open * 1.1 + sin(uTime * .5 + aRnd.z * 6.3) * .05 * min(open * 3., 1.);
-        float s = 1. + sin(uTime * 1.1 + aRnd.z * 6.3) * .006;
+        float s = 1. + sin(uTime * 1.1 + aRnd.z * 6.3) * .006 * min((open + uMorph) * 3., 1.);
         local = mat2(cos(a), sin(a), -sin(a), cos(a)) * local * s;
         vec3 p = openUp(c, aRnd, uSpread, uLeave, uSize);
         p.xy += vec2(sin(uTime * .6 + aRnd.x * 20.), cos(uTime * .5 + aRnd.y * 20.)) * uSize * .012 * min(open * 3., 1.);
@@ -140,16 +142,28 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
         float late = uForm.y > .5 ? aTurn / ${folds.length}. : uForm.z > .5 ? aBranch.y + .45 : aRnd.x;
         float m = smoothstep(late * .4, .6 + late * .4, uMorph), wide = aBox.z - aBox.x, tall = aBox.w - aBox.y, want;
         vec4 form = formAt(aTurn, ${folds.length}., aBranch, uTime, want);
-        float grown = mix(1., want / max(wide, tall), m), spin = (form.w + (tall > wide ? 1.5708 : 0.)) * m;
+        float grown = mix(1., want / max(wide, tall), smoothstep(0., .45, m)), spin = (form.w + (tall > wide ? 1.5708 : 0.)) * m;
         spin = mod(spin + 3.1416, 6.2832) - 3.1416;
         vec2 turned = mat2(cos(spin), sin(spin), -sin(spin), cos(spin)) * local * grown;
         vec3 flight = mix(p, form.xyz * uSize, m); flight.z += sin(m * 3.1416) * uSize * (.12 + aRnd.y * .2);
         p = mix(whole, flight + vec3(turned, 0.) * uSize, step(.0001, m));
+        vHome = vec2(mix(aBox.x, aBox.z, position.x), 1. - mix(aBox.w, aBox.y, position.y)); vSpin = spin + a;
+        vec2 h = texture2D(uRelief, vHome).rg;
+        p.z += mix(h.r * .34 + h.g * .055 - .12, h.g * .055 * grown, m) * uRise * uSize;
         vUv = vec2(mix(aArt.x, aArt.z, position.x), 1. - mix(aArt.w, aArt.y, position.y));
         vGlow = pow(max(0., sin(uTime * .7 + aRnd.z * 6.3)), 10.) * .5;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.);
       }`,
-    fragmentShader: `uniform sampler2D uMap; uniform float uAlpha, uLeave; varying vec2 vUv; uniform float uSpread, uMorph; varying float vGlow; void main(){ vec4 c = texture2D(uMap, vUv); gl_FragColor = vec4(c.rgb + vec3(.2, .11, .12) * vGlow, c.a * uAlpha * smoothstep(.004, .035, uSpread + uLeave + uMorph) * (1. - smoothstep(.18, .46, uLeave))); }`,
+    fragmentShader: /* glsl */ `
+      uniform sampler2D uMap; uniform float uAlpha, uLeave, uMorph; varying vec2 vUv, vHome; varying float vGlow, vSpin;
+      ${reliefLight}
+      void main() {
+        vec4 c = texture2D(uMap, vUv);
+        if (c.a < .01) discard;
+        float open = uLeave + uMorph;
+        vec3 lit = reliefLight(c.rgb, vHome, (vHome - .5) * vec2(1., .992), vSpin, 1. - smoothstep(0., .25, open));
+        gl_FragColor = vec4(lit + vec3(.2, .11, .12) * vGlow * min(open * 3., 1.), c.a * uAlpha * step(.0001, open) * (1. - smoothstep(.18, .46, uLeave)));
+      }`,
   });
   const parts = new THREE.Mesh(plate, pieces);
   parts.frustumCulled = false;
@@ -199,7 +213,7 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
   grains.setAttribute("position", new THREE.BufferAttribute(seedList, 3));
   const uniforms = {
     uSpots: { value: spotMap }, uTints: { value: tintMap }, uFrom: { value: 0 }, uTo: { value: 0 }, uMix: { value: 0 }, uTime: shared.uTime, uDpr: shared.uDpr, uDepth: shared.uDepth,
-    uShiftA: { value: new THREE.Vector2() }, uShiftB: { value: new THREE.Vector2() }, uLookA: { value: new THREE.Vector4() }, uLookB: { value: new THREE.Vector4() }, uSwirl: { value: 130 }, uFade: { value: 1 },
+    uShiftA: { value: new THREE.Vector2() }, uShiftB: { value: new THREE.Vector2() }, uLookA: { value: new THREE.Vector4() }, uLookB: { value: new THREE.Vector4() }, uSwirl: { value: 130 },
   };
   const dust = new THREE.Points(grains, new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3, transparent: true, depthTest: false, depthWrite: false, uniforms,
@@ -226,13 +240,13 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
         gl_Position = projectionMatrix * mv;
         if (seen <= 0.) gl_Position = vec4(9., 9., 9., 1.);
       }`,
-    fragmentShader: `precision highp float; uniform float uFade; in vec4 vTint; out vec4 color; void main(){ float r = length(gl_PointCoord - .5); color = vec4(vTint.rgb, vTint.a * uFade * smoothstep(.5, .34, r)); }`,
+    fragmentShader: `precision highp float; in vec4 vTint; out vec4 color; void main(){ float r = length(gl_PointCoord - .5); color = vec4(vTint.rgb, vTint.a * smoothstep(.5, .34, r)); }`,
   }));
   dust.frustumCulled = false;
   dust.renderOrder = -1;
   scene.add(dust);
 
-  let w = 1, h = 1, depth = 1000, alive = true, mindSize = 600;
+  let w = 1, h = 1, depth = 1000, alive = true;
   const art: Record<string, HTMLImageElement> = {};
   const grain = new Array<number>(STATES).fill(2);
 
@@ -257,8 +271,7 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
   };
   function shapes() {
     const loose = () => (i: number): [number, number, number] => { const z = -700 + random(i + 3) * 900, k = (depth - z) / depth; return [(random(i + 1) - 0.5) * w * 1.15 * k, (random(i + 2) - 0.5) * h * 1.15 * k, z]; };
-    [0, 7].forEach((s) => { fill(s, loose()); grain[s] = 2.4; });
-    fill(5, loose()); grain[5] = 2.6;
+    [0, 5, 6, 7].forEach((s) => { fill(s, loose()); grain[s] = 2.4; });
     const box = at.frame?.getBoundingClientRect();
     if (box?.width) {
       const { width: bw, height: bh } = box;
@@ -268,12 +281,6 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
       fill(4, (i) => { const a = random(i + 5) * 6.283, r = pin * (0.55 + (random(i + 6) ** 2) * 0.05); return [Math.cos(a) * r, Math.sin(a) * r * 0.34 + Math.cos(a) * r * 0.12, Math.sin(a) * -r * 0.5]; });
       grain[1] = grain[2] = small ? 2.2 : 2.6; grain[4] = 2.4;
       picture();
-    }
-    const mind = at.mind?.getBoundingClientRect();
-    if (mind?.width && art.brain) {
-      mindSize = Math.min(mind.width, mind.height);
-      drawn(6, mindSize, mindSize, (c) => c.drawImage(art.brain, 0, 0, mindSize, mindSize * 0.992), true);
-      grain[6] = Math.sqrt((mindSize * mindSize * 0.6) / COUNT) * 1.25;
     }
     const logo = at.logo?.getBoundingClientRect();
     if (logo?.width && art.logo) {
@@ -371,13 +378,8 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
       state = ramp(h - process.top, h * 0.15, h);
       if (process.top <= 0) { const b = beat(pinned(process, h)); state = 1 + b.step + b.morph; }
     }
-    let mindShown = 0;
-    if (vision && vision.top < h) {
-      state = 5 + ramp(h - vision.top, h * 0.05, h * 0.92);
-      const p = pinned(vision, h);
-      if (vision.top <= 0) state = 6 + ramp(p, 0.12, 0.45);
-      mindShown = vision.top <= h * 0.2 ? ramp(h * 0.2 - vision.top, 0, h * 0.2) : 0;
-    }
+    // Ved «Forbindelser» svæver støvet frit. Hjernen dér styres kun af ordet i overskriften, aldrig af scroll.
+    if (vision && vision.top < h) state = 7;
     // Mål selve billedet på hvert billede af filmen. Kornene skal ligge i ro på
     // billedets plan på begge sider af skiftet, også når man vender om.
     const closing = logo && logo.top < h * 1.05 && (!vision || vision.bottom < h * 0.4);
@@ -389,14 +391,11 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
     if (calm) state = Math.round(state);
     const from = Math.min(Math.floor(state), STATES - 1), to = Math.min(from + 1, STATES - 1);
     if (stage) for (let i = 1; i <= 4; i++) middle(stage, shift[i]);
-    if (mind) middle(mind, shift[6]);
     if (logo) middle(logo, shift[8]);
     uniforms.uFrom.value = from; uniforms.uTo.value = to; uniforms.uMix.value = state - from;
     uniforms.uShiftA.value.copy(shift[from]); uniforms.uShiftB.value.copy(shift[to]);
     uniforms.uLookA.value.set(JITTER[from], ALPHA[from], SHARE[from], grain[from]); uniforms.uLookB.value.set(JITTER[to], ALPHA[to], SHARE[to], grain[to]);
     uniforms.uSwirl.value = calm ? 0 : Math.min(w, h) * 0.16;
-    // Støvet slipper hjernens form, når den rigtige hjerne er tændt, og kommer først igen, når det svæver frit.
-    uniforms.uFade.value = closing ? 1 : Math.max(1 - ramp(mindShown, 0.3, 0.6), ramp(state, 6.75, 7));
     dust.visible = calm ? state === 1 || state === 2 : !assembled;
 
     // Hjernen: på forsiden åbner den sig, når man scroller videre. Senere samles den af støvet.
@@ -405,27 +404,22 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
     if (!box?.width) brain.visible = false;
     else {
       const size = Math.min(box.width, box.height), leave = front && !calm ? clamp((scrollY - h * 0.06) / (h * 0.95)) : 0;
-      const spread = front || calm ? 0 : ramp(pinned(vision!, h), 0.55, 1) * 0.17;
       middle(box, brain.position as unknown as THREE.Vector2);
       brain.position.z = 0;
       const drift = calm ? 0 : ramp(play, 0.6, 4);
       brain.rotation.set(drift * (py * 0.16 + Math.sin(play * 0.45) * 0.07), drift * (px * 0.26 + Math.sin(play * 0.32) * 0.2), drift * Math.sin(play * 0.23) * 0.025);
       shared.uSize.value = size * (front ? (small ? 0.84 : 0.9) : 1) * (1 + drift * Math.sin(play * 0.27) * 0.015);
-      // Relieffet lægger sig ned, lige før folderne slipper hinanden, så skiftet ikke ses.
-      whole.uniforms.uRise.value = 1 - ramp(spread + leave + morph, 0, 0.05);
       whole.uniforms.uLight.value.set(-0.5 + px * 1.4 + drift * Math.sin(play * 0.4) * 0.35, 0.7 - py);
       // Ordet i overskriften bestemmer formen. Hjernen samler sig altid, før den skifter.
-      const now = Number(at.vision?.querySelector<HTMLElement>("[data-index]")?.dataset.index ?? 0), seen = !front && mindShown > 0.98 && !calm;
+      const now = Number(at.vision?.querySelector<HTMLElement>("[data-index]")?.dataset.index ?? 0), middleY = box.top + box.height / 2, seen = !front && !calm && middleY > h * 0.15 && middleY < h * 0.95;
       if (!seen) wordAt = -1; else if (now !== word || wordAt < 0) { word = now; wordAt = play; }
-      const wish = seen && form === word && play - wordAt < 3.7 && play - wordAt > 0.25 && pinned(vision!, h) < 0.6;
+      const wish = seen && form === word && play - wordAt < 3.7 && play - wordAt > 0.25;
       if (!rest) morph = clamp(morph + (wish ? delta : -delta) / 1.25);
       if (calm || front) morph = 0;
-      // Folderne er hjemme, før hjernen glider over i støv. Ellers ses to hjerner oven i hinanden.
-      morph = Math.min(morph, ramp(mindShown, 0.6, 1));
       if (morph === 0 && word >= 0) { form = word; shared.uForm.value.set(+(form === 0), +(form === 1), +(form === 2)); }
       shared.uMorph.value = morph;
-      shared.uSpread.value = spread; shared.uLeave.value = leave;
-      shared.uAlpha.value = front || calm ? 1 : ramp(mindShown, 0, 0.6);
+      shared.uLeave.value = leave;
+      shared.uAlpha.value = 1;
       brain.visible = Boolean(art.brain) && leave < 1 && shared.uAlpha.value > 0.002 && box.bottom > -size && box.top < h + size;
     }
     // Logoet kredser roligt om hjernen. Det dvæler foran, hvor det kan læses, og glider hurtigere bagom.

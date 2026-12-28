@@ -43,7 +43,7 @@ body{background:#1d1020}
 /* Fastholdte scener */
 .living-index{transition:opacity .3s,visibility .3s}.living-index[data-chapter=process]{opacity:0;visibility:hidden}
 .process-film{height:620svh;position:relative}
-.vision-film{height:210svh;position:relative;margin-top:-30svh}
+.vision-film{height:100svh;position:relative;margin-top:-30svh}
 .film-pin{position:sticky;top:0;height:100svh;overflow:clip;padding:104px 160px 104px 6vw}
 .film-pin>h2{position:relative;z-index:3;margin:0;font-size:clamp(1.7rem,2.5vw,2.7rem);line-height:1.2;opacity:calc(1 - var(--gone,0))}
 .film-steps{position:absolute;z-index:3;left:6vw;top:0;bottom:0;width:min(29vw,500px);margin:0;padding:0;list-style:none;opacity:calc(1 - var(--gone,0))}
@@ -211,7 +211,7 @@ body{background:#1d1020}
  .film-anchor,.film-world{right:22px;width:calc(100vw - 44px);top:31svh}
  .film-phone{right:30px;top:31svh;width:21vw;border-width:3px;border-radius:14px;transform:translate3d(0,calc(-30% + (1 - var(--phone,0))*46%),90px) rotate(calc(5deg*var(--phone,0)))}
  .film-nav{left:22px;right:22px;bottom:16px}.film-nav button{flex-direction:column;align-items:flex-start;gap:0;font-size:.875rem;padding:8px 0;line-height:1.3}.film-nav span{font-size:.8125rem}
- .vision-film{height:190svh}.vision-pin{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-content:center;gap:12px;padding-block:120px 30px}.vision-pin .mind{height:100%}
+ .vision-pin{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-content:center;gap:12px;padding-block:120px 30px}.vision-pin .mind{height:100%}
  .v4 .vision-pin .neural-copy h2{font-size:2.2rem;margin-bottom:14px}
  .closing-logo{width:100%}
  .sites-top{padding:140px 22px 40px}
