@@ -28,7 +28,7 @@
 
 ## Færdigt lokalt 27.12.2026 ([ændringer og tilbagerulning](qa/03-version4/ROLLBACK.md))
 - **Forsiden:** hjernen fra den første version er tilbage som ægte relief (`app/film/relief.ts`), og NeuroDevergents-logoet kredser om den. Ingen skyder, ingen bundlinje. Derefter «Hjemmesidedesign» med fire ydelser og levende skærm (`app/film/design-section.tsx`).
-- **Hjemmesider:** strimlerne er filmklip af de rigtige sider (`scripts/sidefilm.mjs`, `app/film/klip.tsx`). Rækkefølgen er alfabetisk.
+- **Hjemmesider:** strimlerne er filmklip af de rigtige sider (`scripts/sidefilm.mjs`, `app/film/klip.tsx`). Rækkefølgen er Patricks egen (29.12.2026, se DESIGN.md).
 - **Pim & Pim** må ikke nævnes på siden (Patrick 27.12.). Logoet står altid i midten af toppen.
 - **Kontakt:** NeuroDevergents.studio@gmail.com i Hjemmesidedesign, menuen og bunden af begge sider (`app/kontakt.ts`).
 - Kopi fra før dagens sidste runde: `.private-ops/foer-codex-2026-12-27.tar.gz`.

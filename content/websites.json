@@ -1,8 +1,19 @@
 [
   {
     "locale": "da",
-    "id": "ink-art",
+    "id": "teamnord",
     "index": "01",
+    "name": "Team Nord",
+    "state": "building",
+    "url": "https://teamnord-demo.pages.dev",
+    "text": "Ny hjemmeside til et firma, der udlejer mandskab og udfører nedrivning på hele Sjælland. Bygget med film og tegninger, der følger scroll.",
+    "next": "Lancering på teamnord.net.",
+    "link": "Se demoen"
+  },
+  {
+    "locale": "da",
+    "id": "ink-art",
+    "index": "02",
     "name": "Ink & Art",
     "state": "live",
     "url": "https://inkandart.dk/",
@@ -11,20 +22,42 @@
     "link": "Åbn siden"
   },
   {
-    "locale": "en",
-    "id": "ink-art",
-    "index": "01",
-    "name": "Ink & Art",
+    "locale": "da",
+    "id": "wobs",
+    "index": "03",
+    "name": "WOBS",
+    "state": "building",
+    "url": "https://wobs-design-demo.patrickbennett.chatgpt.site/",
+    "text": "Designudkast til World of jobs: en guidet jobsøgning, der bygger på kandidatens egne, bekræftede erfaringer. Demoen bruger opdigtede eksempeldata.",
+    "next": "Afklare krav, privatliv og den rigtige kandidatoplevelse.",
+    "link": "Se demoen"
+  },
+  {
+    "locale": "da",
+    "id": "portfolio",
+    "index": "04",
+    "name": "Portfolio",
     "state": "live",
-    "url": "https://inkandart.dk/",
-    "text": "A website for the tattoo and piercing studio in Larsbjørnsstræde, Copenhagen. With online booking, artists, prices and its own studio calendar.",
-    "next": "Measure the effect of the search optimisation.",
-    "link": "Open the site"
+    "url": "https://patrick-bennett-portfolio.ppbb94.workers.dev",
+    "text": "Min portfolio med cases fra events, branding og kommercielle projekter. Findes på dansk og engelsk.",
+    "next": "Sikkerhedsgennemgang af siden.",
+    "link": "Åbn siden"
+  },
+  {
+    "locale": "da",
+    "id": "project-journey",
+    "index": "05",
+    "name": "Project Journey",
+    "state": "live",
+    "url": "/",
+    "text": "Siden, du er på nu. Den samler projekterne, processen og mennesket bag NeuroDevergents i én fortælling.",
+    "next": "Flere projekter, når de er klar til at blive vist.",
+    "link": "Se rejsen"
   },
   {
     "locale": "da",
     "id": "neuro",
-    "index": "02",
+    "index": "06",
     "name": "NEURO",
     "state": "building",
     "url": "https://neuro-patrick-preview.pages.dev",
@@ -34,74 +67,8 @@
   },
   {
     "locale": "en",
-    "id": "neuro",
-    "index": "02",
-    "name": "NEURO",
-    "state": "building",
-    "url": "https://neuro-patrick-preview.pages.dev",
-    "text": "The website for NEURO, an app with small steps and a community for everyday life with ADHD. The clickable prototype can be tried on the page.",
-    "next": "Finish testing the app on a real iPhone.",
-    "link": "See the draft"
-  },
-  {
-    "locale": "da",
-    "id": "portfolio",
-    "index": "03",
-    "name": "Portfolio",
-    "state": "live",
-    "url": "https://patrick-bennett-portfolio.ppbb94.workers.dev",
-    "text": "Min portfolio med cases fra events, branding og kommercielle projekter. Findes på dansk og engelsk.",
-    "next": "Sikkerhedsgennemgang af siden.",
-    "link": "Åbn siden"
-  },
-  {
-    "locale": "en",
-    "id": "portfolio",
-    "index": "03",
-    "name": "Portfolio",
-    "state": "live",
-    "url": "https://patrick-bennett-portfolio.ppbb94.workers.dev",
-    "text": "My portfolio, with cases from events, branding and commercial projects. Available in Danish and English.",
-    "next": "A security review of the site.",
-    "link": "Open the site"
-  },
-  {
-    "locale": "da",
-    "id": "project-journey",
-    "index": "04",
-    "name": "Project Journey",
-    "state": "live",
-    "url": "/",
-    "text": "Siden, du er på nu. Den samler projekterne, processen og mennesket bag NeuroDevergents i én fortælling.",
-    "next": "Flere projekter, når de er klar til at blive vist.",
-    "link": "Se rejsen"
-  },
-  {
-    "locale": "en",
-    "id": "project-journey",
-    "index": "04",
-    "name": "Project Journey",
-    "state": "live",
-    "url": "/",
-    "text": "The site you are on now. It brings together the projects, the process and the person behind NeuroDevergents in one story.",
-    "next": "More projects, once they are ready to be shown.",
-    "link": "See the journey"
-  },
-  {
-    "locale": "da",
     "id": "teamnord",
-    "index": "05",
-    "name": "Team Nord",
-    "state": "building",
-    "url": "https://teamnord-demo.pages.dev",
-    "text": "Ny hjemmeside til et firma, der udlejer mandskab og udfører nedrivning på hele Sjælland. Bygget med film og tegninger, der følger scroll.",
-    "next": "Lancering på teamnord.net.",
-    "link": "Se demoen"
-  },
-  {
-    "locale": "en",
-    "id": "teamnord",
-    "index": "05",
+    "index": "01",
     "name": "Team Nord",
     "state": "building",
     "url": "https://teamnord-demo.pages.dev",
@@ -110,25 +77,58 @@
     "link": "See the demo"
   },
   {
-    "locale": "da",
-    "id": "wobs",
-    "index": "06",
-    "name": "WOBS",
-    "state": "building",
-    "url": "https://wobs-design-demo.patrickbennett.chatgpt.site/",
-    "text": "Designudkast til World of jobs: en guidet jobsøgning, der bygger på kandidatens egne, bekræftede erfaringer. Demoen bruger opdigtede eksempeldata.",
-    "next": "Afklare krav, privatliv og den rigtige kandidatoplevelse.",
-    "link": "Se demoen"
+    "locale": "en",
+    "id": "ink-art",
+    "index": "02",
+    "name": "Ink & Art",
+    "state": "live",
+    "url": "https://inkandart.dk/",
+    "text": "A website for the tattoo and piercing studio in Larsbjørnsstræde, Copenhagen. With online booking, artists, prices and its own studio calendar.",
+    "next": "Measure the effect of the search optimisation.",
+    "link": "Open the site"
   },
   {
     "locale": "en",
     "id": "wobs",
-    "index": "06",
+    "index": "03",
     "name": "WOBS",
     "state": "building",
     "url": "https://wobs-design-demo.patrickbennett.chatgpt.site/",
     "text": "A design draft for World of jobs: a guided job search built on the candidate’s own, confirmed experience. The demo uses fictional sample data.",
     "next": "Settle requirements, privacy and the real candidate experience.",
     "link": "See the demo"
+  },
+  {
+    "locale": "en",
+    "id": "portfolio",
+    "index": "04",
+    "name": "Portfolio",
+    "state": "live",
+    "url": "https://patrick-bennett-portfolio.ppbb94.workers.dev",
+    "text": "My portfolio, with cases from events, branding and commercial projects. Available in Danish and English.",
+    "next": "A security review of the site.",
+    "link": "Open the site"
+  },
+  {
+    "locale": "en",
+    "id": "project-journey",
+    "index": "05",
+    "name": "Project Journey",
+    "state": "live",
+    "url": "/",
+    "text": "The site you are on now. It brings together the projects, the process and the person behind NeuroDevergents in one story.",
+    "next": "More projects, once they are ready to be shown.",
+    "link": "See the journey"
+  },
+  {
+    "locale": "en",
+    "id": "neuro",
+    "index": "06",
+    "name": "NEURO",
+    "state": "building",
+    "url": "https://neuro-patrick-preview.pages.dev",
+    "text": "The website for NEURO, an app with small steps and a community for everyday life with ADHD. The clickable prototype can be tried on the page.",
+    "next": "Finish testing the app on a real iPhone.",
+    "link": "See the draft"
   }
 ]

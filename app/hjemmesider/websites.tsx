@@ -71,12 +71,20 @@ function useFilmStrips(locale: Locale) {
     const draw = () => {
       frame = 0;
       let changed = false;
+      // Topbjælken får farven fra den scene, der står under den.
+      const under = scenes.find((scene) => { const box = scene.getBoundingClientRect(); return box.top <= innerHeight * 0.4 && box.bottom > innerHeight * 0.4; });
+      const [, middle, outer] = (under && lights[under.id]?.match(/#[0-9a-f]{6}/g)) || [];
+      ref.current?.style.setProperty("--bar-a", outer ?? "#1d1020");
+      ref.current?.style.setProperty("--bar-b", middle ?? "#2a1733");
       for (const scene of scenes) {
         const box = scene.getBoundingClientRect();
         if (box.bottom < -innerHeight || box.top > innerHeight * 2) continue;
         const progress = pinned(box, innerHeight);
-        scene.style.setProperty("--p", progress.toFixed(4));
         const count = scene.querySelector(".site-strip")?.childElementCount ?? 1;
+        // Hver side bliver stående, og skiftet sker blødt midt imellem to.
+        const step = progress * (count - 1), from = Math.floor(step);
+        const turn = Math.min(1, Math.max(0, (step - from - 0.25) / 0.5));
+        scene.style.setProperty("--p", count > 1 ? ((from + turn * turn * (3 - 2 * turn)) / (count - 1)).toFixed(4) : "0");
         const center = Math.round(progress * (count - 1));
         if (current[scene.id] !== center) {
           current[scene.id] = center;

@@ -20,6 +20,11 @@ body{background:#1d1020}
 /* Top */
 .v4 .kinetic-header{height:76px;grid-template-columns:auto 1fr auto;gap:28px;background:none;border:0;isolation:isolate}
 .v4 .kinetic-header::before{content:"";position:absolute;inset:0 0 -18px;z-index:-1;pointer-events:none;background:#1d1020f5;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);mask-image:linear-gradient(#000 calc(100% - 18px),transparent)}
+/* Scenerne har hver sin farve, så topbjælken tager scenens farve (sat i websites.tsx) i stedet for at slutte med en mørk kant. */
+@property --bar-a{syntax:"<color>";inherits:true;initial-value:#1d1020}
+@property --bar-b{syntax:"<color>";inherits:true;initial-value:#1d1020}
+.v4.sites{transition:--bar-a .7s,--bar-b .7s}
+.v4.sites .kinetic-header::before{bottom:-30px;opacity:.98;background:linear-gradient(90deg,var(--bar-a),var(--bar-b) 65%);mask-image:linear-gradient(#000 calc(100% - 48px),transparent)}
 .v4 .kinetic-header::after{bottom:auto;top:0;pointer-events:none}
 .site-back{display:flex;align-items:center;justify-self:start;min-height:44px;padding:0 14px;font-size:1rem;color:#d8c4d6;transition:color .2s}
 .site-back:hover{color:#fff7ee}
@@ -211,7 +216,7 @@ body{background:#1d1020}
 .sites-top .project-jump a{display:flex;align-items:center;min-height:46px;padding:8px 18px;border:1px solid #a27b92;border-radius:24px;font-size:1rem;transition:background-color .2s,color .2s}
 .sites-top .project-jump a:hover{background:#e2a0ab;color:#27142a}
 .site{height:300svh;scroll-margin-top:-100px!important}
-.site-frame{position:sticky;top:0;height:100svh;overflow:clip;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);align-items:center;gap:5vw;padding:80px 0 0 6vw}
+.site-frame{position:sticky;top:0;height:100svh;overflow:clip;display:grid;grid-template-columns:minmax(0,.54fr) minmax(0,1fr);align-items:center;gap:4vw;padding:80px 6vw 0}
 .site-text{position:relative;z-index:2}
 .v4 .site-text h2{font:600 clamp(3.2rem,6.6vw,7rem)/.95 Journey Display,sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:14px 0 20px}
 .v4 .site-text p{font-size:1.1875rem;line-height:1.65;max-width:42ch;margin:0 0 16px}
@@ -219,10 +224,10 @@ body{background:#1d1020}
 .site-state i{width:9px;height:9px;border-radius:50%;background:#e9b872}.site-state[data-state=live] i{background:#7fd6a4}
 .v4 .site-next{font-size:1.0625rem!important;opacity:.86}
 .site-link{display:inline-flex;align-items:center;gap:18px;min-height:50px;border-bottom:1px solid currentColor;font-size:1.0625rem;margin-top:8px}
-.site-window{overflow:clip;height:100svh;margin-top:-80px;perspective:1700px;position:relative;mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
-.site-strip{position:absolute;left:0;top:50%;width:104%;display:grid;gap:26px;transform:rotateY(-15deg) rotateX(7deg) rotateZ(2.5deg) translateY(calc(-50% / var(--shots) - var(--p,0) * (100% - 100% / var(--shots))));transform-origin:0 0;will-change:transform}
+/* Én hel skærm inden for sidens kant. Siderne glider inde i skærmen og bliver stående hver for sig (se useFilmStrips). */
+.site-window{overflow:clip;aspect-ratio:1.6;max-height:calc(100svh - 130px);min-width:0;position:relative;border-radius:18px;transform:perspective(1800px) rotateY(-11deg) rotateX(3deg);transform-origin:100% 50%;box-shadow:0 40px 90px #00000052}
+.site-strip{position:absolute;left:0;top:0;width:100%;transform:translateY(calc(var(--p,0)*(100%/var(--shots) - 100%)));will-change:transform}
 .klip{display:block;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover}
-.site-strip .klip{border-radius:16px;box-shadow:0 30px 70px #00000080}
 .workshop{display:grid;grid-template-columns:.7fr 1.3fr;gap:6vw;align-items:baseline;padding:18svh 6vw 10svh}
 .workshop h2{font-size:clamp(2.6rem,4.6vw,4.8rem);line-height:1.05;margin:0 0 20px}
 .workshop>div p{font-size:1.1875rem;color:#d8c4d6;max-width:36ch}
@@ -269,15 +274,14 @@ body{background:#1d1020}
  .v4 .vision-pin .neural-copy h2{font-size:2.2rem;margin-bottom:14px}
  .closing-logo{width:100%}
  .sites-top{padding:140px 22px 40px}
- .site-frame{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:18px;padding:92px 22px 0}
+ .site-frame{grid-template-columns:1fr;align-content:center;gap:30px;padding:72px 22px 16px}
  .v4 .site-text h2{font-size:3rem;margin:6px 0 10px}.v4 .site-text p{font-size:1rem;line-height:1.5;margin-bottom:8px}.v4 .site-state{margin:0!important}
- .site-window{height:100%;margin:0 -22px 0 0;mask-image:linear-gradient(transparent,#000 10%,#000 88%,transparent)}
+ .site-window{width:100%;align-self:start;border-radius:12px;transform:none}
  .workshop{padding:14svh 22px 6svh;gap:28px}.workshop li span{text-align:left}.workshop li{grid-template-columns:1fr;gap:8px;padding:20px 0}
 }
 @media(prefers-reduced-motion:reduce){
  .film-steps>li{transform:none;filter:none;transition:opacity .2s,visibility 0s .2s}
  .film-world{transform:scale(calc(1 - var(--wall,0)*.5))}.film-tile{transform:translate(calc(var(--x)*106%),calc(var(--y)*110%))}.film-scan{display:none}
- .site-strip{transform:translateY(calc(-50% / var(--shots) - var(--p,0) * (100% - 100% / var(--shots))))}
  ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
 
