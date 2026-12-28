@@ -6,7 +6,7 @@ import { websitesQuery } from "../sanity/queries";
 import Websites, { type Website } from "./websites";
 
 const title = "Hjemmesider, jeg bygger | NeuroDevergents";
-const description = "Hjemmesider bygget af Patrick Bennett og NeuroDevergents: Ink & Art, NEURO, Portfolio, Project Journey, Team Nord og WOBS.";
+const description = "Hjemmesider bygget af Patrick Bennett og NeuroDevergents: Team Nord, Ink & Art, WOBS, Portfolio, Project Journey og NEURO.";
 
 export const metadata: Metadata = {
   title,

@@ -46,7 +46,7 @@ export default function Journey({projects}:{projects:Record<Locale,Project[]>}) 
      <div className="ribbon-group" key={copy} aria-hidden={copy > 0 || undefined}>
        {ribbon.map(({id,name}) => (
          <a key={id} href={`/projekter#${id}`} tabIndex={copy ? -1 : 0}>
-           <picture><source media="(prefers-reduced-motion: reduce)" srcSet={`/assets/baand/${id}-stille.webp`}/><img src={`/assets/baand/${id}-3d.webp`} alt={name} width="340" height="251" loading="lazy" fetchPriority="low"/></picture>
+           <picture><source media="(prefers-reduced-motion: reduce)" srcSet={`/assets/baand/${id}-stille.webp`}/><source type="image/avif" srcSet={`/assets/baand/${id}-3d.avif`}/><img src={`/assets/baand/${id}-3d.webp`} alt={name} width="340" height="251" loading="lazy" fetchPriority="low"/></picture>
          </a>
        ))}
      </div>

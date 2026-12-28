@@ -5,6 +5,19 @@ import { presence } from "./tid";
 
 type Light = { target: string; glow: string };
 
+/** Uden grafikkort skal processoren tegne 3D-scenen, og så hakker hele siden. Dér bliver det skarpe stilbillede stående. */
+function canPlay() {
+  try {
+    const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+    if (!gl) return false;
+    // Nogle browsere siger ikke fra selv, men navnet afslører, at det er processoren, der tegner.
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+  } catch { return false; }
+}
+
 /** Lyset og støvet bag hele siden. Hvert kapitel har sit eget lys, og de glider over i hinanden. */
 export default function Film({ lights }: { lights: Light[] }) {
   const root = useRef<HTMLDivElement>(null);
@@ -27,6 +40,7 @@ export default function Film({ lights }: { lights: Light[] }) {
   useEffect(() => {
     const host = stage.current, main = host?.closest("main");
     if (!host || !main) return;
+    if (!canPlay()) { main.dataset.udenFilm = ""; return; }
     let dispose: (() => void) | undefined, gone = false;
     import("./scene").then(({ mountFilm }) => { if (!gone) dispose = mountFilm(host, main); }).catch(() => {});
     return () => { gone = true; dispose?.(); };

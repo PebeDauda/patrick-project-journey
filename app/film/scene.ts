@@ -363,11 +363,16 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
   const middle = (box: DOMRect, target: THREE.Vector2) => target.set(box.left + box.width / 2 - w / 2, h / 2 - box.top - box.height / 2);
   const shift = Array.from({ length: STATES }, () => new THREE.Vector2());
   let assembled = false, turn = 0;
-  let frame = 0, last = 0, slow = 0, seen = 0;
+  let frame = 0, last = 0, slow = 0, seen = 0, heavy = 0;
   const tick = (now: number) => {
     frame = requestAnimationFrame(tick);
-    const delta = last ? Math.min((now - last) / 1000, 0.1) : 0;
+    const gap = last ? now - last : 0, delta = Math.min(gap / 1000, 0.1);
     last = now;
+    // Under fem billeder i sekundet tolv gange i træk: maskinen kan ikke være med, så stilbilledet tager over.
+    heavy = gap > 200 ? heavy + 1 : 0;
+    if (heavy > 12) { main.dataset.udenFilm = ""; return stop(); }
+    // Introen dækker det hele, så bag den tegnes scenen kun, til den er klar.
+    if (begun && document.documentElement.classList.contains("launch-open")) return;
     // Kan maskinen ikke følge med, sænkes opløsningen et trin ad gangen.
     if (delta && ++seen > 40) { slow = slow * 0.95 + delta * 0.05; if (slow > 0.027 && dpr > 1) { dpr = Math.max(1, dpr - 0.35); slow = 0; seen = 0; resize(); } }
     const calm = still.matches, rest = calm || main.dataset.motion === "paused";
@@ -478,11 +483,13 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
   document.addEventListener("visibilitychange", run);
   run();
 
-  return () => {
+  function stop() {
+    if (!alive) return;
     alive = false; cancelAnimationFrame(frame); clearTimeout(reshape); watcher.disconnect();
     document.removeEventListener("visibilitychange", run); removeEventListener("pointermove", move);
     [whole.uniforms.uMap.value, whole.uniforms.uRelief.value, solid?.own.uMap.value, solid?.own.uRelief.value, pieces.uniforms.uMap.value, spotMap, tintMap].forEach((map) => map?.dispose());
     scene.traverse((item) => { const mesh = item as THREE.Mesh; mesh.geometry?.dispose(); (mesh.material as THREE.Material | undefined)?.dispose(); });
     renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); delete main.dataset.film; delete main.dataset.logo;
-  };
+  }
+  return stop;
 }

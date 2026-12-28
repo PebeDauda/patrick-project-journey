@@ -14,7 +14,7 @@ export default function ProjectScreen({ id, locale, active }: { id: string; loca
   );
   if (id === "patrickos") return (
     <div className="os-screen">
-      <strong><img src="/assets/patrickos-brain-clean.webp" alt="" width={90} height={90} />PatrickOS</strong>
+      <strong><img src="/assets/patrickos-brain-mini.webp" alt="" width={90} height={90} />PatrickOS</strong>
       <em>{locale === "da" ? "Fra mission til handling" : "From mission to action"}</em>
       <b>Chief of Staff</b>
       <p>{roles.map((role) => <span key={role}>{role}</span>)}</p>

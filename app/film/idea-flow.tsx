@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useEffect, useId, useRef } from "react";
 import type { Locale } from "../types";
 
 const text = {
@@ -51,8 +51,16 @@ function Place({ phone = false }: { phone?: boolean }) {
 
 /** Arbejdsprocessen som levende billede. Ordet i overskriften («tegner», «bygger», «udgiver») bestemmer trinnet, se .flow i film.css. */
 export default function IdeaFlow({ locale }: { locale: Locale }) {
-  const t = text[locale];
-  return <figure className="flow">
+  const t = text[locale], host = useRef<HTMLElement>(null);
+  // Uden for skærmen står alting stille, så siden ikke arbejder forgæves.
+  useEffect(() => {
+    const el = host.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => { el.toggleAttribute("data-hviler", !entry.isIntersecting); }, { rootMargin: "120px" });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return <figure className="flow" ref={host} data-hviler="">
     <div className="flow-scene" role="img" aria-label={t.label}>
       <svg className="flow-path" viewBox="0 0 700 460" aria-hidden="true"><path d="M92 128C104 236 40 300 128 344C168 364 200 330 236 300" /></svg>
       <div className="flow-window">

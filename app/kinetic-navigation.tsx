@@ -122,7 +122,7 @@ export default function KineticNavigation({ locale, onLocale, page = "journey" }
       {home ? <span /> : <a className="site-back" href="/">{da ? "Rejsen" : "The journey"}</a>}
       <a href={home ? "#top" : "/"} className="journey-wordmark" aria-label="NEURODEVERGENTS · Patrick Bennett">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="journey-brand-logo" src="/assets/neurodevergents-lille.webp" alt="NEURODEVERGENTS" width="960" height="174" fetchPriority="high" />
+        <img className="journey-brand-logo" src="/assets/neurodevergents-lille.webp" srcSet="/assets/neurodevergents-mini.webp 600w, /assets/neurodevergents-lille.webp 960w" sizes="260px" alt="NEURODEVERGENTS" width="960" height="174" fetchPriority="high" />
       </a>
       <div className="header-actions">
         <button onClick={onLocale} aria-label={da ? "DA / EN, switch to English" : "DA / EN, skift til dansk"}>DA / EN</button>

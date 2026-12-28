@@ -1,4 +1,5 @@
 // Laver logobåndets 3D-figurer i public/assets/baand: <navn>-3d.webp (i bevægelse) og <navn>-stille.webp (mindre bevægelse).
+// Kræver avifenc (Homebrew libavif) til den lette AVIF-udgave.
 // Brug: node scripts/baand-3d.mjs [wobs neuro neuro-ring patrickos wobs-executive]   PROEVE=<mappe> gemmer et kontaktark pr. figur, PROEVE_KUN=1 laver kun arket.
 // STOR=<mappe> gemmer i stedet store udgaver med gennemsigtig baggrund: stillbillede (PNG) og bevægelse (WebP og MOV). FIN=1 oveni giver 1680 px og 30 billeder i sekundet.
 import { execFile, execFileSync } from 'node:child_process'; import { promisify } from 'node:util'; import { createRequire } from 'node:module'; import fs from 'node:fs'; import http from 'node:http'; import os from 'node:os'; import path from 'node:path';
@@ -25,6 +26,8 @@ await Promise.all(names.map(async name => {
   if (STOR) return Promise.all([run('img2webp', ['-loop', '0', '-lossy', '-q', '85', '-m', '3', '-d', String(MS), ...list, '-o', path.join(STOR, `${name}-3d-animeret.webp`)]),
     run('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(1000 / MS), '-pattern_type', 'glob', '-i', path.join(tmp, `${name}-[0-9]*.png`), '-c:v', 'prores_ks', '-profile:v', '4444', '-pix_fmt', 'yuva444p10le', path.join(STOR, `${name}-3d-animeret.mov`)])]);
   await run('img2webp', ['-loop', '0', '-lossy', '-q', '40', '-m', '4', '-d', String(MS), ...list, '-o', path.join(out, `${name}-3d.webp`)]);
+  // AVIF fylder en brøkdel og vælges af alle nyere browsere. WebP er reserven.
+  await run('avifenc', ['--fps', String(1000 / MS), '-q', '58', '--qalpha', '70', '-s', '4', '-y', '420', '-j', '4', ...list, path.join(out, `${name}-3d.avif`)]);
   await run('cwebp', ['-quiet', '-q', '88', list[0], '-o', path.join(out, `${name}-stille.webp`)]);
   console.log(name, (fs.statSync(path.join(out, `${name}-3d.webp`)).size / 1024).toFixed(0), 'kB');
 }));

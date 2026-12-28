@@ -83,6 +83,8 @@ body{background:#1d1020}
 .film-world figure{position:absolute;inset:0;margin:0;overflow:hidden;border-radius:clamp(10px,1.1vw,18px);background:#2b162e;box-shadow:0 30px 70px #10081299,0 0 0 1px #edb2ba66}
 .film-world img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .film-shot{opacity:var(--shot,0)}
+/* Uden 3D er der intet støv at samle. Så træder designet selv frem, trin for trin. */
+[data-uden-film] .film-shot{opacity:1;transition:opacity .8s,filter .8s}[data-uden-film] [data-step="0"] .film-shot{opacity:.3;filter:saturate(.15) blur(7px)}[data-uden-film] [data-step="1"] .film-shot{opacity:.65;filter:saturate(.35)}
 .film-tile{--in:clamp(0,var(--wall,0)*2.2 - (var(--x)*var(--x) + var(--y)*var(--y))*.16,1);opacity:var(--in);transform:translate3d(calc(var(--x)*106%),calc(var(--y)*110%),calc((1 - var(--in))*500px))}
 .film-scan{position:absolute;inset:0 auto 0 calc(var(--scan,0)*130% - 30%);width:30%;background:linear-gradient(90deg,transparent,#ffe9ef40 85%,#fff4ee);opacity:clamp(0,min(var(--scan,0)*12,(1 - var(--scan,0))*12),1)}
 .film-phone{position:absolute;right:max(160px,9.5vw);top:50%;width:min(11.5vw,25svh);aspect-ratio:390/844;border-radius:1.9vw;overflow:hidden;border:5px solid #160b19;box-shadow:0 30px 60px #100812cc,0 0 0 1px #edb2ba88;opacity:calc(var(--phone,0)*(1 - var(--wall,0)*1.6));transform:translate3d(36%,calc(-34% + (1 - var(--phone,0))*46%),90px) rotate(calc(5deg*var(--phone,0)))}
@@ -305,6 +307,7 @@ body{background:#1d1020}
 .pitch:has(h2 [data-index="1"]){--build:1}
 .pitch:has(h2 [data-index="2"]){--build:1;--live:1}
 .flow{margin:0;min-width:0}
+.flow[data-hviler] *{animation-play-state:paused!important}
 .flow-scene{position:relative;aspect-ratio:700/460;perspective:1500px;container-type:inline-size}
 .flow-window{position:absolute;left:16%;top:7%;width:78%;transform:rotateY(-13deg) rotateX(7deg) rotateZ(1deg);border-radius:2.4cqw;background:#2b162e;border:1.5px solid #f0a9bd;box-shadow:1px 1px #d1447a,2px 2px #d1447a,3px 3px #d1447a,4px 4px #d1447a,5px 5px #c93f74,6px 6px #c93f74,7px 7px #b93a6c,8px 8px #b93a6c,9px 9px #a33362,10px 10px #7a2350,11px 11px #7a2350,30px 46px 80px #0c060ecc}
 .flow-bar{display:flex;gap:1cqw;padding:1.5cqw 2cqw}.flow-bar i{width:1.4cqw;height:1.4cqw;border-radius:50%;background:#e2a0ab}.flow-bar i+i{background:#a8688f}.flow-bar i+i+i{background:#6d4273}
@@ -355,3 +358,10 @@ body{background:#1d1020}
 @keyframes flow-glow{from{opacity:.35}}
 @keyframes flow-star{0%{transform:translate(-700%,60%) scale(.6)}30%{transform:translate(-300%,190%) scale(1.1)}60%{transform:translate(-660%,460%) scale(1)}100%{transform:translate(-60%,470%) scale(.8)}}
 @media(max-width:600px){.flow-steps{grid-template-columns:1fr 1fr;gap:16px}}
+
+/* 404: samme rum som resten af siden, uden film */
+.lost{min-height:100svh;display:grid;grid-template-rows:auto 1fr;align-items:center;padding:28px 6vw 9svh;background:radial-gradient(ellipse 65% 70% at 78% 40%,#56294f 0,#331b3a 46%,#1d1020 82%);color:#f9f3ec}
+.lost>a{justify-self:center}.lost img{display:block;width:200px;height:auto}
+.v4.lost h1{margin:0 0 28px;max-width:14ch;font:600 clamp(3rem,8.4vw,9rem)/1 Journey Display,sans-serif;letter-spacing:-.02em;text-wrap:balance}.v4.lost h1 em{font:inherit;color:#e2a0ab}
+.v4.lost p{margin:0 0 8px;max-width:52ch;font-size:1.1875rem;line-height:1.6;color:#d8c4d6}
+.lost nav{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:28px}.lost nav a{display:flex;align-items:center;gap:16px;min-height:48px;font-size:1.125rem;color:#f9f3ec;border-bottom:1px solid #e2a0ab}
