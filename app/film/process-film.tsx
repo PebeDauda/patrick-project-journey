@@ -16,12 +16,12 @@ const text = {
       ["Skalér", "Det, der virker, kan forfines og genbruges. Næste skridt følger erfaringerne fra det faktiske arbejde."],
     ],
     needs: [
+      ["neuro-ring", "NEURO Ring", "Når målinger skal give mening", "Hver måling får en forklaring.", "Hent tallene direkte fra ringen, og vis dem i et sprog, man forstår."],
       ["wobs", "WOBS", "Når erfaring skal finde retning", "Bekræft fakta før formuleringen.", "Forbind kandidatens egne erfaringer med et konkret jobbehov."],
-      ["neuro", "NEURO", "Når et lille skridt føles stort", "Færre valg. Tydeligere retning.", "Gør ét næste skridt synligt og afprøv det på en rigtig skærm."],
-      ["patrickos", "PatrickOS", "Når idéerne trækker i alle retninger", "Giv hver opgave en tydelig ramme.", "Del missionen op, saml kontekst og vurder resultatet menneskeligt."],
+      ["hjemmesider", "Hjemmesider", "Når en forretning skal ses", "Vis arbejdet, før du forklarer det.", "Lad film og billeder åbne siden, og gør vejen til kontakt kort."],
     ],
     choose: "Vælg et spørgsmål, og følg det hele vejen", insight: "Indsigten", checks: ["Forløb", "Tilgængelighed", "Antagelser"],
-    process: "Arbejdsproces", see: "Se projektet", all: "Se alle projekter", actual: "Det faktiske design", scroll: "Scroll, og se idéen tage form",
+    process: "Arbejdsproces", see: "Se projektet", sites: "Se alle hjemmesider", all: "Se alle projekter", actual: "Det faktiske design", scroll: "Scroll, og se idéen tage form",
   },
   en: {
     steps: [
@@ -32,18 +32,18 @@ const text = {
       ["Scale", "What works can be refined and reused. The next step follows what the actual work has taught us."],
     ],
     needs: [
+      ["neuro-ring", "NEURO Ring", "When measurements should make sense", "Every measurement gets an explanation.", "Read the numbers directly from the ring and show them in words people understand."],
       ["wobs", "WOBS", "When experience needs direction", "Confirm the facts before the wording.", "Connect the candidate’s own experience with a concrete job need."],
-      ["neuro", "NEURO", "When a small step feels big", "Fewer choices. A clearer direction.", "Make one next step visible and test it on a real screen."],
-      ["patrickos", "PatrickOS", "When ideas pull in every direction", "Give each task a clear boundary.", "Break down the mission, gather context and review the result with human judgment."],
+      ["hjemmesider", "Websites", "When a business needs to be seen", "Show the work before you explain it.", "Let film and images open the site, and keep the path to contact short."],
     ],
     choose: "Choose a question and follow it all the way", insight: "The insight", checks: ["Journeys", "Accessibility", "Assumptions"],
-    process: "Work process", see: "See the project", all: "See all projects", actual: "The actual design", scroll: "Scroll and watch the idea take shape",
+    process: "Work process", see: "See the project", sites: "See all websites", all: "See all projects", actual: "The actual design", scroll: "Scroll and watch the idea take shape",
   },
 };
 
 // Væggen til sidst: 3 rækker × 5, med det valgte projekt i midten.
 const WALL = ["teamnord-2", "ink-art-2", "portfolio-1", "wobs-2", "neuro-2", "portfolio-3", "teamnord-1", "", "ink-art-1", "wobs-1", "neuro-1", "neuro-4", "ink-art-3", "portfolio-2", "teamnord-3"];
-const PHONES: Record<string, string> = { neuro: "/assets/projects/neuro-app.jpg", wobs: "/assets/sider/wobs-mobil.webp" };
+const PHONES: Record<string, string> = { "neuro-ring": "/assets/projects/neuro-ring-idag.webp", wobs: "/assets/sider/wobs-mobil.webp", hjemmesider: "/assets/sider/hjemmesider-mobil.webp" };
 
 export default function ProcessFilm({ locale }: { locale: Locale }) {
   const section = useRef<HTMLElement>(null);
@@ -52,6 +52,7 @@ export default function ProcessFilm({ locale }: { locale: Locale }) {
   const [missing, setMissing] = useState("");
   const t = text[locale];
   const [id, name, , insight, action] = t.needs[need];
+  const websites = id === "hjemmesider";
 
   useEffect(() => {
     const element = section.current!;
@@ -99,7 +100,7 @@ export default function ProcessFilm({ locale }: { locale: Locale }) {
                 </div>
               )}
               {i === 1 && <div className="film-note" key={id}><small>{t.insight} · {name}</small><strong>{insight}</strong><span>{action}</span></div>}
-              {i === 2 && <div className="film-note"><small>{t.actual}</small><strong>{name}</strong><a href={`/projekter#${id}`}>{t.see}<Arrow /></a></div>}
+              {i === 2 && <div className="film-note"><small>{t.actual}</small><strong>{websites ? "Team Nord + Ink & Art" : name}</strong><a href={websites ? "/hjemmesider" : `/projekter#${id}`}>{websites ? t.sites : t.see}<Arrow /></a></div>}
               {i === 3 && <ul className="film-checks">{t.checks.map((check, n) => <li key={check} style={{ "--n": n } as React.CSSProperties}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>{check}</li>)}</ul>}
               {i === 4 && <a className="film-all" href="/projekter">{t.all}<Arrow /></a>}
             </li>

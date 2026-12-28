@@ -54,7 +54,7 @@ body{background:#1d1020}
 .v4 .film-steps p{font-size:1.1875rem;line-height:1.65;margin:0;color:#eddfe8}
 .film-needs{display:grid;gap:8px;margin-top:26px}
 .film-needs small,.film-note small{font-size:.9375rem;color:#e2a0ab}
-.film-needs button{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:12px;text-align:left;min-height:48px;padding:10px 16px;border:1px solid #a27b92;border-radius:12px;background:#2b162ecc;color:#f9f3ec;font-size:1rem;line-height:1.35;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.film-needs button{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:12px;text-align:left;min-height:48px;padding:10px 16px;border:1px solid #a27b92;border-radius:12px;background:#2b162ecc;color:#f9f3ec;font-size:1rem;line-height:1.35;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
 .film-needs b{font:600 1.15rem Journey Display,sans-serif}
 .film-needs button:hover{border-color:#edb2ba}
 .film-needs button[aria-pressed=true]{background:#e2a0ab;border-color:#e2a0ab;color:#27142a}
@@ -206,7 +206,7 @@ body{background:#1d1020}
  .film-steps>li{inset:auto 0 92px;justify-content:flex-start}
  .v4 .film-steps h3{font-size:3.3rem;margin:2px 0 8px}
  .v4 .film-steps p{font-size:1rem;line-height:1.5}
- .film-needs{gap:6px;margin-top:12px}.film-needs button{grid-template-columns:74px 1fr;min-height:44px;padding:6px 12px;font-size:.9375rem;border-radius:10px}.film-needs small{display:none}
+ .film-needs{gap:6px;margin-top:12px}.film-needs button{grid-template-columns:92px 1fr;min-height:44px;padding:6px 12px;font-size:.9375rem;border-radius:10px}.film-needs small{display:none}
  .film-note,.film-checks,.film-all{margin-top:12px}.film-checks{gap:8px;font-size:1rem}.film-note{gap:4px;font-size:1rem;line-height:1.45}.film-note strong{font-size:1.2rem}
  .film-anchor,.film-world{right:22px;width:calc(100vw - 44px);top:31svh}
  .film-phone{right:30px;top:31svh;width:21vw;border-width:3px;border-radius:14px;transform:translate3d(0,calc(-30% + (1 - var(--phone,0))*46%),90px) rotate(calc(5deg*var(--phone,0)))}
