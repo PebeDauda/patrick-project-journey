@@ -6,7 +6,7 @@
 - **Projekter:** forsiden har et kort afsnit med stor overskrift, levende skærm og fire projekter (Portfolio er en hjemmeside og står kun under Hjemmesider). De fulde kort med status ligger på `/projekter`, og menuen har en Projekter-kolonne. Teksterne er ajourført efter hvert projekts egen status 28.12.
 - **Links og tekster:** linktekster passer til målene, `/hjemmesider` handler om hjemmesider, og værkstedet linker til projekterne.
 - **Hjernen i «Forbindelser»** viser aldrig støv og foldere samtidig. «Send en impuls» er fjernet.
-- **3D-logo** i introen og nederst på alle tre sider.
+- **3D-logo** nederst på alle tre sider. Introen er uden logo og projektnavne.
 - **NEURO Ring** er med som projekt, kun med demodata. **«Begyndelsen»** i menuen har film. Jobscan er fjernet.
 - **Ny adresse:** Pages-projektet i `adresse/` sender videre til workeren, og den gamle adresse viderestiller. `npm run deploy` er låst til den rigtige gren og det rigtige login.
 - Studio peger i koden på den nye adresse, men selve Studio er ikke udgivet igen. Indtil da må den gamle adresse ikke lukkes.
