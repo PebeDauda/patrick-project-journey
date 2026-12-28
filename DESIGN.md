@@ -52,7 +52,7 @@ Hjernen er Patricks eksisterende illustration, gjort skarp uden at ændre motive
 - Hjernen ved «Forbindelser» styres kun af ordet i overskriften, aldrig af scroll (Patrick 28.12.2026). Sektionen er én skærm høj. De løse folder bruger samme relief og lys (`reliefLight`) som den hele hjerne, ellers ses et hop fra fladt til 3D.
 - Projekternes udkast står stille øverst i kortet og følger aldrig med ned over status. «Se status» får ingen boks, tastaturfokus vises som en tykkere streg (Patrick 28.12.2026).
 - Hjernens former går direkte over i hinanden på 1,2 sekund, samtidig med at ordet skifter, og bliver stående, så længe ordet står. Den må ikke samle sig før ordet (Patrick: «for hurtig», 28.12.2026).
-- Projekter og hjemmesider står altid i alfabetisk rækkefølge, både i menuen og på siderne (Patrick 28.12.2026).
+- Projekter står altid sådan: NEURO Ring, WOBS, NEURO, PatrickOS (`app/project-list.ts`). Hjemmesider står alfabetisk. Det gælder både menuen og siderne (Patrick 28.12.2026).
 - Bunden af forsiden er en salgstale (`app/film/pitch.tsx`): hvorfor man skal vælge Patrick, og ét stort link til mailen. Kun påstande, der står i hans egen historie på siden.
 - Bio, logo og salgstale er én samlet afslutning. Logoet står ved siden af «Du har idéen.», og bioen toner ikke ud, mens man ruller videre. Patrick kasserede den tomme skærm imellem: «Der for langt i mellem».
 - Forsidens stilbillede er 3D-scenens første øjeblik (`node scripts/stillhjerne.mjs`). Kør scriptet igen, når hjernen, logoet om den eller lyset ændres, ellers ser man «to forskellige hjerner» ved genindlæsning. Alle skærme begynder i samme kameravinkel, og hjernens tid starter først, når introen er væk.

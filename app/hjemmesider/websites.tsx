@@ -32,16 +32,16 @@ const copy = {
 
 const workshop: Record<Locale, [string, string, string, string?][]> = {
   da: [
-    ["NEURO-appen", "En rolig app med ét lille skridt ad gangen og plads til fællesskab.", "Prototype", "neuro"],
     ["NEURO Ring", "En privat iPhone-app, der henter målinger direkte fra en smartring og forklarer dem.", "I brug", "neuro-ring"],
-    ["PatrickOS", "Et arbejdsrum til AI-specialister med tydelige roller, kontekst og menneskelig godkendelse.", "Fundament", "patrickos"],
     ["WOBS til Claude Desktop", "Motoren bag WOBS: en guidet samtale, der samler kandidatens egne erfaringer.", "Under udvikling", "wobs"],
+    ["NEURO-appen", "En rolig app med ét lille skridt ad gangen og plads til fællesskab.", "Prototype", "neuro"],
+    ["PatrickOS", "Et arbejdsrum til AI-specialister med tydelige roller, kontekst og menneskelig godkendelse.", "Fundament", "patrickos"],
   ],
   en: [
-    ["The NEURO app", "A calm app that takes one small step at a time, with room for community.", "Prototype", "neuro"],
     ["NEURO Ring", "A private iPhone app that reads measurements directly from a smart ring and explains them.", "In use", "neuro-ring"],
-    ["PatrickOS", "A workspace for AI specialists with clear roles, context and human approval.", "Foundation", "patrickos"],
     ["WOBS for Claude Desktop", "The engine behind WOBS: a guided conversation that gathers the candidate’s own experience.", "In development", "wobs"],
+    ["The NEURO app", "A calm app that takes one small step at a time, with room for community.", "Prototype", "neuro"],
+    ["PatrickOS", "A workspace for AI specialists with clear roles, context and human approval.", "Foundation", "patrickos"],
   ],
 };
 

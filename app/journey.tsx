@@ -27,10 +27,10 @@ const lights=[
 
 // Kun projekter. Hjemmesiderne har deres egen fane. Figurerne laves med scripts/baand-3d.mjs.
 const ribbon = [
-  { id: "neuro", name: "NEURO" },
   { id: "neuro-ring", name: "NEURO Ring" },
-  { id: "patrickos", name: "PatrickOS" },
   { id: "wobs", name: "WOBS" },
+  { id: "neuro", name: "NEURO" },
+  { id: "patrickos", name: "PatrickOS" },
 ];
 
 export default function Journey({projects}:{projects:Record<Locale,Project[]>}) {
