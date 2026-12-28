@@ -5,7 +5,7 @@ import { formGlsl, formLines } from "./former";
 import { LOGO_POSE, LOGO_SHARE, solidLogo } from "./logo3d";
 import { orbitLogo, reliefFragment, reliefLight, reliefMap, reliefVertex } from "./relief";
 import folds from "./folder.json";
-import { beat, clamp, pinned, ramp } from "./tid";
+import { arrive, beat, clamp, pinned, ramp } from "./tid";
 
 const FOV = 40;
 const DEEP = 0.508; // hjernens størrelse i forhold til kameraets afstand på stilbilledet (scripts/stillhjerne.mjs)
@@ -385,7 +385,8 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
       if (process.top <= 0) { const b = beat(pinned(process, h)); state = 1 + b.step + b.morph; }
     }
     // Ved «Forbindelser» svæver støvet frit. Hjernen dér styres kun af ordet i overskriften, aldrig af scroll.
-    if (vision && vision.top < h) state = 7;
+    const come = vision ? arrive(vision, h) : 1;
+    if (come > 0) state = 7;
     // Mål selve billedet på hvert billede af filmen. Kornene skal ligge i ro på
     // billedets plan på begge sider af skiftet, også når man vender om.
     const closing = logo && logo.top < h * 1.05 && (!vision || vision.bottom < h * 0.4);
@@ -418,7 +419,7 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
       shared.uSize.value = size * (front ? (small ? 0.84 : 0.9) : 1) * (1 + drift * Math.sin(play * 0.27) * 0.015);
       whole.uniforms.uLight.value.set(-0.5 + px * 1.4 + drift * Math.sin(play * 0.4) * 0.35, 0.7 - py);
       // Ordet i overskriften bestemmer formen. Den skifter i samme øjeblik som ordet og bliver stående, til det næste kommer.
-      const now = Number(at.vision?.querySelector<HTMLElement>("[data-index]")?.dataset.index ?? 0), middleY = box.top + box.height / 2, seen = !front && !calm && middleY > h * 0.15 && middleY < h * 0.95;
+      const now = Number(at.vision?.querySelector<HTMLElement>("[data-index]")?.dataset.index ?? 0), middleY = box.top + box.height / 2, seen = !front && !calm && come > 0.6 && middleY > h * 0.15 && middleY < h * 0.95;
       const blend = shared.uBlend;
       if (now !== word) {
         shared.uFrom.value.copy(shared.uForm.value); shared.uForm.value.set(+(now === 0), +(now === 1), +(now === 2));
@@ -429,7 +430,7 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
       if (calm || front) morph = 0;
       shared.uMorph.value = morph;
       shared.uLeave.value = leave;
-      shared.uAlpha.value = 1;
+      shared.uAlpha.value = front ? 1 : come;
       brain.visible = Boolean(art.brain) && settled && leave < 1 && shared.uAlpha.value > 0.002 && box.bottom > -size && box.top < h + size;
     }
     // Hver skærm ser hjernen fra sin egen vinkel. De første sekunder bruger alle stilbilledets vinkel, så skiftet ikke kan ses.

@@ -8,6 +8,7 @@
 - **Hjernen:** stilbilledet er taget fra 3D-scenen (`scripts/stillhjerne.mjs`), og formen i «Forbindelser» skifter sammen med ordet.
 - **Logobåndet** har 3D-figurer (`scripts/baand-3d.mjs`). Store udgaver ligger i Patricks mappe NEURODEVERGENTS. Dér ligger også WOBS i jakkesæt (`WOBS-Executive-3D/`), som ikke bruges på siden.
 - **Forsiden** henter alt på 2,2 til 2,5 sekunder mod 3 til 8 før.
+- **Overgange:** ingen tomme skærme, og «Forbindelser» toner frem på stedet. Illustration af processen ved «Du har idéen.» (`app/film/idea-flow.tsx`).
 - **LinkedIn** står under mailen i bunden og i menuen (`app/kontaktlinks.tsx`).
 - **GitHub:** `neurodevergents-film` er standardgren. `main` er august-versionen og bruges ikke.
 - **Åbent:** næste skridt for NEURO Ring i `content/projects.json` er forældet, hentning i baggrunden blev bekræftet på telefonen 28.12.

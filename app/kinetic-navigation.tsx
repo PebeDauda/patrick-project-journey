@@ -94,7 +94,8 @@ export default function KineticNavigation({ locale, onLocale, page = "journey" }
         let best = 0;
         ids.forEach((id, i) => {
           const section = document.getElementById(id);
-          if (section && section.getBoundingClientRect().top < innerHeight * 0.45) best = i;
+          // «Forbindelser» toner frem på stedet og tæller først, når den kan ses.
+          if (section && section.getBoundingClientRect().top < innerHeight * (id === "vision" ? -0.24 : 0.45)) best = i;
         });
         setActive(best);
         const max = document.documentElement.scrollHeight - innerHeight;

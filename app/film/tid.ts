@@ -19,3 +19,6 @@ export function beat(progress: number) {
   const step = Math.min(Math.floor(t), BEATS - 1);
   return { t, step, morph: step === BEATS - 1 ? 0 : ramp(t - step, 0.6, 1), active: Math.min(Math.floor(t + 0.22), BEATS - 1) };
 }
+
+/** «Forbindelser» toner frem oven på processens sidste billede. Teksten og hjernen læser samme tal. */
+export const arrive = (box: DOMRect, screen: number) => ramp(-box.top, screen * 0.06, screen * 0.3);

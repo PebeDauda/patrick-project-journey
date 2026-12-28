@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Arrow } from "../journey-experience";
 import { PlayfulWord } from "../playful-type";
 import type { Locale } from "../types";
-import { BEATS, beat, clamp, pinned, ramp } from "./tid";
+import { arrive, BEATS, beat, clamp, pinned, ramp } from "./tid";
 
 const text = {
   da: {
@@ -55,7 +55,7 @@ export default function ProcessFilm({ locale }: { locale: Locale }) {
   const websites = id === "hjemmesider";
 
   useEffect(() => {
-    const element = section.current!;
+    const element = section.current!, next = element.parentElement!.querySelector<HTMLElement>("[data-film=vision]");
     let frame = 0;
     const draw = () => {
       frame = 0;
@@ -67,6 +67,8 @@ export default function ProcessFilm({ locale }: { locale: Locale }) {
       set("--scan", clamp((now - 3.05) / 0.6));
       set("--wall", ramp(now, 3.72, 4.35));
       set("--gone", ramp(now, 4.72, 5));
+      // Næste kapitel toner frem på samme sted, mens væggen forsvinder. Ingen tom skærm imellem.
+      if (next) { const come = arrive(next.getBoundingClientRect(), innerHeight); next.style.setProperty("--in", come.toFixed(4)); next.dataset.hidden = String(come === 0); }
       setActive(step);
     };
     const queue = () => { frame ||= requestAnimationFrame(draw); };

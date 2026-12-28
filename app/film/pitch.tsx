@@ -2,6 +2,7 @@ import { Arrow } from "../journey-experience";
 import { mailTo } from "../kontakt";
 import { PlayfulWord } from "../playful-type";
 import type { Locale } from "../types";
+import IdeaFlow from "./idea-flow";
 
 // Skrevet med skillen «copywriting». Alle påstande står i .agents/product-marketing.md med kilde. Tilføj aldrig tal uden bevis.
 const inkArt = "https://inkandart.dk/", teamNord = "https://teamnord-demo.pages.dev";
@@ -40,7 +41,7 @@ export default function Pitch({ locale }: { locale: Locale }) {
   return <section className="pitch" aria-labelledby="pitch-title">
     <div className="pitch-top">
       <h2 id="pitch-title">{t.title}<br /><PlayfulWord text={t.words[0]} words={t.words} /></h2>
-      <div className="closing-logo" data-film="logo"><img src="/assets/neurodevergents-3d.webp" alt="NeuroDevergents" width="3600" height="800" loading="lazy" /></div>
+      <IdeaFlow locale={locale} />
     </div>
     <div className="pitch-body">
       <div className="pitch-story"><p>{t.intro}</p><p>{t.proof}</p></div>
