@@ -33,7 +33,7 @@ export default function DesignSection({ locale }: { locale: Locale }) {
   const da = locale === "da";
   return (
     <ShowcaseSection id="design" title={da ? "Hjemmesidedesign" : "Website design"}
-      intro={da ? "Jeg designer og bygger hjemmesider, der bevæger sig." : "I design and build websites that move."}
+      intro={da ? "Hver forretning har en historie. Jeg bygger stedet, hvor den bliver fortalt." : "Every business has a story. I build the place where it is told."}
       legend={da ? "Vælg en ydelse" : "Choose a service"}
       items={services.map((service) => ({
         key: service.site + service.number, name: service.name, title: service[locale][0], text: service[locale][1],

@@ -36,7 +36,10 @@ const text = {
 export default function Pitch({ locale }: { locale: Locale }) {
   const t = text[locale];
   return <section className="pitch" aria-labelledby="pitch-title">
-    <h2 id="pitch-title">{t.title}<br /><PlayfulWord text={t.words[0]} words={t.words} /></h2>
+    <div className="pitch-top">
+      <h2 id="pitch-title">{t.title}<br /><PlayfulWord text={t.words[0]} words={t.words} /></h2>
+      <div className="closing-logo" data-film="logo"><img src="/assets/neurodevergents-3d.webp" alt="NeuroDevergents" width="3600" height="800" loading="lazy" /></div>
+    </div>
     <div className="pitch-body">
       <div className="pitch-story"><p>{t.intro}</p><p>{t.proof}</p></div>
       <div className="pitch-why"><h3>{t.why}</h3>

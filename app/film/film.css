@@ -90,6 +90,7 @@ body{background:#1d1020}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
  .opening-title,.opening-logo{animation:film-leave linear both;animation-timeline:scroll();animation-range:4svh 62svh}
  .chapter>*,.v4-section-intro,.workshop>*{animation:film-enter linear both,film-exit linear both;animation-timeline:view();animation-range:entry 0% entry min(100%,60svh),exit 25% exit 100%}
+ .about-patrick.chapter>*{animation:film-enter linear both;animation-timeline:view();animation-range:entry 0% entry min(100%,60svh)}
  .vision-pin .neural-copy{animation:film-enter linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
  @keyframes film-leave{to{opacity:0;transform:translateY(-9svh) scale(.97)}}
  @keyframes film-enter{from{opacity:0;transform:translateY(9svh) scale(.97)}}
@@ -97,12 +98,15 @@ body{background:#1d1020}
 }}
 .v4 .about-patrick{padding-block:18svh}
 .v4 .tools-cloud{padding-block:16svh}
-.v4 .v4-footer{padding-top:16svh!important}
-.closing-logo{display:block!important;width:min(78vw,1180px);margin:0 auto 12svh}
+/* Bio, logo og salgstale er én samlet afslutning: ingen tom skærm og ingen udtoning imellem. */
+.v4 .about-patrick.chapter{padding-bottom:clamp(36px,3.5vw,60px)}
+.v4 .v4-footer{padding-top:clamp(36px,3.5vw,60px)!important}
+.pitch-top{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,88px)}
+.closing-logo{display:block!important;width:100%;margin:0}
 .closing-logo img{display:block;width:100%;height:auto;transition:none}
 [data-logo=stov] .closing-logo img,[data-logo=levende] .closing-logo img{opacity:0;transition:none}
 /* Salgstalen under logoet */
-.pitch h2{margin:0;font:600 clamp(3rem,8.4vw,9rem)/1 Journey Display,sans-serif;letter-spacing:-.02em;color:#f9f3ec;text-wrap:balance}
+.pitch h2{margin:0;font:600 clamp(3rem,6.6vw,8rem)/1 Journey Display,sans-serif;letter-spacing:-.02em;color:#f9f3ec;text-wrap:balance}
 .pitch h2 .playful-word{text-transform:none}
 .pitch-body{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,120px);margin-top:clamp(40px,6vw,88px)}
 .v4 .pitch-story p{margin:0;text-align:left;max-width:34ch;font-size:clamp(1.1875rem,1.5vw,1.5rem);line-height:1.6;color:#f9f3ec;text-wrap:pretty}
@@ -115,7 +119,7 @@ body{background:#1d1020}
 .v4 .pitch-act{font-size:clamp(2.6rem,6.4vw,7rem);margin-top:clamp(32px,5vw,72px)}
 .pitch-act span{text-wrap:balance}
 .pitch-act .arrow-icon{width:clamp(40px,6vw,88px);height:clamp(40px,6vw,88px)}
-@media(max-width:1000px){.pitch-body{grid-template-columns:1fr}.v4 .pitch-story p{max-width:52ch}}
+@media(max-width:1000px){.pitch-top{grid-template-columns:1fr;gap:28px}.pitch-top .closing-logo{order:-1;max-width:640px}.pitch h2{font-size:clamp(3rem,10vw,6rem)}.pitch-body{grid-template-columns:1fr}.v4 .pitch-story p{max-width:52ch}}
 @media(max-width:600px){.pitch-why dl>div{grid-template-columns:1fr}.v4 .pitch-act{gap:16px;font-size:2.6rem}}
 
 /* Hjemmesidedesign: en levende skærm og det, man kan få lavet */
