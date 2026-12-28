@@ -16,7 +16,7 @@ const text = {
       { name: "Fra idé til app på en eftermiddag", line: "Lidt i tre begyndte jeg på en app til min smartring. Et par minutter over fire lå den første udgave på min telefon.", href: "/projekter", link: "Se NEURO Ring" },
       { name: "Din historie som film", line: "Jeg bygger sider, der fortæller. Hos Team Nord følger film og tegninger med, når du scroller, og selv en nedrivning får en begyndelse og en slutning.", href: teamNord, link: "Se demoen" },
       { name: "Flot, og til at bruge", line: "Ink & Art i Larsbjørnsstræde har fået onlinebooking, priser, artister og deres egen butikskalender. Siden er i brug, så du kan selv prøve den.", href: inkArt, link: "Prøv Ink & Art" },
-      { name: "Du prøver den, før den går i luften", line: "Du får en prototype, du kan klikke rundt i. Først når du har sagt god for den, bliver den udgivet." },
+      { name: "Prøv den, før den går i luften", line: "Du får en prototype, du kan klikke rundt i. Først når du har sagt god for den, bliver den udgivet." },
     ],
     act: "Fortæl mig om din idé",
   },
@@ -29,7 +29,7 @@ const text = {
       { name: "From idea to app in an afternoon", line: "Just before three I started on an app for my smart ring. A few minutes past four, the first version was on my phone.", href: "/projekter", link: "See NEURO Ring" },
       { name: "Your story as a film", line: "I build sites that tell stories. For Team Nord, film and drawings move along as you scroll, and even a demolition gets a beginning and an end.", href: teamNord, link: "See the demo" },
       { name: "Beautiful, and made to be used", line: "Ink & Art in Copenhagen now has online booking, prices, artists and its own studio calendar. The site is in use, so you can try it yourself.", href: inkArt, link: "Try Ink & Art" },
-      { name: "You try it before it goes live", line: "You get a prototype you can click through. It is published once you have approved it." },
+      { name: "Try it before it goes live", line: "You get a prototype you can click through. It is published once you have approved it." },
     ],
     act: "Tell me about your idea",
   },
@@ -42,12 +42,10 @@ export default function Pitch({ locale }: { locale: Locale }) {
     <div className="pitch-top">
       <h2 id="pitch-title">{t.title}<br /><PlayfulWord text={t.words[0]} words={t.words} /></h2>
       <IdeaFlow locale={locale} />
-    </div>
-    <div className="pitch-body">
       <div className="pitch-story"><p>{t.intro}</p><p>{t.proof}</p></div>
-      <div className="pitch-why"><h3>{t.why}</h3>
-        <dl>{t.reasons.map(({ name, line, href, link }) => <div key={name}><dt>{name}</dt><dd>{line}{href && <> <a href={href} {...(href.startsWith("/") ? {} : { target: "_blank", rel: "noreferrer" })}>{link}</a></>}</dd></div>)}</dl>
-      </div>
+    </div>
+    <div className="pitch-why"><h3>{t.why}</h3>
+      <ul>{t.reasons.map(({ name, line, href, link }) => <li key={name}><h4>{name}</h4><p>{line}</p>{href && <a href={href} {...(href.startsWith("/") ? {} : { target: "_blank", rel: "noreferrer" })}>{link}</a>}</li>)}</ul>
     </div>
     <a className="footer-type pitch-act" href={mailTo(locale, "project")}><span>{t.act}</span><Arrow /></a>
   </section>;
