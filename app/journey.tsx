@@ -4,6 +4,7 @@ import DesignSection from "./film/design-section";
 import ProjectsSection from "./film/projects-section";
 import ProcessFilm from "./film/process-film";
 import {useLocale} from "./use-locale";
+import Pitch from "./film/pitch";
 import {OpeningHeadline} from "./playful-type";
 import ToolsCloud from "./tools-cloud";
 import LaunchSequence from "./launch-sequence";
@@ -57,6 +58,6 @@ export default function Journey({projects}:{projects:Record<Locale,Project[]>}) 
  <ProcessFilm locale={locale}/>
  <NeuralExperience locale={locale}/>
  <AboutPatrick locale={locale}/>
- <footer className="v4-footer" id="slut"><div className="closing-logo" data-film="logo"><img src="/assets/neurodevergents-3d.webp" alt="NeuroDevergents" width="3600" height="800" loading="lazy"/></div><div><p>{da?"Nysgerrigheden fortsætter. Gå på opdagelse i det næste projekt.":"Curiosity continues. Explore the next project."}</p><a href="https://patrick-bennett-portfolio.ppbb94.workers.dev/" target="_blank" rel="noreferrer">{da?"Se min portfolio":"Explore my portfolio"}<Arrow/></a></div><a href="/projekter" className="footer-type"><span>{da?"Vi stopper":"We keep"}<br/><em>{da?"ikke her.":"exploring."}</em></span><Arrow/></a><div><span>Patrick Bennett · 2026</span><a className="footer-mail" href={mailTo(locale)}>{MAIL}</a><span>{da?"Bygget af arbejdet undervejs.":"Built from the work as it unfolds."}</span></div></footer>
+ <footer className="v4-footer" id="slut"><div className="closing-logo" data-film="logo"><img src="/assets/neurodevergents-3d.webp" alt="NeuroDevergents" width="3600" height="800" loading="lazy"/></div><Pitch locale={locale}/><div><span>Patrick Bennett · 2026</span><a className="footer-mail" href={mailTo(locale)}>{MAIL}</a><a href="https://patrick-bennett-portfolio.ppbb94.workers.dev/" target="_blank" rel="noreferrer">{da?"Se min portfolio":"See my portfolio"}<Arrow/></a></div></footer>
  </main>;
 }

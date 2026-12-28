@@ -12,6 +12,12 @@ export function useLocale() {
     if (saved === "en") setLocale("en");
   }, []);
   useEffect(() => { document.documentElement.lang = locale; }, [locale]);
+  // Chrome kan vise fokusboksen efter et klik, hvis tastaturet lige har været brugt, fx til et skærmbillede.
+  useEffect(() => {
+    const root = document.documentElement, pointer = () => { root.dataset.pointer = ""; }, key = (event: KeyboardEvent) => { if (event.key === "Tab") delete root.dataset.pointer; };
+    addEventListener("pointerdown", pointer, true); addEventListener("keydown", key, true);
+    return () => { removeEventListener("pointerdown", pointer, true); removeEventListener("keydown", key, true); };
+  }, []);
   const choose = (next: Locale) => { setLocale(next); try { localStorage.setItem("pos-locale", next); } catch {} };
   return [locale, choose] as const;
 }

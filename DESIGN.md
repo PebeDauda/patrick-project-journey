@@ -49,3 +49,6 @@ Hjernen er Patricks eksisterende illustration, gjort skarp uden at ændre motive
 - Projekternes udkast står stille øverst i kortet og følger aldrig med ned over status. «Se status» får ingen boks, tastaturfokus vises som en tykkere streg (Patrick 28.12.2026).
 - Hjernens former går direkte over i hinanden på 1,2 sekund, samtidig med at ordet skifter, og bliver stående, så længe ordet står. Den må ikke samle sig før ordet (Patrick: «for hurtig», 28.12.2026).
 - Projekter og hjemmesider står altid i alfabetisk rækkefølge, både i menuen og på siderne (Patrick 28.12.2026).
+- Bunden af forsiden er en salgstale (`app/film/pitch.tsx`): hvorfor man skal vælge Patrick, og ét stort link til mailen. Kun påstande, der står i hans egen historie på siden.
+- Ord, der skifter, holder altid pladsen for det længste ord, og hvert ord holder sin egen bredde, mens tallene ruller. Intet må hoppe, heller ikke på engelsk.
+- Fokusboksen vises kun ved Tab, aldrig efter klik (`data-pointer` i `use-locale.ts`).

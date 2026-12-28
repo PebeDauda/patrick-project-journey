@@ -7,6 +7,8 @@ html{scroll-padding-top:100px;scrollbar-color:#d1808a #1d1020}
 .v4 button,.v4 select,.v4 input{font-family:var(--font-body)}
 .v4 a,.v4 button{touch-action:manipulation}
 .v4 :focus-visible{outline:2px solid #edb2ba;outline-offset:5px}
+/* Med mus eller finger kommer der ingen boks om knapper og links. Den vises kun, når man bruger Tab. */
+html[data-pointer] :focus-visible{outline:none!important}html[data-pointer] .v4 .project-read:focus-visible{color:#f9f3ec;box-shadow:none}
 /* Ingen boks om «Se status». Med tastatur vises fokus som en tykkere, lyserød streg under teksten. */
 .v4 .project-read:focus{outline:none}.v4 .project-read:focus-visible{color:#edb2ba;box-shadow:0 3px 0 #edb2ba}
 .v4 h1,.v4 h2,.v4 h3{font-weight:400;letter-spacing:-.04em}
@@ -395,8 +397,6 @@ html{scroll-padding-top:100px;scrollbar-color:#d1808a #1d1020}
 /* V12: shape complete words together so normal font kerning stays intact. */
 .v4 .playful-word{color:var(--binary-ink);letter-spacing:-.02em;font-kerning:normal}
 .v4 .playful-token{position:relative;vertical-align:baseline}
-.decode-word-size{visibility:hidden}
-.decode-word-output{position:absolute;inset:0 auto 0 0;white-space:pre;text-align:left;letter-spacing:inherit;font-kerning:normal}
 
 /* Portfolio: a clickable floating screen with a 3D pin in the existing palette. */
 .portfolio-pin{display:block;position:relative;perspective:1100px;padding:70px 10px 44px;outline-offset:7px;isolation:isolate}
@@ -426,7 +426,11 @@ html{scroll-padding-top:100px;scrollbar-color:#d1808a #1d1020}
 
 /* 31 October: one continuous, naturally kerned phrase, aligned header. */
 .v4 .kinetic-header{padding-inline:6vw}.v4 .neural-opening{padding-left:6vw}.v4 .kinetic-header>.kinetic-toggle{font-size:1.65rem;letter-spacing:.02em;gap:14px}.kinetic-toggle svg{color:#e2a0ab;transition:transform .3s}.kinetic-toggle:hover svg{transform:translateX(4px)}
-.v4 .playful-word{font-kerning:normal;font-feature-settings:"kern" 1;letter-spacing:-.025em;max-width:100%;perspective:none}.decode-phrase{position:relative;display:inline-block;white-space:normal}.decode-measure{visibility:hidden}.vision-pin .decode-phrase,.vision-pin .decode-phrase>span{white-space:nowrap}.decode-result{position:absolute;inset:0;text-align:left;font:inherit;letter-spacing:inherit;white-space:normal;overflow-wrap:normal;word-break:normal}.v4 .playful-word[data-decoding=false] .decode-measure{visibility:visible}.v4 .playful-word[data-decoding=false] .decode-result{visibility:hidden}
+.v4 .playful-word{font-kerning:normal;font-feature-settings:"kern" 1;letter-spacing:-.025em;max-width:100%;perspective:none}.decode-phrase{display:inline-grid;max-width:100%;justify-items:start;text-align:left}
+/* Alle ordene deler samme plads. Kun det aktuelle ses. */
+.decode-room{grid-area:1/1;visibility:hidden}.decode-part{position:relative;display:inline-block;white-space:nowrap}
+.decode-result{position:absolute;inset:0 auto 0 0;font:inherit;letter-spacing:inherit;white-space:nowrap;visibility:visible}
+.vision-pin .decode-room{white-space:nowrap}
 @media(max-width:760px){.v4 .kinetic-header{padding-inline:22px}.v4 .neural-opening{padding-left:22px}}
 
 .storyboard-neuro .storyboard-visual{height:260px}.storyboard-real{position:relative;width:100%;height:100%;overflow:hidden;background:#26132c;border:1px solid #e2a0ab55;border-radius:12px;transition:transform .45s,box-shadow .45s;display:flex;justify-content:center;padding:10px}.storyboard-real img{width:100%;height:100%;object-fit:contain;object-position:center;border-radius:5px}.storyboard-real.real-0 img{object-fit:cover;object-position:top}.storyboard-real>span{position:absolute;bottom:12px;right:12px;font-size:.75rem;letter-spacing:.08em;border-radius:20px;padding:5px 10px;background:#26132ce6;color:#f9f3ec}.storyboard-scene:hover .storyboard-real,.storyboard-scene:focus-visible .storyboard-real{transform:translateY(-5px) rotate(-1deg);box-shadow:0 14px 32px #e2a0ab20}.storyboard-neuro{background:radial-gradient(ellipse at 70% 30%,#63344e66,#352038);min-height:360px}
@@ -605,3 +609,5 @@ html{scroll-padding-top:100px;scrollbar-color:#d1808a #1d1020}
  .os-screen span:nth-child(2){animation-delay:.7s!important}.os-screen span:nth-child(3){animation-delay:1.4s!important}.os-screen span:nth-child(4){animation-delay:2.1s!important}.os-screen span:nth-child(5){animation-delay:2.8s!important}
 }
 @keyframes os-role{0%,30%,100%{border-color:#a27b92;background:transparent}12%{border-color:#e2a0ab;background:#e2a0ab33}}
+/* NEURO Rings app-ikon ved navnet */
+.showcase-title h2:has(.app-icon){display:flex;align-items:center;gap:.32em}.app-icon{width:1.35em;height:1.35em;flex:none;border-radius:23%;box-shadow:0 0 0 1px #edb2ba40,0 8px 22px #100a1480}
