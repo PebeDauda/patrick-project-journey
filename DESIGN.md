@@ -53,6 +53,7 @@ Hjernen er Patricks eksisterende illustration, gjort skarp uden at ændre motive
 - Bio, logo og salgstale er én samlet afslutning. Logoet står ved siden af «Du har idéen.», og bioen toner ikke ud, mens man ruller videre. Patrick kasserede den tomme skærm imellem: «Der for langt i mellem».
 - Forsidens stilbillede er 3D-scenens første øjeblik (`node scripts/stillhjerne.mjs`). Kør scriptet igen, når hjernen, logoet om den eller lyset ændres, ellers ser man «to forskellige hjerner» ved genindlæsning. Alle skærme begynder i samme kameravinkel, og hjernens tid starter først, når introen er væk.
 - Introen vises fra første billede med et lille script, før koden er hentet. Forsiden må aldrig blinke frem før introen.
+- Skærmen i Hjemmesidedesign og Projekter står på linje med overskriften og går aldrig ud over sidens kant (Patrick 28.12.2026).
 - Skriv aldrig antal projekter i teksterne. Introen er en lille historie: «Det begyndte med en idé.»
 - Ord, der skifter, holder altid pladsen for det længste ord, og hvert ord holder sin egen bredde, mens tallene ruller. Intet må hoppe, heller ikke på engelsk.
 - Fokusboksen vises kun ved Tab, aldrig efter klik (`data-pointer` i `use-locale.ts`).

@@ -55,7 +55,7 @@
 ## Git og rollback
 - Registrér branch/HEAD/status og førbilleder før en ny pakke (`qa/<pakke>/baseline.json`). Hver pakke har sin egen `ROLLBACK.md`, som kun fjerner pakkens ændringer og bevarer senere arbejde.
 - Ingen hard reset, git clean, force-push eller blind helfilsgendannelse ved overlap. Stage navngivne filer, aldrig `git add .` eller `git add -A`.
-- `assets-src/` er ikke i Git. Scripts, der laver billeder og film, ligger derfor i `scripts/`. Mind Patrick om en sikkerhedskopi af `assets-src/` ved afslutning af en pakke.
+- `assets-src/` er ikke i Git. Scripts, der laver billeder og film, ligger derfor i `scripts/`. Dette projekt har ingen `assets-src/`: alle billeder og film ligger i `public/assets/` og er på GitHub, og de grafiske originaler ligger i Patricks mappe NEURODEVERGENTS.
 - Når Patrick beder om at gemme projektarbejdet, omfatter det commit og push, hvis der findes et repo.
 - Kør relevante JS- og flowkontroller og `git diff --check`.
 - Afslut kort med ændringer, verifikation, begrænsninger, preview og næste beslutning.
@@ -88,6 +88,7 @@ Patrick skal ikke huske, hvilke værktøjer der findes, og agenten må ikke vær
 | Aktuelle biblioteks-, platform- eller CLI-spørgsmål | Context7 |
 | Kontrol i browser | `chrome-devtools` (interaktivt) og `scripts/browser-check.mjs`; `safari-mcp`/`mobile-mcp` til WebKit og mobil |
 | Før aflevering | `npm run lint`, `npx tsc --noEmit`, `npm test`, `node scripts/copy-check.mjs <url>`, `browser-check.mjs --a11y` (axe), `motion-check.mjs` på alle sider (se striberne). Er der et demolink: `site-audit.sh live <link>`. Ellers `site-audit.sh seo` og `links` |
+| Salgstekst, overskrifter, opfordringer | `copywriting` (`.agents/skills/copywriting`), altid sammen med faktaarket `.agents/product-marketing.md`. Projektets tekstregler vinder |
 | SEO, titler, H1, tabeller | `seo-on-page`, `seo-title-optimization` og `seo-internal-linking`. Ikke indført, da det er Patricks egen side. Ved behov kopieres de fra templatens `optional/skills/` |
 | 3D-objekter, produkt- eller scenerenders, turntables, GLB | Blender (headless `blender -b`, se værktøjsvejledningen); ved 3D i browseren også `core-3d-animation` |
 | 3D, GSAP-tung motion eller video | Slå `core-3d-animation`/`hyperframes` til i `.claude/settings.json`, brug dem, og noter det i NOW.md |
