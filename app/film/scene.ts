@@ -8,6 +8,7 @@ import folds from "./folder.json";
 import { beat, clamp, pinned, ramp } from "./tid";
 
 const FOV = 40;
+const WORD = 1.2; // så længe er ordet om at skifte (se playful-type.tsx), og så længe er hjernen om at skifte form
 const STATES = 9; // 0 frit · 1 spørgsmål · 2 skitse · 3 rigtigt billede · 4 ring · 5, 6 og 7 frit · 8 logo
 const JITTER = [16, 2.4, 0.9, 0, 5, 16, 16, 16, 0];
 const ALPHA = [0.42, 1, 0.95, 1, 0.75, 0.42, 0.42, 0.42, 1];
@@ -93,7 +94,7 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
   const brain = new THREE.Group();
   brain.visible = false;
   scene.add(brain);
-  const shared = { uSize: { value: 600 }, uSpread: { value: 0 }, uLeave: { value: 0 }, uTime: { value: 0 }, uAlpha: { value: 1 }, uDpr: { value: dpr }, uDepth: { value: 1000 }, uMorph: { value: 0 }, uForm: { value: new THREE.Vector3(1, 0, 0) } };
+  const shared = { uSize: { value: 600 }, uSpread: { value: 0 }, uLeave: { value: 0 }, uTime: { value: 0 }, uAlpha: { value: 1 }, uDpr: { value: dpr }, uDepth: { value: 1000 }, uMorph: { value: 0 }, uForm: { value: new THREE.Vector3(1, 0, 0) }, uFrom: { value: new THREE.Vector3(1, 0, 0) }, uBlend: { value: 1 } };
   const whole = new THREE.ShaderMaterial({
     transparent: true, depthTest: true, depthWrite: true,
     uniforms: { ...shared, uMap: { value: null }, uRelief: { value: null }, uRise: { value: 1 }, uLight: { value: new THREE.Vector2(-0.5, 0.7) } },
@@ -139,7 +140,7 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
         float ry = (aRnd.y - .5) * open * 1.3;
         vec3 whole = p + vec3(local.x * cos(ry), local.y, local.x * sin(ry)) * uSize;
         // Hver fold flyver i sin egen bue til sin plads i ordets form.
-        float late = uForm.y > .5 ? aTurn / ${folds.length}. : uForm.z > .5 ? aBranch.y + .45 : aRnd.x;
+        float late = dot(formWeight(aTurn), vec3(aRnd.x, aTurn / ${folds.length}., aBranch.y + .45));
         float m = smoothstep(late * .4, .6 + late * .4, uMorph), wide = aBox.z - aBox.x, tall = aBox.w - aBox.y, want;
         vec4 form = formAt(aTurn, ${folds.length}., aBranch, uTime, want);
         float grown = mix(1., want / max(wide, tall), smoothstep(0., .45, m)), spin = (form.w + (tall > wide ? 1.5708 : 0.)) * m;
@@ -349,7 +350,7 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
   }).catch(() => {});
 
   // ---------- Berøring ----------
-  let px = 0, py = 0, tx = 0, ty = 0, play = 0, morph = 0, form = 0, wordAt = -1, word = -1;
+  let px = 0, py = 0, tx = 0, ty = 0, play = 0, morph = 0, word = -1;
   const move = (event: PointerEvent) => { if (event.pointerType !== "mouse") return; tx = event.clientX / w - 0.5; ty = event.clientY / h - 0.5; };
   addEventListener("pointermove", move, { passive: true });
 
@@ -410,13 +411,16 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
       brain.rotation.set(drift * (py * 0.16 + Math.sin(play * 0.45) * 0.07), drift * (px * 0.26 + Math.sin(play * 0.32) * 0.2), drift * Math.sin(play * 0.23) * 0.025);
       shared.uSize.value = size * (front ? (small ? 0.84 : 0.9) : 1) * (1 + drift * Math.sin(play * 0.27) * 0.015);
       whole.uniforms.uLight.value.set(-0.5 + px * 1.4 + drift * Math.sin(play * 0.4) * 0.35, 0.7 - py);
-      // Ordet i overskriften bestemmer formen. Hjernen samler sig altid, før den skifter.
+      // Ordet i overskriften bestemmer formen. Den skifter i samme øjeblik som ordet og bliver stående, til det næste kommer.
       const now = Number(at.vision?.querySelector<HTMLElement>("[data-index]")?.dataset.index ?? 0), middleY = box.top + box.height / 2, seen = !front && !calm && middleY > h * 0.15 && middleY < h * 0.95;
-      if (!seen) wordAt = -1; else if (now !== word || wordAt < 0) { word = now; wordAt = play; }
-      const wish = seen && form === word && play - wordAt < 3.7 && play - wordAt > 0.25;
-      if (!rest) morph = clamp(morph + (wish ? delta : -delta) / 1.25);
+      const blend = shared.uBlend;
+      if (now !== word) {
+        shared.uFrom.value.copy(shared.uForm.value); shared.uForm.value.set(+(now === 0), +(now === 1), +(now === 2));
+        blend.value = word < 0 || morph === 0 ? 1 : 0; word = now;
+      }
+      if (!rest) blend.value = clamp(blend.value + delta / WORD);
+      if (!rest) morph = clamp(morph + (seen ? delta : -delta) / WORD);
       if (calm || front) morph = 0;
-      if (morph === 0 && word >= 0) { form = word; shared.uForm.value.set(+(form === 0), +(form === 1), +(form === 2)); }
       shared.uMorph.value = morph;
       shared.uLeave.value = leave;
       shared.uAlpha.value = 1;

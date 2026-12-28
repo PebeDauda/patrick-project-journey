@@ -47,3 +47,5 @@ Hjernen er Patricks eksisterende illustration, gjort skarp uden at ændre motive
 - Logobåndet viser 3D-figurer i samme metal med pink kant (Patrick: «skide godt arbejde med ringen»): WOBS er en dokumentmappe, NEURO er hjernen med logoet foran, NEURO Ring er ringen, PatrickOS er en computer. Laves med `node scripts/baand-3d.mjs`. Website-templates er Patricks egen template, ikke et projekt, og nævnes ikke på siden.
 - Hjernen ved «Forbindelser» styres kun af ordet i overskriften, aldrig af scroll (Patrick 28.12.2026). Sektionen er én skærm høj. De løse folder bruger samme relief og lys (`reliefLight`) som den hele hjerne, ellers ses et hop fra fladt til 3D.
 - Projekternes udkast står stille øverst i kortet og følger aldrig med ned over status. «Se status» får ingen boks, tastaturfokus vises som en tykkere streg (Patrick 28.12.2026).
+- Hjernens former går direkte over i hinanden på 1,2 sekund, samtidig med at ordet skifter, og bliver stående, så længe ordet står. Den må ikke samle sig før ordet (Patrick: «for hurtig», 28.12.2026).
+- Projekter og hjemmesider står altid i alfabetisk rækkefølge, både i menuen og på siderne (Patrick 28.12.2026).

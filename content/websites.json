@@ -23,74 +23,8 @@
   },
   {
     "locale": "da",
-    "id": "teamnord",
-    "index": "02",
-    "name": "Team Nord",
-    "state": "building",
-    "url": "https://teamnord-demo.pages.dev",
-    "text": "Ny hjemmeside til et firma, der udlejer mandskab og udfører nedrivning på hele Sjælland. Bygget med film og tegninger, der følger scroll.",
-    "next": "Lancering på teamnord.net.",
-    "link": "Se demoen"
-  },
-  {
-    "locale": "en",
-    "id": "teamnord",
-    "index": "02",
-    "name": "Team Nord",
-    "state": "building",
-    "url": "https://teamnord-demo.pages.dev",
-    "text": "A new website for a company that provides crews and carries out demolition across Sjælland. Built with film and drawings that follow the scroll.",
-    "next": "Launch on teamnord.net.",
-    "link": "See the demo"
-  },
-  {
-    "locale": "da",
-    "id": "wobs",
-    "index": "03",
-    "name": "WOBS",
-    "state": "building",
-    "url": "https://wobs-design-demo.patrickbennett.chatgpt.site/",
-    "text": "Designudkast til World of jobs: en guidet jobsøgning, der bygger på kandidatens egne, bekræftede erfaringer. Demoen bruger opdigtede eksempeldata.",
-    "next": "Afklare krav, privatliv og den rigtige kandidatoplevelse.",
-    "link": "Se demoen"
-  },
-  {
-    "locale": "en",
-    "id": "wobs",
-    "index": "03",
-    "name": "WOBS",
-    "state": "building",
-    "url": "https://wobs-design-demo.patrickbennett.chatgpt.site/",
-    "text": "A design draft for World of jobs: a guided job search built on the candidate’s own, confirmed experience. The demo uses fictional sample data.",
-    "next": "Settle requirements, privacy and the real candidate experience.",
-    "link": "See the demo"
-  },
-  {
-    "locale": "da",
-    "id": "portfolio",
-    "index": "04",
-    "name": "Portfolio",
-    "state": "live",
-    "url": "https://patrick-bennett-portfolio.ppbb94.workers.dev",
-    "text": "Min portfolio med cases fra events, branding og kommercielle projekter. Findes på dansk og engelsk.",
-    "next": "Sikkerhedsgennemgang af siden.",
-    "link": "Åbn siden"
-  },
-  {
-    "locale": "en",
-    "id": "portfolio",
-    "index": "04",
-    "name": "Portfolio",
-    "state": "live",
-    "url": "https://patrick-bennett-portfolio.ppbb94.workers.dev",
-    "text": "My portfolio, with cases from events, branding and commercial projects. Available in Danish and English.",
-    "next": "A security review of the site.",
-    "link": "Open the site"
-  },
-  {
-    "locale": "da",
     "id": "neuro",
-    "index": "05",
+    "index": "02",
     "name": "NEURO",
     "state": "building",
     "url": "https://neuro-patrick-preview.pages.dev",
@@ -101,7 +35,7 @@
   {
     "locale": "en",
     "id": "neuro",
-    "index": "05",
+    "index": "02",
     "name": "NEURO",
     "state": "building",
     "url": "https://neuro-patrick-preview.pages.dev",
@@ -111,8 +45,30 @@
   },
   {
     "locale": "da",
+    "id": "portfolio",
+    "index": "03",
+    "name": "Portfolio",
+    "state": "live",
+    "url": "https://patrick-bennett-portfolio.ppbb94.workers.dev",
+    "text": "Min portfolio med cases fra events, branding og kommercielle projekter. Findes på dansk og engelsk.",
+    "next": "Sikkerhedsgennemgang af siden.",
+    "link": "Åbn siden"
+  },
+  {
+    "locale": "en",
+    "id": "portfolio",
+    "index": "03",
+    "name": "Portfolio",
+    "state": "live",
+    "url": "https://patrick-bennett-portfolio.ppbb94.workers.dev",
+    "text": "My portfolio, with cases from events, branding and commercial projects. Available in Danish and English.",
+    "next": "A security review of the site.",
+    "link": "Open the site"
+  },
+  {
+    "locale": "da",
     "id": "project-journey",
-    "index": "06",
+    "index": "04",
     "name": "Project Journey",
     "state": "live",
     "url": "/",
@@ -123,12 +79,56 @@
   {
     "locale": "en",
     "id": "project-journey",
-    "index": "06",
+    "index": "04",
     "name": "Project Journey",
     "state": "live",
     "url": "/",
     "text": "The site you are on now. It brings together the projects, the process and the person behind NeuroDevergents in one story.",
     "next": "More projects, once they are ready to be shown.",
     "link": "See the journey"
+  },
+  {
+    "locale": "da",
+    "id": "teamnord",
+    "index": "05",
+    "name": "Team Nord",
+    "state": "building",
+    "url": "https://teamnord-demo.pages.dev",
+    "text": "Ny hjemmeside til et firma, der udlejer mandskab og udfører nedrivning på hele Sjælland. Bygget med film og tegninger, der følger scroll.",
+    "next": "Lancering på teamnord.net.",
+    "link": "Se demoen"
+  },
+  {
+    "locale": "en",
+    "id": "teamnord",
+    "index": "05",
+    "name": "Team Nord",
+    "state": "building",
+    "url": "https://teamnord-demo.pages.dev",
+    "text": "A new website for a company that provides crews and carries out demolition across Sjælland. Built with film and drawings that follow the scroll.",
+    "next": "Launch on teamnord.net.",
+    "link": "See the demo"
+  },
+  {
+    "locale": "da",
+    "id": "wobs",
+    "index": "06",
+    "name": "WOBS",
+    "state": "building",
+    "url": "https://wobs-design-demo.patrickbennett.chatgpt.site/",
+    "text": "Designudkast til World of jobs: en guidet jobsøgning, der bygger på kandidatens egne, bekræftede erfaringer. Demoen bruger opdigtede eksempeldata.",
+    "next": "Afklare krav, privatliv og den rigtige kandidatoplevelse.",
+    "link": "Se demoen"
+  },
+  {
+    "locale": "en",
+    "id": "wobs",
+    "index": "06",
+    "name": "WOBS",
+    "state": "building",
+    "url": "https://wobs-design-demo.patrickbennett.chatgpt.site/",
+    "text": "A design draft for World of jobs: a guided job search built on the candidate’s own, confirmed experience. The demo uses fictional sample data.",
+    "next": "Settle requirements, privacy and the real candidate experience.",
+    "link": "See the demo"
   }
 ]

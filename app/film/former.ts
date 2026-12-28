@@ -20,11 +20,14 @@ function tree(count: number) {
 }
 
 export const formGlsl = /* glsl */ `
-  uniform float uMorph; uniform vec3 uForm;
+  uniform float uMorph, uBlend; uniform vec3 uForm, uFrom;
+  // Hvor meget af hver form folden er i lige nu. Folderne slipper lidt forskudt, når ordet skifter.
+  vec3 formWeight(float i) { float late = fract(i * .618) * .35; return mix(uFrom, uForm, smoothstep(late, .65 + late, uBlend)); }
   // Banen, som folderne følger hinanden i.
   vec3 track(float a) { return vec3(.45 * cos(a), .27 * sin(a * 2.), .16 * sin(a)); }
   // xyz: plads. w: drejning. Størrelsen kommer ud i size.
   vec4 formAt(float i, float total, vec4 branch, float time, out float size) {
+    vec3 w = formWeight(i);
     float a = 6.2832 * (i / total) - time * .42;
     vec3 on = track(a), next = track(a - .05);
     vec4 follow = vec4(on, atan(next.y - on.y, next.x - on.x));
@@ -32,8 +35,11 @@ export const formGlsl = /* glsl */ `
     vec4 grow = vec4(cos(turn) * r, sin(turn) * r, .1 - r * .35, turn);
     float sway = sin(time * .9 + branch.y * 5.) * .012 * (branch.y + .45) * 2.;
     vec4 split = vec4(branch.x + sway, branch.y, sin(i * 2.1) * .05, branch.z);
-    size = uForm.x * .125 + uForm.y * (.075 + r * .26) * (1. + .07 * sin(time * 2.2 - r * 14.)) + uForm.z * branch.w;
-    return follow * uForm.x + grow * uForm.y + split * uForm.z;
+    size = w.x * .125 + w.y * (.075 + r * .26) * (1. + .07 * sin(time * 2.2 - r * 14.)) + w.z * branch.w;
+    // Drejningen blandes som retning, så folderne tager den korte vej rundt.
+    float lean = atan(dot(w, vec3(sin(follow.w), sin(grow.w), sin(split.w))), dot(w, vec3(cos(follow.w), cos(grow.w), cos(split.w))));
+    float between = 1. - max(w.x, max(w.y, w.z));
+    return vec4(follow.xyz * w.x + grow.xyz * w.y + split.xyz * w.z + vec3(0., 0., between * .3), lean);
   }`;
 
 /** Lysende streger under formerne, tegnet som perler med et løbende glimt. */
@@ -52,9 +58,10 @@ export function formLines(count: number, shared: Record<string, THREE.IUniform>)
   const points = new THREE.Points(geometry, new THREE.ShaderMaterial({
     transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: shared,
     vertexShader: /* glsl */ `
-      attribute vec2 aKind; uniform float uSize, uTime, uDpr, uDepth, uAlpha, uMorph; uniform vec3 uForm; varying float vA;
+      attribute vec2 aKind; uniform float uSize, uTime, uDpr, uDepth, uAlpha, uMorph, uBlend; uniform vec3 uForm, uFrom; varying float vA;
       void main() {
-        float own = aKind.x < .5 ? uForm.x : aKind.x < 1.5 ? uForm.y : uForm.z, d = fract(uTime * .38) * 1.4 - aKind.y;
+        vec3 lit = uFrom * (1. - smoothstep(0., .35, uBlend)) + uForm * smoothstep(.65, 1., uBlend);
+        float own = aKind.x < .5 ? lit.x : aKind.x < 1.5 ? lit.y : lit.z, d = fract(uTime * .38) * 1.4 - aKind.y;
         float spark = d > 0. ? exp(-d * 6.) : exp(d * 50.);
         vA = own * uAlpha * smoothstep(.35 + aKind.y * .3, .65 + aKind.y * .3, uMorph) * (.3 + spark * .7);
         vec4 mv = modelViewMatrix * vec4(position * uSize, 1.);
