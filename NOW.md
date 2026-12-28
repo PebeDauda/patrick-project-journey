@@ -3,10 +3,10 @@
 **Næste handling:** Når Patricks nye portfolio er udgivet (en anden agent arbejder på den), gennemgås den, og Portfolio opdateres her: tekst, billeder og filmklip i `content/websites.json` og `public/assets/sider/` (`scripts/sidebilleder.mjs` og `scripts/sidefilm.mjs`). Kontrollér først, at https://patrick-bennett-portfolio.ppbb94.workers.dev er skiftet.
 
 ## Senest, 28.12.2026 aften (udgivet og kontrolleret)
-- **Bunden:** bio, logo og salgstale er én sektion (`app/film/pitch.tsx`). Teksten er et udkast, Patrick må rette.
+- **Bunden:** bio, logo og salgstale er én sektion (`app/film/pitch.tsx`). Teksten er skrevet med skillen `copywriting` og er et udkast, Patrick må rette.
 - **Introen:** «Det begyndte med en idé.», uden antal projekter. Den dækker fra første billede.
 - **Hjernen:** stilbilledet er taget fra 3D-scenen (`scripts/stillhjerne.mjs`), og formen i «Forbindelser» skifter sammen med ordet.
-- **Logobåndet** har 3D-figurer (`scripts/baand-3d.mjs`). Store udgaver ligger i Patricks mappe NEURODEVERGENTS.
+- **Logobåndet** har 3D-figurer (`scripts/baand-3d.mjs`). Store udgaver ligger i Patricks mappe NEURODEVERGENTS. Dér ligger også WOBS i jakkesæt (`WOBS-Executive-3D/`), som ikke bruges på siden.
 - **Forsiden** henter alt på 2,2 til 2,5 sekunder mod 3 til 8 før.
 - **GitHub:** `neurodevergents-film` er standardgren. `main` er august-versionen og bruges ikke.
 - **Åbent:** næste skridt for NEURO Ring i `content/projects.json` er forældet, hentning i baggrunden blev bekræftet på telefonen 28.12.

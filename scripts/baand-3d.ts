@@ -17,8 +17,8 @@ async function trimmed(src: string) {
   const [word, w] = sheet(x1 - x0 + 1, y1 - y0 + 1); w.drawImage(image, -x0, -y0); return word;
 }
 /** Giver et enkelt logo samme mørke kant og pink skygge som NEURO-logoet har i forvejen. */
-function sticker(word: HTMLCanvasElement) {
-  const k = 900 / word.width, w = 900, h = word.height * k, line = h * 0.085, pad = Math.ceil(line * 2.2), [out, ctx] = sheet(w + pad * 2, h + pad * 2);
+function sticker(word: HTMLCanvasElement, w = 900, edge = 0.085) {
+  const k = w / word.width, h = word.height * k, line = h * edge, pad = Math.ceil(line * 2.2), [out, ctx] = sheet(w + pad * 2, h + pad * 2);
   const tint = (color: string) => { const [c, t] = sheet(w, h); t.drawImage(word, 0, 0, w, h); t.globalCompositeOperation = "source-in"; t.fillStyle = color; t.fillRect(0, 0, w, h); return c; };
   const around = (c: HTMLCanvasElement, r: number, dy: number) => { for (let i = 0; i < 48; i++) ctx.drawImage(c, pad + Math.cos((i / 24) * Math.PI) * r, pad + dy + Math.sin((i / 24) * Math.PI) * r); };
   around(tint("#2a0d33"), line, line * 0.5); ctx.drawImage(tint("#e2487f"), pad, pad + line * 0.55); ctx.drawImage(word, pad, pad, w, h); return out;
@@ -77,6 +77,30 @@ if (which === "neuro-ring") {
   [-0.6, 0.6].forEach((x) => { box(figure, 0.17, 0.13, d + 0.05, 0.03, pink, x, 0.37); });
   const word = sticker(await trimmed("/wobs.png")); [0, Math.PI].forEach((a) => { const side = new THREE.Group(), text = raised(word, 0.5, 30, 0, 0.075); text.position.z = d / 2 - 30; side.add(text); side.rotation.y = a; side.position.y = -0.17; figure.add(side); });
   pose = (u) => { figure.rotation.y = Math.PI * u - 0.42 * Math.sin(TAU * u); figure.position.y = Math.sin(TAU * u) * 0.015; };
+} else if (which === "wobs-executive") {
+  // Hjernen i jakkesæt. Målene er logoets egne punkter (2400 x 1980), så alt sidder som i originalen.
+  const U = 1 / 1090, at = (x: number, y: number, z: number) => [(x - 1200) * U, (1010 - y) * U, z] as const, light = new THREE.Vector2(-0.5, 0.7), turn = { value: 0 };
+  const body = async (src: string, x: number, y: number, z: number, deep: number, gain: number, below: number, round: number, fine: number, plain = false) => {
+    const image = await load(src), w = image.naturalWidth, h = image.naturalHeight, all = h + below, [c, ctx] = sheet(w, all); ctx.drawImage(image, 0, 0); if (below) ctx.drawImage(image, 0, h - 3, w, 2, 0, h - 1, w, below + 1);
+    const map = new THREE.CanvasTexture(c); map.anisotropy = 16; map.colorSpace = THREE.NoColorSpace;
+    const uniforms = { uMap: { value: map }, uRelief: { value: reliefMap(c as unknown as HTMLImageElement, 512, Math.round((512 * all) / w), round, fine) }, uRise: { value: 1 }, uTime: { value: 0 }, uLight: { value: light }, uDeep: { value: deep }, uGain: { value: gain }, uCut: { value: (below * 0.82) / all }, uPlain: { value: plain ? 1 : 0 }, uTurn: turn };
+    [1, -1].forEach((side) => { const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, all / w, 360, 300), new THREE.ShaderMaterial({ uniforms: { ...uniforms, uSide: { value: side } }, side: THREE.DoubleSide,
+      vertexShader: "uniform sampler2D uRelief; uniform float uSide, uDeep; varying vec2 vUv, vPlane; void main(){ vUv = uv; vPlane = position.xy; vec2 h = texture2D(uRelief, uv).bg; gl_Position = projectionMatrix * modelViewMatrix * vec4(position.xy, max(h.r * uDeep + h.g * .05 - .06, 0.) * uSide, 1.); }",
+      fragmentShader: `uniform sampler2D uMap; uniform float uGain, uCut, uSide, uPlain, uTurn; varying vec2 vUv, vPlane; ${reliefLight} void main(){
+        if (texture2D(uMap, vUv).a < .5 || vUv.y < uCut) discard;
+        // Yderst buer formen stejlt væk. Tegningen trækkes lidt ind, så folderne fortsætter rundt om kanten, og bagsiden af jakken er bare stof.
+        float rim = 1. - smoothstep(.05, .62, texture2D(uRelief, vUv).b); vec2 at = uPlain > .5 ? vUv : vec2(.5, .54) + (vUv - vec2(.5, .54)) * (1. - .19 * (uSide > 0. ? rim : 1.) * clamp((.5 - vUv.x) * uTurn * 9., 0., 1.));
+        vec4 art = texture2D(uMap, at); vec3 ink = uPlain > .5 && uSide < 0. ? vec3(.16, .085, .17) : mix(vec3(.2, .06, .18), art.rgb, art.a);
+        gl_FragColor = vec4(pow(reliefLight(ink, at, vPlane, 0., 0.), vec3(uGain)), 1.); }` }));
+      mesh.scale.setScalar(w * U); mesh.position.set(...at(x + w / 2, y + all / 2, z)); figure.add(mesh); });
+  };
+  await body("/executive/jakke.png", 390, 820, 0, 0.24, 0.76, 420, 34, 3, true); await body("/executive/hjerne.png", 660, 197, 0.06, 0.26, 1, 0, 39, 4);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.2, 0.3, 48), new THREE.MeshBasicMaterial({ color: "#2c1230" })); neck.position.set(...at(1215, 960, 0)); neck.scale.z = 0.7; figure.add(neck);
+  const word = await trimmed("/executive/ord.png"), line = await trimmed("/executive/linje.png");
+  const put = (art: HTMLCanvasElement, wide: number, y: number, z: number, depth: number, edge: number) => { const c = sticker(art, 1500, edge), grown = c.width / 1500, text = raised(c, (wide * U * grown * c.height) / c.width, 30, 0, depth); text.position.set(...at(1200, y, z - 30)); figure.add(text); };
+  put(word, 1764, 1515, 0.2, 0.13, 0.05); put(line, 1435, 1815, 0.24, 0.04, 0.24);
+  pose = (u) => { const a = sway(u, 0.46); turn.value = a; figure.rotation.set(-0.2 + Math.sin(TAU * 2 * u) * 0.025, a, 0); figure.position.y = Math.sin(TAU * u) * 0.015; light.x = -0.5 - Math.sin(a) * 0.8; };
+  figure.scale.setScalar(0.94); scene.rotation.z = -0.03;
 } else if (which === "neuro") {
   // Appens eget mærke: hjernen med ordet foran.
   const art = await load("/hjerne.webp"), [c, ctx] = sheet(1400, 1389); ctx.drawImage(art, 0, 0, 1400, 1389); const map = new THREE.CanvasTexture(c); map.anisotropy = 16; map.colorSpace = THREE.NoColorSpace;

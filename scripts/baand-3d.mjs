@@ -1,5 +1,5 @@
 // Laver logobåndets 3D-figurer i public/assets/baand: <navn>-3d.webp (i bevægelse) og <navn>-stille.webp (mindre bevægelse).
-// Brug: node scripts/baand-3d.mjs [wobs neuro neuro-ring patrickos]   PROEVE=<mappe> gemmer et kontaktark pr. figur, PROEVE_KUN=1 laver kun arket.
+// Brug: node scripts/baand-3d.mjs [wobs neuro neuro-ring patrickos wobs-executive]   PROEVE=<mappe> gemmer et kontaktark pr. figur, PROEVE_KUN=1 laver kun arket.
 // STOR=<mappe> gemmer i stedet store udgaver med gennemsigtig baggrund: stillbillede (PNG) og bevægelse (WebP og MOV).
 import { execFile, execFileSync } from 'node:child_process'; import { promisify } from 'node:util'; import { createRequire } from 'node:module'; import fs from 'node:fs'; import http from 'node:http'; import os from 'node:os'; import path from 'node:path';
 import { build } from 'esbuild';
@@ -9,6 +9,8 @@ const names = process.argv.length > 2 ? process.argv.slice(2) : ['wobs', 'neuro'
 const { outputFiles } = await build({ entryPoints: [path.join(here, 'baand-3d.ts')], bundle: true, write: false, format: 'esm', target: 'es2022' });
 const read = f => fs.readFileSync(path.join(assets, f));
 const files = { '/': ['text/html', '<canvas></canvas><script type="module" src="/film.js"></script>'], '/film.js': ['text/javascript', outputFiles[0].text], '/neuro.png': ['image/png', read('projects/neuro-wordmark.png')], '/wobs.png': ['image/webp', read('projects/wobs-wordmark-light.webp')], '/patrickos.png': ['image/webp', read('baand/patrickos.webp')], '/hjerne.webp': ['image/webp', read('hjerne/hel.webp')] };
+// Hjernen i jakkesæt bruges ikke på siden. Dens lag ligger i Patricks grafikmappe: LAG=<mappe med jakke, hjerne, ord og linje som PNG>.
+if (process.env.LAG) for (const f of ['jakke', 'hjerne', 'ord', 'linje']) files[`/executive/${f}.png`] = ['image/png', fs.readFileSync(path.join(process.env.LAG, `${f}.png`))];
 const server = http.createServer((q, s) => { const f = files[q.url]; if (!f) { s.statusCode = 404; return s.end(); } s.setHeader('content-type', f[0]); s.end(f[1]); }).listen(0, '127.0.0.1');
 await new Promise(r => server.once('listening', r));
 const browser = await pw.chromium.launch({ channel: 'chromium', args: ['--use-angle=metal'] });
