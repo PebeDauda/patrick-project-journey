@@ -1,0 +1,12 @@
+{
+  // Den offentlige adresse: https://neurodevergents.pages.dev
+  // Et lille Pages-projekt, der sender alt videre til workeren med selve siden
+  // (wrangler.deploy.jsonc). Udgives med `npm run deploy:adresse`, og kun når
+  // noget i denne mappe ændres. Mappen må ikke hedde `pages`, det er et
+  // reserveret navn i Next.js.
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "neurodevergents",
+  "pages_build_output_dir": "./public",
+  "compatibility_date": "2026-05-01",
+  "services": [{ "binding": "SITE", "service": "patrick-project-journey" }]
+}

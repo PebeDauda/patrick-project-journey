@@ -26,23 +26,23 @@ export type Website = {
 };
 
 const copy = {
-  da: { titleA: "Alt det, jeg", titleB: "bygger på.", intro: "Færdige sider, sider på vej og de projekter, der stadig ligger på værkstedet.", live: "Live", building: "Under opbygning", next: "Næste skridt", shot: "Skærmbillede af", bench: "På værkstedet", benchText: "Projekter, der ikke er hjemmesider, eller som endnu ikke er klar til at blive åbnet for andre.", back: "Tilbage til rejsen", list: "Hjemmesider" },
-  en: { titleA: "Everything I am", titleB: "building.", intro: "Finished sites, sites on their way and the projects still in the workshop.", live: "Live", building: "In progress", next: "Next step", shot: "Screenshot of", bench: "In the workshop", benchText: "Projects that are not websites, or that are not yet ready to be opened to others.", back: "Back to the journey", list: "Websites" },
+  da: { titleA: "Hjemmesider,", titleB: "jeg bygger.", intro: "Her er de færdige hjemmesider og dem, der er på vej.", live: "Live", building: "Under opbygning", next: "Næste skridt", shot: "Skærmbillede af", bench: "På værkstedet", benchText: "Mine andre projekter: apps, værktøjer og skabeloner. Tryk på et navn med pil for at læse mere.", back: "Tilbage til rejsen", list: "Hjemmesider" },
+  en: { titleA: "Websites", titleB: "I build.", intro: "Here are the finished websites and the ones on their way.", live: "Live", building: "In progress", next: "Next step", shot: "Screenshot of", bench: "In the workshop", benchText: "My other projects: apps, tools and templates. Choose a name with an arrow to read more.", back: "Back to the journey", list: "Websites" },
 };
 
-const workshop: Record<Locale, [string, string, string][]> = {
+const workshop: Record<Locale, [string, string, string, string?][]> = {
   da: [
-    ["WOBS til Claude Desktop", "Motoren bag WOBS: en guidet samtale, der samler kandidatens egne erfaringer.", "Under udvikling"],
-    ["NEURO-appen", "En rolig app med ét lille skridt ad gangen og plads til fællesskab.", "Prototype"],
-    ["PatrickOS", "Et arbejdsrum til AI-specialister med tydelige roller, kontekst og menneskelig godkendelse.", "Fundament"],
-    ["Jobscan", "Et værktøj, der finder jobopslag, sorterer dem og samler materialet ét sted.", "I brug"],
+    ["WOBS til Claude Desktop", "Motoren bag WOBS: en guidet samtale, der samler kandidatens egne erfaringer.", "Under udvikling", "wobs"],
+    ["NEURO-appen", "En rolig app med ét lille skridt ad gangen og plads til fællesskab.", "Prototype", "neuro"],
+    ["NEURO Ring", "En privat iPhone-app, der henter målinger direkte fra en smartring og forklarer dem.", "I brug", "neuro-ring"],
+    ["PatrickOS", "Et arbejdsrum til AI-specialister med tydelige roller, kontekst og menneskelig godkendelse.", "Fundament", "patrickos"],
     ["Website-templates", "Færdige sider med bevægelse til udvalgte brancher. Den første er til coaches.", "Udkast"],
   ],
   en: [
-    ["WOBS for Claude Desktop", "The engine behind WOBS: a guided conversation that gathers the candidate’s own experience.", "In development"],
-    ["The NEURO app", "A calm app that takes one small step at a time, with room for community.", "Prototype"],
-    ["PatrickOS", "A workspace for AI specialists with clear roles, context and human approval.", "Foundation"],
-    ["Jobscan", "A tool that finds job listings, sorts them and keeps the material in one place.", "In use"],
+    ["WOBS for Claude Desktop", "The engine behind WOBS: a guided conversation that gathers the candidate’s own experience.", "In development", "wobs"],
+    ["The NEURO app", "A calm app that takes one small step at a time, with room for community.", "Prototype", "neuro"],
+    ["NEURO Ring", "A private iPhone app that reads measurements directly from a smart ring and explains them.", "In use", "neuro-ring"],
+    ["PatrickOS", "A workspace for AI specialists with clear roles, context and human approval.", "Foundation", "patrickos"],
     ["Website templates", "Ready-made sites with motion for selected industries. The first is for coaches.", "Draft"],
   ],
 };
@@ -137,11 +137,11 @@ export default function Websites({ websites }: { websites: Record<Locale, Websit
       })}
       <section className="workshop" id="vaerksted" aria-labelledby="vaerksted-navn">
         <div><h2 id="vaerksted-navn">{t.bench}</h2><p>{t.benchText}</p></div>
-        <ul>{workshop[locale].map(([name, text, state]) => <li key={name}><h3>{name}</h3><p>{text}</p><span>{state}</span></li>)}</ul>
+        <ul>{workshop[locale].map(([name, text, state, id]) => <li key={name}><h3>{id ? <a href={`/projekter#${id}`}>{name}<Arrow /></a> : name}</h3><p>{text}</p><span>{state}</span></li>)}</ul>
       </section>
       <footer className="v4-footer" id="slut">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <div className="closing-logo" data-film="logo"><img src="/assets/neurodevergents.png" alt="NeuroDevergents" width={4899} height={887} loading="lazy" /></div>
+        <div className="closing-logo" data-film="logo"><img src="/assets/neurodevergents-3d.webp" alt="NeuroDevergents" width={3600} height={800} loading="lazy" /></div>
         <div><a href="/">{t.back}<Arrow /></a><a className="footer-mail" href={mailTo(locale)}>{MAIL}</a><span>Patrick Bennett · 2026</span></div>
       </footer>
     </main>

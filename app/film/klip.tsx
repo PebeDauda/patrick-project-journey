@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export const counts: Record<string, number> = { "ink-art": 4, teamnord: 4, wobs: 4, neuro: 3, portfolio: 4, "project-journey": 4 };
+export const counts: Record<string, number> = { "ink-art": 4, teamnord: 4, wobs: 4, neuro: 3, portfolio: 4, "project-journey": 4, begyndelsen: 1 };
 
 type Props = {
   site: string;

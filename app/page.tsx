@@ -1,40 +1,5 @@
-import projectsContent from "../content/projects.json";
 import Journey from "./journey";
-import type {Locale, Project} from "./types";
-import {sanityFetch} from "./sanity/live";
-import {projectsQuery} from "./sanity/queries";
-
-// Sitet bruger ikke semikolon. Står der ét i Sanity, vises det som to sætninger.
-const tidy = <T,>(value: T): T =>
-  JSON.parse(JSON.stringify(value).replace(/; (\p{Ll})/gu, (_, letter: string) => `. ${letter.toUpperCase()}`));
-
-const byLocale = (projects: Project[]): Record<Locale, Project[]> => ({
-  da: projects.filter((project) => project.locale === "da"),
-  en: projects.filter((project) => project.locale === "en"),
-});
-
-// Delvise data er værre end ingen data: så hellere falde tilbage til det
-// indbyggede indhold end vise en oversigt med huller i.
-const visibleProjectIds = ["neuro", "wobs", "portfolio", "patrickos"];
-const isComplete = (data: Record<Locale, Project[]>) =>
-  (["da", "en"] as Locale[]).every(locale =>
-    visibleProjectIds.every(id => data[locale].some(project => project.id === id)),
-  );
-
-async function loadProjects(): Promise<Record<Locale, Project[]>> {
-  if (process.env.JOURNEY_REVIEW === "1") return byLocale(projectsContent as Project[]);
-  try {
-    const {data} = await sanityFetch({query: projectsQuery});
-    if (Array.isArray(data)) {
-      const fromSanity = byLocale((data as Project[]).filter(project => visibleProjectIds.includes(project.id)));
-      if (isComplete(fromSanity)) return tidy(fromSanity);
-    }
-  } catch {
-    // Sanity utilgængelig — falder igennem til det indbyggede indhold nedenfor.
-  }
-
-  return byLocale(projectsContent as Project[]);
-}
+import {loadProjects} from "./projects-data";
 
 export default async function Home() {
   return <Journey projects={await loadProjects()} />;

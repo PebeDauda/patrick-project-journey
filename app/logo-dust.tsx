@@ -2,7 +2,7 @@
 import {useEffect,useRef} from "react";
 import type {RefObject} from "react";
 
-// The original PNG supplies both the intact artwork and every particle's RGB.
+// The rendered 3D logo (scripts/logo3d.mjs) supplies both the intact artwork and every particle's RGB.
 // No recolouring, blend-mode tint, generated lettering or substitute logo.
 export default function LogoDust({elapsed,active,reduced}:{elapsed:RefObject<number>;active:boolean;reduced:boolean}){
  const host=useRef<HTMLDivElement>(null),canvas=useRef<HTMLCanvasElement>(null);
@@ -22,7 +22,7 @@ export default function LogoDust({elapsed,active,reduced}:{elapsed:RefObject<num
    ready=true;el.dataset.ready="true";el.dataset.particles=String(grains.length);
   };
   const ro=new ResizeObserver(()=>{if(image.naturalWidth)prepare()});ro.observe(el);
-  image.src="/assets/neurodevergents.png";image.decode().then(()=>{if(alive)prepare()}).catch(()=>{el.dataset.fallback="true"});
+  image.src="/assets/neurodevergents-3d.webp";image.decode().then(()=>{if(alive)prepare()}).catch(()=>{el.dataset.fallback="true"});
   const draw=(now:number)=>{frame=requestAnimationFrame(draw);if(!ready||document.hidden||now-last<30)return;last=now;
    const ms=reduced?3000:elapsed.current;if(ms<1500)return;ctx!.clearRect(0,0,w,h);
    const fadeIn=reduced?1:Math.min(1,Math.max(0,(ms-1500)/450));ctx!.globalAlpha=fadeIn;
@@ -40,5 +40,5 @@ export default function LogoDust({elapsed,active,reduced}:{elapsed:RefObject<num
   frame=requestAnimationFrame(draw);
   return()=>{alive=false;cancelAnimationFrame(frame);ro.disconnect();grains=[];sample.width=sample.height=0;delete el.dataset.ready};
  },[active,reduced,elapsed]);
- return <div className="logo-dust" ref={host} role="img" aria-label="NEURODEVERGENTS"><img className="logo-dust-fallback" src="/assets/neurodevergents.png" alt="" width="4899" height="887"/><canvas ref={canvas} aria-hidden="true"/></div>
+ return <div className="logo-dust" ref={host} role="img" aria-label="NEURODEVERGENTS"><img className="logo-dust-fallback" src="/assets/neurodevergents-3d.webp" alt="" width="3600" height="800"/><canvas ref={canvas} aria-hidden="true"/></div>
 }

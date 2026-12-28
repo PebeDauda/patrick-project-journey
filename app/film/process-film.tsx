@@ -49,6 +49,7 @@ export default function ProcessFilm({ locale }: { locale: Locale }) {
   const section = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const [need, setNeed] = useState(0);
+  const [missing, setMissing] = useState("");
   const t = text[locale];
   const [id, name, , insight, action] = t.needs[need];
 
@@ -98,9 +99,9 @@ export default function ProcessFilm({ locale }: { locale: Locale }) {
                 </div>
               )}
               {i === 1 && <div className="film-note" key={id}><small>{t.insight} · {name}</small><strong>{insight}</strong><span>{action}</span></div>}
-              {i === 2 && <div className="film-note"><small>{t.actual}</small><strong>{name}</strong><a href={`#preview-${id}`}>{t.see}<Arrow /></a></div>}
+              {i === 2 && <div className="film-note"><small>{t.actual}</small><strong>{name}</strong><a href={`/projekter#${id}`}>{t.see}<Arrow /></a></div>}
               {i === 3 && <ul className="film-checks">{t.checks.map((check, n) => <li key={check} style={{ "--n": n } as React.CSSProperties}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" /></svg>{check}</li>)}</ul>}
-              {i === 4 && <a className="film-all" href="/hjemmesider">{t.all}<Arrow /></a>}
+              {i === 4 && <a className="film-all" href="/projekter">{t.all}<Arrow /></a>}
             </li>
           ))}
         </ol>
@@ -120,7 +121,7 @@ export default function ProcessFilm({ locale }: { locale: Locale }) {
             })}
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {PHONES[id] && <div className="film-phone"><img src={PHONES[id]} alt="" width={390} height={844} loading="lazy" /></div>}
+          {PHONES[id] && missing !== id && <div className="film-phone"><img src={PHONES[id]} alt="" width={390} height={844} onError={() => setMissing(id)} /></div>}
         </div>
 
         <nav className="film-nav" aria-label={t.process}>

@@ -69,3 +69,4 @@ qa/browser-check/
 qa/02-film/kontrol/
 qa/02-film/midte/
 qa/01-synlige-fejl/foer-efter.html
+qa/**/proever/

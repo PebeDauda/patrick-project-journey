@@ -4,7 +4,7 @@
   "frontMatter.framework.id": "next",
   "frontMatter.framework.startCommand": "npm run dev",
   "frontMatter.preview.host": "http://localhost:5173",
-  "frontMatter.website.host": "https://patrick-project-journey.patrickbennett.chatgpt.site",
+  "frontMatter.website.host": "https://neurodevergents.pages.dev",
   "frontMatter.content.publicFolder": "public",
   "frontMatter.content.pageFolders": [
     {

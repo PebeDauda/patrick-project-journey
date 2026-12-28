@@ -2,9 +2,8 @@
 
 ## Aktuel preview · 30. oktober 2026
 
-**Aktuel side (27.12.2026):** https://patrick-project-journey.ppbb94.workers.dev, fra grenen `neurodevergents-film`. Se `NOW.md`. Resten af filen er historik.
+**Aktuel side (27.12.2026):** https://neurodevergents.pages.dev, fra grenen `neurodevergents-film`. Se `NOW.md`. Resten af filen er historik.
 
-Denne gren (`preview/project-journey-redesign`) gemmer den nye Project Journey-version. Den er offentligt hostet på [Project Journey](https://patrick-project-journey.patrickbennett.chatgpt.site), uafhængigt af en lokal computer. GitHub-grenen `main` og den separate Workers-adresse er ikke ændret.
 
 ### Projektstatus
 
@@ -36,8 +35,7 @@ Se [preview-noter](docs/REVIEW-PREVIEW.md) for drift og kilder.
 
 Et levende projektkort over Patricks vigtigste spor: hvor de står nu, hvad næste bevægelse er, og hvad de på sigt skal blive til.
 
-**Live hjemmeside (Cloudflare, primær produktion):** <https://patrick-project-journey.ppbb94.workers.dev>
-**ChatGPT Sites (sekundært/legacy spejl, udgives manuelt ved behov):** <https://patrick-project-journey.patrickbennett.chatgpt.site>
+**Live hjemmeside (Cloudflare, primær produktion):** <https://neurodevergents.pages.dev>
 
 ## Projektstatus
 
@@ -136,11 +134,11 @@ Det hostede Studio peger på `http://localhost:5173`. Det er ikke en fejl: draft
 - **Produktionen kører ældre kode.** `app/api/draft-mode/*` er aldrig blevet udgivet, fordi Sites-udgivelsen er uafklaret. Presentation ville ramme ruter, der ikke findes.
 - **`SANITY_API_READ_TOKEN` kan ikke sættes i produktion herfra.** Sitet hostes af ChatGPT Sites (`.openai/hosting.json`), ikke af en worker i dette repo — der er ingen `wrangler.toml` og ingen secret-mekanisme i kildekoden. Tokenet skal lægges ind gennem Sites' eget udgivelsesflow.
 
-Når Sites-udgivelsen er verificeret, skiftes Presentation til produktionen med:
+Presentation peger på neurodevergents.pages.dev og udgives med:
 
 ```bash
 cd studio
-SANITY_STUDIO_PREVIEW_URL=https://patrick-project-journey.patrickbennett.chatgpt.site npx sanity deploy
+npx sanity deploy
 ```
 
 #### Vigtigt: kun ét Sanity-projekt ad gangen
@@ -241,7 +239,7 @@ Indholdet styres nu af Sanity (studio/), ikke længere kun af content/projects.j
 
 Fortæl mig kort på dansk, hvor projektet står, hvad der er uafklaret, og foreslå kun den næste naturlige bevægelse. Ændr ikke filer, før jeg har godkendt den konkrete ændring.
 
-Efter kodeændringer: kør npm run deploy og verificér, at ændringen er ude på Cloudflare (primær produktion). chatgpt.site er et sekundært spejl og indgår ikke i den normale arbejdsgang — nævn det ikke medmindre Patrick selv spørger.
+Efter kodeændringer: kør npm run deploy og verificér, at ændringen er ude på Cloudflare (primær produktion). chatgpt.site er forældet og bruges ikke.
 
 Når sessionen afsluttes, opdateres README-sektionerne "Projektstatus", "Færdigt", "I gang" og "Næste session".
 ```

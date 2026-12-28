@@ -1,10 +1,9 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
+/* eslint-disable @next/next/no-html-link-for-pages -- fuld indlæsning giver browserens egen bløde overgang mellem siderne */
 import { Arrow } from "../journey-experience";
 import type { Locale } from "../types";
 import { MAIL, mailTo } from "../kontakt";
 import Klip from "./klip";
+import ShowcaseSection from "./showcase-section";
 
 const services = [
   {
@@ -30,60 +29,19 @@ const services = [
 ];
 
 export default function DesignSection({ locale }: { locale: Locale }) {
-  const [selected, select] = useState(0);
-  const [auto, setAuto] = useState(false);
-  const stage = useRef<HTMLDivElement>(null), chosen = useRef(false);
-
-  // Skærmen bladrer selv videre, indtil man vælger noget.
-  useEffect(() => {
-    if (!stage.current) return;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const view = new IntersectionObserver(([entry]) => setAuto(entry.isIntersecting && !reduced.matches && !chosen.current), { threshold: 0.35 });
-    view.observe(stage.current);
-    return () => view.disconnect();
-  }, []);
-  useEffect(() => {
-    if (!auto) return;
-    const timer = setTimeout(() => select((selected + 1) % services.length), 7000);
-    return () => clearTimeout(timer);
-  }, [auto, selected]);
-  const pick = (i: number) => { chosen.current = true; setAuto(false); select(i); };
   const da = locale === "da";
   return (
-    <section id="design" className="design-section" aria-labelledby="design-title">
-      <div className="design-intro">
-        <h2 id="design-title">{da ? "Hjemmesidedesign" : "Website design"}</h2>
-        <p>{da ? "Jeg designer og bygger hjemmesider, der bevæger sig." : "I design and build websites that move."}</p>
-      </div>
-      <div className="design-stage" ref={stage}>
-        <figure className="design-screen">
-          <div className="clip-screen">
-            {services.map(({ site, number }, i) => (
-              <div key={site + number} data-on={selected === i}>
-                <Klip site={site} number={number} active={selected === i} />
-              </div>
-            ))}
-          </div>
-          <figcaption>{services[selected].name}</figcaption>
-        </figure>
-        <fieldset className="design-options" data-auto={auto}>
-          <legend className="sr-only">{da ? "Vælg en ydelse" : "Choose a service"}</legend>
-          {services.map((service, i) => {
-            const [title, description] = service[locale];
-            return (
-              <label key={service.site + service.number}>
-                <input type="radio" name="design-service" value={i} checked={selected === i} onChange={() => pick(i)} onClick={() => pick(i)} />
-                <span><strong>{title}</strong>{description}</span>
-              </label>
-            );
-          })}
-        </fieldset>
-      </div>
-      <div className="design-links">
+    <ShowcaseSection id="design" title={da ? "Hjemmesidedesign" : "Website design"}
+      intro={da ? "Jeg designer og bygger hjemmesider, der bevæger sig." : "I design and build websites that move."}
+      legend={da ? "Vælg en ydelse" : "Choose a service"}
+      items={services.map((service) => ({
+        key: service.site + service.number, name: service.name, title: service[locale][0], text: service[locale][1],
+        screen: (active) => <Klip site={service.site} number={service.number} active={active} />,
+      }))}
+      links={() => <>
         <a href="/hjemmesider">{da ? "Se alle hjemmesider" : "See all websites"}<Arrow /></a>
         <a href={mailTo(locale)}>{da ? "Skriv til mig" : "Write to me"}<Arrow /></a>
         <p>{da ? "Vil du hyre mig? Fortæl kort om dit projekt på" : "Want to hire me? Tell me briefly about your project at"} <a href={mailTo(locale)}>{MAIL}</a></p>
-      </div>
-    </section>
+      </>} />
   );
 }

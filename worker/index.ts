@@ -36,6 +36,18 @@ const SECURITY_HEADERS: Record<string, string> = {
   "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
 };
 
+const ADDRESS = "https://neurodevergents.pages.dev";
+const OLD_HOST = "patrick-project-journey.ppbb94.workers.dev";
+
+// Besøg på den gamle adresse sendes til den nye. Et Studio, der ikke er udgivet igen, viser stadig
+// siden i en ramme fra den gamle, så rammer, kladdevisning og /api går fri.
+function movedTo(request: Request, url: URL): string | null {
+  if (url.hostname !== OLD_HOST || !["GET", "HEAD"].includes(request.method)) return null;
+  if ((request.headers.get("Sec-Fetch-Dest") ?? "document") !== "document") return null;
+  if (/^\/(api|_vinext)\//.test(url.pathname) || request.headers.get("Cookie")?.includes("__prerender_bypass")) return null;
+  return ADDRESS + url.pathname + url.search;
+}
+
 function withSecurityHeaders(response: Response): Response {
   const secured = new Response(response.body, response);
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) secured.headers.set(name, value);
@@ -45,6 +57,10 @@ function withSecurityHeaders(response: Response): Response {
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+
+    const moved = movedTo(request, url);
+    // Ikke gemt i browseren, så rammer aldrig får et gemt svar, og skiftet kan rulles tilbage.
+    if (moved) return withSecurityHeaders(new Response(null, { status: 301, headers: { Location: moved, "Cache-Control": "no-store" } }));
 
     if (url.pathname === "/_vinext/image") {
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];

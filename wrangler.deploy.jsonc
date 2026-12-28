@@ -12,6 +12,8 @@
   // nodejs_compat to gange, hvilket får dev-serverens runtime til at nægte at
   // starte. Deploy peger derfor eksplicit på denne fil med -c.
   "$schema": "node_modules/wrangler/config-schema.json",
+  // Den offentlige adresse er https://neurodevergents.pages.dev, se adresse/.
+  // Navnet her ændres ikke: hemmeligheden og adressens binding hører til det.
   "name": "patrick-project-journey",
   "main": "dist/server/index.js",
   // Kun én offentlig version: gamle prøvelinks er lukket.

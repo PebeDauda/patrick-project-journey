@@ -31,3 +31,13 @@ Hjernen er Patricks eksisterende illustration, gjort skarp uden at ændre motive
 - Logoet om hjernen har samme relief og lys som hjernen og ligger tæt på den. Høj forskydning gør bogstaverne ulæselige.
 - Hjernen skifter form og mønster efter ordet i overskriften: bane, spiral, træ. Den samler sig altid til en hel hjerne mellem to ord.
 - Kort afstand mellem de to linjer i forsidens overskrift.
+
+## Pakke 04, 28.12.2026
+- Patrick om «Begyndelsen» i menuen med stillbilledet af hjernen: «ret kedelig». Han vil have «en fed filmisk motion animation», der viser en idé i forbindelse med hjernen.
+- Tre prøver: Indefra, Gnisten, Løse tanker (`qa/04-neuro-ring/proever/`). Patrick valgte Indefra.
+- NEURO Ring vises som tre telefoner, hvor den valgte står forrest. Skærmbillederne er fra simulatoren med appens demodata, aldrig Patricks egne målinger.
+- **Projekter** har samme opbygning som Hjemmesidedesign (Patrick: «en stor fed overskrift PROJEKTER»): stor overskrift, levende skærm og liste (`app/film/showcase-section.tsx`). De fulde kort og deres status ligger på `/projekter`, så forsiden er kort. Et fælles statuspanel under kortene er kasseret.
+- Linktekster skal passe til målet: «Se alle projekter» går til `/projekter`, «Se alle hjemmesider» til `/hjemmesider`.
+- «Send en impuls» er fjernet: «ligegyldig funktion».
+- I «Forbindelser» må støvhjernen og folderne aldrig ses samtidig. Folderne er hjemme, før hjernen glider over i støv.
+- **3D-logoet** (`app/film/logo3d.ts`) har tykke bogstaver og lys som logoet om hjernen. Det bruges i introen og nederst på siderne. Stillbilledet laves med `node scripts/logo3d.mjs`. Det lille logo i toppen er fladt, så det kan læses.

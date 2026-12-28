@@ -5,24 +5,28 @@ import websites from "../content/websites.json";
 import type { Locale } from "./types";
 import { MAIL, mailTo } from "./kontakt";
 import Klip from "./film/klip";
+import ProjectScreen from "./film/project-screen";
+import { projectList } from "./project-list";
 
 const ids = ["top", "design", "projects", "process", "vision", "about"];
 const chapters = {
-  da: ["Begyndelsen", "Hjemmesidedesign", "Projekterne", "Processen", "Forbindelser", "Mennesket"],
-  en: ["The beginning", "Website design", "The projects", "The process", "Connections", "The person"],
+  da: ["Begyndelsen", "Hjemmesidedesign", "Projekter", "Processen", "Forbindelser", "Mennesket"],
+  en: ["The beginning", "Website design", "Projects", "The process", "Connections", "The person"],
 };
 
 type Props = {
   locale: Locale;
   onLocale: () => void;
-  page?: "journey" | "sites";
+  page?: "journey" | "sites" | "projects";
 };
 
-function Preview({ id, active }: { id: string; active: boolean }) {
+function Preview({ id, locale, active }: { id: string; locale: Locale; active: boolean }) {
+  if (id.startsWith("projekt-")) return <ProjectScreen id={id.slice(8)} locale={locale} active={active} />;
   if (id === "process" || id === "vision") return <Klip site="project-journey" number={id === "process" ? 3 : 4} active={active} />;
-  if (id === "top" || id === "about") {
+  if (id === "top") return <Klip site="begyndelsen" active={active} />;
+  if (id === "about") {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img className={id === "about" ? "menu-portrait" : undefined} src={id === "top" ? "/assets/hjerne/hel-lille.webp" : "/assets/patrick-portrait.webp"} alt="" />;
+    return <img className="menu-portrait" src="/assets/patrick-portrait.webp" alt="" />;
   }
   const site = id === "design" ? "teamnord" : id === "projects" ? "wobs" : id;
   return <Klip site={site} active={active} />;
@@ -37,14 +41,16 @@ export default function KineticNavigation({ locale, onLocale, page = "journey" }
   const da = locale === "da", home = page === "journey";
   const names = chapters[locale];
   const sites = websites.filter(site => site.locale === locale);
+  const projects = projectList(locale).map(project => ({ id: `projekt-${project.id}`, slug: project.id, name: project.title, status: project.status }));
+  const projectLabel = da ? "Projekter" : "Projects";
   const siteLabel = da ? "Hjemmesider" : "Websites";
   const chapterLabel = da ? "Kapitler" : "Chapters";
-  const previews = [...ids.map((id, i) => ({ id, name: names[i] })), ...sites];
+  const previews = [...ids.map((id, i) => ({ id, name: names[i] })), ...projects, ...sites];
 
   function show() {
     const menu = dialog.current;
     if (!menu || menu.open) return;
-    setPreview(home ? ids[active] : sites[0].id);
+    setPreview(home ? ids[active] : page === "projects" ? projects[0].id : sites[0].id);
     menu.showModal();
     menu.focus({ preventScroll: true }); // ellers får «Luk» en ramme, selv når menuen åbnes med musen
     menu.scrollTop = 0;
@@ -137,6 +143,15 @@ export default function KineticNavigation({ locale, onLocale, page = "journey" }
             <small aria-hidden="true">0{i + 1}</small><span>{names[i]}</span>
           </a>)}
         </nav>
+        <nav className="menu-sites" aria-label={projectLabel}>
+          <h2><a href="/projekter" {...linkProps(projects[0].id)} onClick={go}>{projectLabel}
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12" /></svg>
+          </a></h2>
+          {projects.map(project => <a key={project.id} href={`/projekter#${project.slug}`} {...linkProps(project.id)} onClick={go}>
+            <span>{project.name}</span>
+            <small>{project.status}</small>
+          </a>)}
+        </nav>
         <nav className="menu-sites" aria-label={siteLabel}>
           <h2><a href="/hjemmesider" {...linkProps(sites[0].id)} onClick={go}>{siteLabel}
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12" /></svg>
@@ -149,7 +164,7 @@ export default function KineticNavigation({ locale, onLocale, page = "journey" }
         <div className="kinetic-preview" aria-hidden="true">
           <div className="clip-screen">
             {open && previews.map(({ id }) => <div key={id} data-on={preview === id}>
-              <Preview id={id} active={preview === id} />
+              <Preview id={id} locale={locale} active={preview === id} />
             </div>)}
           </div>
           <span>{previews.find(item => item.id === preview)?.name}</span>

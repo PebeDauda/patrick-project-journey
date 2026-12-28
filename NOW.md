@@ -1,9 +1,18 @@
 # Project Journey · status
 
-**Næste handling:** Patrick ser den udgivne side på https://patrick-project-journey.ppbb94.workers.dev og afgør, om den gamle chatgpt.site-side skal lukkes. Koden er gemt på grenen `neurodevergents-film`.
+**Næste handling:** Patrick ser https://neurodevergents.pages.dev igennem. Han skal svare på, om grenen må sendes til GitHub og gøres til hovedgren dér, da GitHub stadig har august-versionen som `main`.
+
+## Pakke 04, 28.12.2026 ([tilbagerulning og udgivelse](qa/04-neuro-ring/ROLLBACK.md))
+- **Projekter:** forsiden har et kort afsnit med stor overskrift, levende skærm og fem projekter. De fulde kort med status ligger på `/projekter`, og menuen har en Projekter-kolonne. Teksterne er ajourført efter hvert projekts egen status 28.12.
+- **Links og tekster:** linktekster passer til målene, `/hjemmesider` handler om hjemmesider, og værkstedet linker til projekterne.
+- **Hjernen i «Forbindelser»** viser aldrig støv og foldere samtidig. «Send en impuls» er fjernet.
+- **3D-logo** i introen og nederst på alle tre sider.
+- **NEURO Ring** er femte projekt, kun med demodata. **«Begyndelsen»** i menuen har film. Jobscan er fjernet.
+- **Ny adresse:** Pages-projektet i `adresse/` sender videre til workeren, og den gamle adresse viderestiller. `npm run deploy` er låst til den rigtige gren og det rigtige login.
+- Studio peger i koden på den nye adresse, men selve Studio er ikke udgivet igen. Indtil da må den gamle adresse ikke lukkes.
 
 ## Hvilken version er den rigtige
-- **Kun version 4 og frem.** Udgivet på https://patrick-project-journey.ppbb94.workers.dev den 27.12.2026.
+- **Kun version 4 og frem.** Udgivet på https://neurodevergents.pages.dev.
 - Mappen her står på grenen `neurodevergents-film`, som bygger på ff62168. Codex-mappen fra 30.10. er samme kode og skal ikke redigeres.
 - August-versionen (`main`) er forældet og afløst på adressen. Lokale rester er gemt i `.private-ops/gammel-version-2026-12-27.tar.gz`, i git stash og på grenen `filmisk-historie`. Hent aldrig kode derfra uden Patricks ja.
 - Før en ny pakke: hold koden op mod den udgivne side.
@@ -25,10 +34,11 @@ Build og test, 320 til 1728 px i Chromium og WebKit, axe, tekstregler DA/EN, min
 
 ## Kræver Patricks svar
 - Teksterne i «Hjemmesidedesign» er udkast.
-- Må Ink & Art, NEURO-udkastet, WOBS-demoen, Jobscan og website-templates vises offentligt?
+- Må Ink & Art, NEURO-udkastet, WOBS-demoen og website-templates vises offentligt?
 
 ## Udgivelse
-- **Den ene rigtige adresse er https://patrick-project-journey.ppbb94.workers.dev** (Patrick 27.12.2026: kun én version). Udgivet version 21031e9c, forrige er 50c8495c fra 21.08. (kan genskabes med `wrangler rollback`).
+- **Den ene rigtige adresse er https://neurodevergents.pages.dev** (Patrick 28.12.2026). Den gamle, patrick-project-journey.ppbb94.workers.dev, viderestiller.
+- `npm run deploy` udgiver siden. `npm run deploy:adresse` kun, hvis mappen `adresse/` ændres.
 - Udgiv med Patricks eget login, som ligger for sig: `XDG_CONFIG_HOME="$PWD/.private-ops/cloudflare-patrick" npm run deploy`. Macens almindelige wrangler-login hører til Ink & Art og må aldrig bruges her.
 - Prøvelinks er lukket (`preview_urls: false`). chatgpt.site viser stadig version 19 og kan kun ændres med Patricks ChatGPT-login.
 - GitHub-repoet er offentligt. `.agents/`, `.claude/`, `.codex/`, `.mcp.json` og testbilleder ligger derfor kun lokalt.

@@ -21,7 +21,7 @@ export default defineConfig({
         //   SANITY_STUDIO_PREVIEW_URL=http://localhost:5173 npx sanity dev
         origin:
           process.env.SANITY_STUDIO_PREVIEW_URL ||
-          'https://patrick-project-journey.ppbb94.workers.dev',
+          'https://neurodevergents.pages.dev',
         previewMode: {
           enable: '/api/draft-mode/enable',
           disable: '/api/draft-mode/disable',

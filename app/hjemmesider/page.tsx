@@ -5,8 +5,8 @@ import { sanityFetch } from "../sanity/live";
 import { websitesQuery } from "../sanity/queries";
 import Websites, { type Website } from "./websites";
 
-const title = "Hjemmesider og projekter | NeuroDevergents";
-const description = "Alle projekter fra Patrick Bennett og NeuroDevergents: Ink & Art, Team Nord, WOBS, NEURO, Portfolio, Project Journey og værkstedet bag.";
+const title = "Hjemmesider, jeg bygger | NeuroDevergents";
+const description = "Hjemmesider bygget af Patrick Bennett og NeuroDevergents: Ink & Art, Team Nord, WOBS, Portfolio, NEURO og Project Journey.";
 
 export const metadata: Metadata = {
   title,

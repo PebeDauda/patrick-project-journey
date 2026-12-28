@@ -1,3 +1,5 @@
+> Historik fra oktober 2026. Den gældende side er https://neurodevergents.pages.dev, se NOW.md.
+
 # Project Journey preview
 
 ## Indhold og kilder
