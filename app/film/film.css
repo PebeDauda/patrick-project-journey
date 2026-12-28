@@ -126,7 +126,31 @@ body{background:#1d1020}
 .pitch-why li{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:12px;align-content:start;padding-top:20px;border-top:1px solid #795e78}
 .v4 .pitch-why h4{margin:0;font:600 clamp(1.45rem,1.6vw,2rem)/1.15 Journey Display,sans-serif;color:#f9f3ec;text-wrap:balance}
 .v4 .pitch-why p{margin:0;max-width:none;text-align:left;font-size:1.0625rem;line-height:1.6;color:#d8c4d6;text-wrap:pretty}
-@media(min-width:1000px){.pitch+div{display:grid!important;grid-template-columns:1fr 1fr;column-gap:clamp(24px,2.6vw,52px)!important}.pitch+div>.contact-links,.pitch+div>a{grid-area:1/2}.pitch+div>.contact-links{justify-self:start}.pitch+div>a{justify-self:end}}
+/* Kontaktlinjen: logo til venstre, mail og LinkedIn præcis i midten, portfolio til højre. */
+@media(min-width:1000px){
+ .v4 .v4-footer>.pitch+div{display:grid!important;width:100%;grid-template-columns:1fr auto 1fr;gap:24px;align-items:center!important}
+ .pitch+div>.contact-links a,.pitch+div>a{line-height:24px}.pitch+div>.contact-links>a:first-child,.pitch+div>a{min-height:52px}.pitch+div .linkedin-link span{padding:0;line-height:20px}
+ .pitch+div>.contact-links{display:flex;align-items:center;gap:32px}.pitch+div>a{justify-self:end}
+ .pitch+div .linkedin-link{min-height:52px}.pitch+div .linkedin-mark{width:46px}.pitch+div>.footer-brand{gap:4px;justify-self:start}.pitch+div .footer-brand img{margin-top:0}
+}
+/* På computer står hele afslutningen på én skærm. --h følger vinduets højde, så alt skalerer sammen. */
+@media(min-width:1151px) and (min-height:680px){
+ .v4 .about-patrick.chapter:has(+.v4-footer>.pitch){padding-bottom:0}
+ .v4 .v4-footer:has(>.pitch){--h:min(1svh,.6vw);display:flex!important;flex-direction:column;gap:calc(var(--h)*2);min-height:100svh;padding-top:86px!important;padding-bottom:18px!important;scroll-margin-top:-100px}
+ .v4-footer>.pitch{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--h)*2)}
+ .pitch h2{font-size:calc(var(--h)*10.4)}
+ .pitch-story{margin-top:calc(var(--h)*2.4)}
+ .v4 .pitch-story p{max-width:46ch;font-size:max(1.0625rem,calc(var(--h)*2.2));line-height:1.5}.v4 .pitch-story p+p{margin-top:.7em}
+ .flow-scene{width:min(100%,calc(var(--h)*59));margin-inline:auto}.pitch .flow-steps{margin-top:calc(var(--h)*1.2)}.pitch .flow-steps li{padding-top:8px}
+ .pitch-why{margin-top:0}.v4 .pitch-why h3{margin-bottom:calc(var(--h)*1.5);font-size:calc(var(--h)*4.2)}
+ .pitch-why li{padding-top:calc(var(--h)*1.5);row-gap:calc(var(--h)*.8)}.v4 .pitch-why h4{font-size:max(1.35rem,calc(var(--h)*2.7))}.v4 .pitch-why p{font-size:max(1rem,calc(var(--h)*1.77));line-height:1.5}
+ .v4 .pitch-act{margin:0;padding-block:calc(var(--h)*1.2) calc(var(--h)*2);font-size:calc(var(--h)*8)}.pitch-act .arrow-icon{width:calc(var(--h)*7);height:calc(var(--h)*7)}
+}
+@media(min-width:1151px) and (min-height:680px) and (max-height:840px){
+ .v4 .v4-footer:has(>.pitch){gap:var(--h);padding-top:78px!important;padding-bottom:8px!important}.v4-footer>.pitch{gap:var(--h)}
+ .pitch h2{font-size:calc(var(--h)*9)}.flow-scene{width:min(100%,calc(var(--h)*49))}.pitch-story{margin-top:calc(var(--h)*1.6)}.v4 .pitch-story p+p{margin-top:.4em}
+ .v4 .pitch-act{font-size:calc(var(--h)*7);padding-block:calc(var(--h)*.6)}.pitch+div .footer-brand{gap:0}.pitch+div .footer-brand img{width:140px}
+}
 @media(max-width:1150px){.pitch-why ul{grid-template-columns:1fr 1fr;grid-template-rows:none;row-gap:28px}.pitch-why li{grid-template-rows:auto auto;grid-row:auto}}
 @media(max-width:900px){.pitch-top{display:flex;flex-direction:column;gap:26px}.pitch h2{font-size:clamp(3rem,10vw,6rem)}.pitch-story{margin:0}.v4 .pitch-story p{max-width:52ch}.pitch-top .flow{width:100%;max-width:640px}}
 @media(max-width:600px){.pitch-why ul{grid-template-columns:1fr;row-gap:18px}}
