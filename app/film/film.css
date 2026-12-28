@@ -110,7 +110,8 @@ body{background:#1d1020}
 .design-stage{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr);align-items:center;gap:5vw}
 .design-screen{margin:0 0 0 -9vw;perspective:1800px}
 .design-screen .clip-screen{border-radius:18px;transform:rotateY(11deg) rotateX(3deg);transform-origin:100% 50%;box-shadow:0 50px 110px #0c060ecc}
-.design-screen figcaption{margin:26px 0 0 9vw;color:#d8c4d6;font-size:1rem}
+/* Skærmen er drejet og rager ned under sin egen kasse, så navnet skal have ekstra luft og ligge over skyggen. */
+.design-screen figcaption{position:relative;z-index:1;margin:clamp(52px,4.6vw,88px) 0 0 9vw;color:#e2d2dd;font-size:1.125rem}
 .design-options{border:0;margin:0;padding:0;min-width:0}
 .design-options label{position:relative;display:block;padding:22px 0 24px;border-top:1px solid #f9f3ec2e;cursor:pointer}
 .design-options label:last-child{border-bottom:1px solid #f9f3ec2e}
@@ -142,7 +143,7 @@ body{background:#1d1020}
  .design-section{padding:12svh 22px}
  .design-stage{grid-template-columns:minmax(0,1fr);gap:22px}
  .design-intro h2{font-size:12.3vw}
- .design-screen{margin-inline:-22px}.design-screen .clip-screen{transform:none;border-radius:0}.design-screen figcaption{margin:14px 22px 0}
+ .design-screen{margin-inline:-22px}.design-screen .clip-screen{transform:none;border-radius:0}.design-screen figcaption{margin:22px 22px 0}
  .design-options{margin-top:14px}
  .design-links>a:nth-child(2){width:100%;justify-content:space-between}
 }
