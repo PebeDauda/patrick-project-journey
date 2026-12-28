@@ -1,9 +1,16 @@
 # Project Journey · status
 
-**Næste handling:** Når Patricks nye portfolio er udgivet (en anden agent arbejder på den), gennemgås den, og Portfolio opdateres her: tekst, billeder og filmklip i `content/websites.json` og `public/assets/sider/` (`scripts/sidebilleder.mjs` og `scripts/sidefilm.mjs`). Kontrollér først, at https://patrick-bennett-portfolio.ppbb94.workers.dev er skiftet.
+**Næste handling:** Gennemgå og ret PageSpeed-rapporten fra 29.12.2026 kl. 00.09: mobil 56 (blokeringstid 28 sekunder, Googles maskine har intet grafikkort), computerrapporten gik i stå med DEADLINE_EXCEEDED. Resten er 100, 96 og 100.
 
-## Senest, 28.12.2026 aften (udgivet og kontrolleret)
-- **Bunden:** bio, logo og salgstale er én sektion (`app/film/pitch.tsx`). Teksten er skrevet med skillen `copywriting` og handler om AI, hastighed og filmiske sider. Intet fra portfolioen må bruges. Udkast, Patrick må rette.
+**Derefter:** Når Patricks nye portfolio er udgivet (en anden agent arbejder på den), gennemgås den, og Portfolio opdateres her: tekst, billeder og filmklip i `content/websites.json` og `public/assets/sider/` (`scripts/sidebilleder.mjs` og `scripts/sidefilm.mjs`). Kontrollér først, at https://patrick-bennett-portfolio.ppbb94.workers.dev er skiftet.
+
+## Senest, natten til 29.12.2026 (udgivet, kontrolleret og på GitHub til og med 3737119)
+- **Salgstalen** er én fortælling uden eksempler på arbejde og fylder præcis én skærm på computer med kontakt i bunden (`--h` i `film.css`). De fire grunde handler om flere besøg og kunder, uden tal og garantier.
+- **Hjemmesider:** hel skærm inden for kanten, topbjælke i scenens farve, ny intro, og Patricks rækkefølge fra `content/websites.json`.
+- **SiteOne-rapporten 29.12. kl. 00.09:** 0 døde links og 0 omdirigeringer, sikkerhedshoveder på plads. Intet alvorligt. Små ting: beskrivelsen af `/hjemmesider` har gammel rækkefølge, 404-siden er ren tekst, og `robots.txt` er Cloudflares standard uden henvisning til `sitemap.xml`.
+
+## Tidligere 28.12.2026 (udgivet og kontrolleret)
+- **Bunden:** bio, logo og salgstale er én sektion (`app/film/pitch.tsx`). Teksten er skrevet med skillen `copywriting` og handler om AI, hastighed og filmiske sider. Intet fra portfolioen må bruges.
 - **Introen:** «Det begyndte med en idé.», uden antal projekter. Den dækker fra første billede.
 - **Hjernen:** stilbilledet er taget fra 3D-scenen (`scripts/stillhjerne.mjs`), og formen i «Forbindelser» skifter sammen med ordet.
 - **Logobåndet** har 3D-figurer (`scripts/baand-3d.mjs`). Store udgaver ligger i Patricks mappe NEURODEVERGENTS. Dér ligger også WOBS i jakkesæt (`WOBS-Executive-3D/`), som ikke bruges på siden.
