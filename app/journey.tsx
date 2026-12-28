@@ -8,7 +8,7 @@ import Pitch from "./film/pitch";
 import {OpeningHeadline} from "./playful-type";
 import ToolsCloud from "./tools-cloud";
 import LaunchSequence from "./launch-sequence";
-import {MAIL,mailTo} from "./kontakt";
+import ContactLinks from "./kontaktlinks";
 import KineticNavigation from "./kinetic-navigation";
 import {AboutPatrick,Arrow,NeuralExperience} from "./journey-experience";
 import type {Locale,Project} from "./types";
@@ -59,6 +59,6 @@ export default function Journey({projects}:{projects:Record<Locale,Project[]>}) 
  <ProcessFilm locale={locale}/>
  <NeuralExperience locale={locale}/>
  <AboutPatrick locale={locale}/>
- <footer className="v4-footer" id="slut"><Pitch locale={locale}/><div><span>Patrick Bennett · 2026</span><a className="footer-mail" href={mailTo(locale)}>{MAIL}</a><a href="https://patrick-bennett-portfolio.ppbb94.workers.dev/" target="_blank" rel="noreferrer">{da?"Se min portfolio":"See my portfolio"}<Arrow/></a></div></footer>
+ <footer className="v4-footer" id="slut"><Pitch locale={locale}/><div><span>Patrick Bennett · 2026</span><ContactLinks locale={locale} /><a href="https://patrick-bennett-portfolio.ppbb94.workers.dev/" target="_blank" rel="noreferrer">{da?"Se min portfolio":"See my portfolio"}<Arrow/></a></div></footer>
  </main>;
 }

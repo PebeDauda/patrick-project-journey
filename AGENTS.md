@@ -68,7 +68,7 @@
 | Statisk HTML/CSS/JS | vinext (Next.js/React), Sanity, Cloudflare Workers | Siden er bygget sådan og styres fra Sanity | 27.12.2026 | Patrick |
 | 3D-plugins slået fra | `threejs-webgl` er slået til | Siden bygger på Three.js og ét fælles lærred, `app/film/scene.ts` | 27.12.2026 | Patrick |
 | Ingen tankestreger | Logoet P—OS bevares | Brand | 27.12.2026 | Patrick |
-| Ingen "AI" i synlig tekst | Tilladt i projektbeskrivelser, aldrig om billeder | PatrickOS er et AI-system | 27.12.2026 | Patrick |
+| Ingen "AI" i synlig tekst | Tilladt i projektbeskrivelser, og i salgstalen (Patricks AI-kompetencer), aldrig om billeder | PatrickOS er et AI-system, og hastigheden er et salgsargument | 28.12.2026 | Patrick |
 | `scripts/build.mjs`, `sprog`, `preview`, `hoveder`, `udgiv-demo` | Ikke indført | De er til statiske sider. Brug `npm run dev`, `npm run build` og `npm run deploy` | 27.12.2026 | Patrick |
 
 ## Værktøjsvalg (agentens ansvar, ikke Patricks)

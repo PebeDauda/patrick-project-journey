@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import websites from "../content/websites.json";
 import type { Locale } from "./types";
-import { MAIL, mailTo } from "./kontakt";
+import ContactLinks from "./kontaktlinks";
 import Klip from "./film/klip";
 import ProjectScreen from "./film/project-screen";
 import { projectList } from "./project-list";
@@ -172,7 +172,7 @@ export default function KineticNavigation({ locale, onLocale, page = "journey" }
       </div>
       <div className="kinetic-dialog-bottom">
         <span>Patrick Bennett · 2026</span>
-        <a href={mailTo(locale)}>{MAIL}</a>
+        <ContactLinks locale={locale} />
       </div>
     </dialog>
   </>;

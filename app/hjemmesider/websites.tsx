@@ -6,7 +6,7 @@ import Klip, { counts } from "../film/klip";
 import Film from "../film/film";
 import { pinned } from "../film/tid";
 import { Arrow } from "../journey-experience";
-import { MAIL, mailTo } from "../kontakt";
+import ContactLinks from "../kontaktlinks";
 import KineticNavigation from "../kinetic-navigation";
 import type { Locale } from "../types";
 import { useLocale } from "../use-locale";
@@ -140,7 +140,7 @@ export default function Websites({ websites }: { websites: Record<Locale, Websit
       <footer className="v4-footer" id="slut">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <div className="closing-logo" data-film="logo"><img src="/assets/neurodevergents-3d.webp" alt="NeuroDevergents" width={3600} height={800} loading="lazy" /></div>
-        <div><a href="/">{t.back}<Arrow /></a><a className="footer-mail" href={mailTo(locale)}>{MAIL}</a><span>Patrick Bennett · 2026</span></div>
+        <div><a href="/">{t.back}<Arrow /></a><ContactLinks locale={locale} /><span>Patrick Bennett · 2026</span></div>
       </footer>
     </main>
   );

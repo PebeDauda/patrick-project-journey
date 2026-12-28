@@ -3,7 +3,7 @@
 
 import Film from "../film/film";
 import { Arrow, ProjectPreview } from "../journey-experience";
-import { MAIL, mailTo } from "../kontakt";
+import ContactLinks from "../kontaktlinks";
 import KineticNavigation from "../kinetic-navigation";
 import { projectList } from "../project-list";
 import type { Locale, Project } from "../types";
@@ -40,7 +40,7 @@ export default function Projects({ projects }: { projects: Record<Locale, Projec
       <footer className="v4-footer" id="slut">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <div className="closing-logo" data-film="logo"><img src="/assets/neurodevergents-3d.webp" alt="NeuroDevergents" width={3600} height={800} loading="lazy" /></div>
-        <div><a href="/">{t.back}<Arrow /></a><a href="/hjemmesider">{t.sites}<Arrow /></a><a className="footer-mail" href={mailTo(locale)}>{MAIL}</a><span>Patrick Bennett · 2026</span></div>
+        <div><a href="/">{t.back}<Arrow /></a><a href="/hjemmesider">{t.sites}<Arrow /></a><ContactLinks locale={locale} /><span>Patrick Bennett · 2026</span></div>
       </footer>
     </main>
   );

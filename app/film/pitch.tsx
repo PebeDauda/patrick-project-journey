@@ -8,27 +8,27 @@ const inkArt = "https://inkandart.dk/", teamNord = "https://teamnord-demo.pages.
 const text = {
   da: {
     title: "Du har idéen.", words: ["Jeg tegner den.", "Jeg bygger den.", "Jeg udgiver den."],
-    intro: "Før jeg byggede hjemmesider, fik jeg folk til at møde op. På natklubben Penthouse stod jeg for marketing og PR, styrede over 40 promotere, og i weekenderne kom der mere end 1.200 gæster gennem døren.",
-    proof: "Nu bygger jeg hjemmesider og apps. Jeg begynder stadig med at spørge, hvem der skal komme, og hvad de skal gøre, når de er der.",
+    intro: "Jeg bygger med AI. Derfor er der kort vej, fra du fortæller mig en idé, til du kan se den bevæge sig på en skærm.",
+    proof: "AI tager det tunge arbejde. Jeg finder historien, former den og bliver ved, til den føles rigtig.",
     why: "Hvorfor vælge mig?",
     reasons: [
-      { name: "Siden skal tage imod kunder", line: "Ink & Art i Larsbjørnsstræde har fået onlinebooking, priser, artister og deres egen butikskalender. Siden er i brug, så du kan selv gå ind og prøve den.", href: inkArt, link: "Prøv Ink & Art" },
-      { name: "Du prøver den, før den går i luften", line: "Jeg bygger en prototype, du kan klikke rundt i. Først når du har sagt god for den, bliver den udgivet." },
-      { name: "Selv en nedrivning kan fortælles", line: "Team Nord udlejer mandskab og river bygninger ned. På deres nye side følger film og tegninger med, når du scroller.", href: teamNord, link: "Se demoen" },
-      { name: "Du skriver direkte til mig", line: "Den, du fortæller idéen til, er også den, der tegner og bygger den." },
+      { name: "Fra idé til app på en eftermiddag", line: "Lidt i tre begyndte jeg på en app til min smartring. Et par minutter over fire lå den første udgave på min telefon.", href: "/projekter", link: "Se NEURO Ring" },
+      { name: "Din historie som film", line: "Jeg bygger sider, der fortæller. Hos Team Nord følger film og tegninger med, når du scroller, og selv en nedrivning får en begyndelse og en slutning.", href: teamNord, link: "Se demoen" },
+      { name: "Flot, og til at bruge", line: "Ink & Art i Larsbjørnsstræde har fået onlinebooking, priser, artister og deres egen butikskalender. Siden er i brug, så du kan selv prøve den.", href: inkArt, link: "Prøv Ink & Art" },
+      { name: "Du prøver den, før den går i luften", line: "Du får en prototype, du kan klikke rundt i. Først når du har sagt god for den, bliver den udgivet." },
     ],
     act: "Fortæl mig om din idé",
   },
   en: {
     title: "You have the idea.", words: ["I design it.", "I build it.", "I launch it."],
-    intro: "Before I built websites, I got people to show up. At the nightclub Penthouse I ran marketing and PR, managed more than 40 promoters, and over 1,200 guests came through the doors on weekends.",
-    proof: "Now I build websites and apps. I still start by asking who should come, and what they should do once they are there.",
+    intro: "I build with AI. That makes it a short trip from telling me an idea to seeing it move on a screen.",
+    proof: "AI does the heavy lifting. I find the story, shape it and keep going until it feels right.",
     why: "Why choose me?",
     reasons: [
-      { name: "The site should bring in customers", line: "Ink & Art in Copenhagen now has online booking, prices, artists and its own studio calendar. The site is in use, so you can go and try it yourself.", href: inkArt, link: "Try Ink & Art" },
-      { name: "You try it before it goes live", line: "I build a prototype you can click through. It is published once you have approved it." },
-      { name: "Even demolition has a story", line: "Team Nord hires out crews and takes buildings down. On their new site, film and drawings move along as you scroll.", href: teamNord, link: "See the demo" },
-      { name: "You write directly to me", line: "The person you tell your idea to is also the one who designs and builds it." },
+      { name: "From idea to app in an afternoon", line: "Just before three I started on an app for my smart ring. A few minutes past four, the first version was on my phone.", href: "/projekter", link: "See NEURO Ring" },
+      { name: "Your story as a film", line: "I build sites that tell stories. For Team Nord, film and drawings move along as you scroll, and even a demolition gets a beginning and an end.", href: teamNord, link: "See the demo" },
+      { name: "Beautiful, and made to be used", line: "Ink & Art in Copenhagen now has online booking, prices, artists and its own studio calendar. The site is in use, so you can try it yourself.", href: inkArt, link: "Try Ink & Art" },
+      { name: "You try it before it goes live", line: "You get a prototype you can click through. It is published once you have approved it." },
     ],
     act: "Tell me about your idea",
   },
@@ -45,7 +45,7 @@ export default function Pitch({ locale }: { locale: Locale }) {
     <div className="pitch-body">
       <div className="pitch-story"><p>{t.intro}</p><p>{t.proof}</p></div>
       <div className="pitch-why"><h3>{t.why}</h3>
-        <dl>{t.reasons.map(({ name, line, href, link }) => <div key={name}><dt>{name}</dt><dd>{line}{href && <> <a href={href} target="_blank" rel="noreferrer">{link}</a></>}</dd></div>)}</dl>
+        <dl>{t.reasons.map(({ name, line, href, link }) => <div key={name}><dt>{name}</dt><dd>{line}{href && <> <a href={href} {...(href.startsWith("/") ? {} : { target: "_blank", rel: "noreferrer" })}>{link}</a></>}</dd></div>)}</dl>
       </div>
     </div>
     <a className="footer-type pitch-act" href={mailTo(locale, "project")}><span>{t.act}</span><Arrow /></a>

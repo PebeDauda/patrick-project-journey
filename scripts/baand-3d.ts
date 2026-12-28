@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { reliefLight, reliefMap } from "../app/film/relief";
+import { height as suitHeight, paint as suitPaint } from "./jakkesaet";
 
 const W = 420, H = 310, [which, size] = location.hash.slice(1).split("@"), SCALE = Number(size ?? 2);
 const load = async (src: string) => { const image = new Image(); image.src = src; await image.decode(); return image; };
@@ -79,28 +80,55 @@ if (which === "neuro-ring") {
   pose = (u) => { figure.rotation.y = Math.PI * u - 0.42 * Math.sin(TAU * u); figure.position.y = Math.sin(TAU * u) * 0.015; };
 } else if (which === "wobs-executive") {
   // Hjernen i jakkesæt. Målene er logoets egne punkter (2400 x 1980), så alt sidder som i originalen.
-  const U = 1 / 1090, at = (x: number, y: number, z: number) => [(x - 1200) * U, (1010 - y) * U, z] as const, light = new THREE.Vector2(-0.5, 0.7), turn = { value: 0 };
-  const body = async (src: string, x: number, y: number, z: number, deep: number, gain: number, below: number, round: number, fine: number, plain = false) => {
-    const image = await load(src), w = image.naturalWidth, h = image.naturalHeight, all = h + below, [c, ctx] = sheet(w, all); ctx.drawImage(image, 0, 0); if (below) ctx.drawImage(image, 0, h - 3, w, 2, 0, h - 1, w, below + 1);
-    const map = new THREE.CanvasTexture(c); map.anisotropy = 16; map.colorSpace = THREE.NoColorSpace;
-    const uniforms = { uMap: { value: map }, uRelief: { value: reliefMap(c as unknown as HTMLImageElement, 512, Math.round((512 * all) / w), round, fine) }, uRise: { value: 1 }, uTime: { value: 0 }, uLight: { value: light }, uDeep: { value: deep }, uGain: { value: gain }, uCut: { value: (below * 0.82) / all }, uPlain: { value: plain ? 1 : 0 }, uTurn: turn };
-    [1, -1].forEach((side) => { const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, all / w, 360, 300), new THREE.ShaderMaterial({ uniforms: { ...uniforms, uSide: { value: side } }, side: THREE.DoubleSide,
-      vertexShader: "uniform sampler2D uRelief; uniform float uSide, uDeep; varying vec2 vUv, vPlane; void main(){ vUv = uv; vPlane = position.xy; vec2 h = texture2D(uRelief, uv).bg; gl_Position = projectionMatrix * modelViewMatrix * vec4(position.xy, max(h.r * uDeep + h.g * .05 - .06, 0.) * uSide, 1.); }",
-      fragmentShader: `uniform sampler2D uMap; uniform float uGain, uCut, uSide, uPlain, uTurn; varying vec2 vUv, vPlane; ${reliefLight} void main(){
-        if (texture2D(uMap, vUv).a < .5 || vUv.y < uCut) discard;
-        // Yderst buer formen stejlt væk. Tegningen trækkes lidt ind, så folderne fortsætter rundt om kanten, og bagsiden af jakken er bare stof.
-        float rim = 1. - smoothstep(.05, .62, texture2D(uRelief, vUv).b); vec2 at = uPlain > .5 ? vUv : vec2(.5, .54) + (vUv - vec2(.5, .54)) * (1. - .19 * (uSide > 0. ? rim : 1.) * clamp((.5 - vUv.x) * uTurn * 9., 0., 1.));
-        vec4 art = texture2D(uMap, at); vec3 ink = uPlain > .5 && uSide < 0. ? vec3(.16, .085, .17) : mix(vec3(.2, .06, .18), art.rgb, art.a);
-        gl_FragColor = vec4(pow(reliefLight(ink, at, vPlane, 0., 0.), vec3(uGain)), 1.); }` }));
-      mesh.scale.setScalar(w * U); mesh.position.set(...at(x + w / 2, y + all / 2, z)); figure.add(mesh); });
+  const U = 1 / 1090, at = (x: number, y: number, z: number) => [(x - 1200) * U, (1010 - y) * U, z] as const;
+  /** Tegningen pustet op til en lukket form: omridset aflæses hele vejen rundt om `mid`, og for- og bagside mødes uden søm. `solid` er folder hele vejen rundt, ellers er siderne bare stof. */
+  const body = async (src: string, high: string | null, wide: number, mid: [number, number], left: number, top: number, z: number, deep: number, full: number, rise: number, solid: boolean) => {
+    const image = await load(src), w = image.naturalWidth, h = image.naturalHeight, k = wide / w, [c, ctx] = sheet(w, h); ctx.drawImage(image, 0, 0, w, h);
+    const { data } = ctx.getImageData(0, 0, w, h), map = new THREE.CanvasTexture(c); map.anisotropy = 16; map.colorSpace = THREE.NoColorSpace;
+    const RW = 1024, relief = reliefMap(high ? await load(high) : image, RW, Math.round((RW * h) / w), 4, solid ? 6 : 3);
+    const T = 900, P = 260, raw = [...Array(T).keys()].map((i) => { const a = (i / T) * Math.PI * 2; let r = Math.hypot(w, h); for (; r > 0; r--) { const x = Math.round(mid[0] / k + Math.cos(a) * r), y = Math.round(mid[1] / k - Math.sin(a) * r); if (x >= 0 && y >= 0 && x < w && y < h && data[(y * w + x) * 4 + 3] > 128) break; } return r * k; });
+    const soft = solid ? 5 : 1, edge = raw.map((_, i) => { let sum = 0; for (let j = -soft; j <= soft; j++) sum += raw[(i + j + T) % T]; return sum / (soft * 2 + 1); });
+    const spots: number[] = [], index: number[] = [];
+    for (let p = 0; p <= P; p++) for (let i = 0; i < T; i++) { const phi = (p / P) * Math.PI, a = (i / T) * Math.PI * 2, r = edge[i] * Math.sin(phi) * U, tall = Math.sign(Math.cos(phi)) * Math.abs(Math.cos(phi)) ** full * deep; spots.push(Math.cos(a) * r, Math.sin(a) * r, tall); if (p < P) { const n = (i + 1) % T, o = p * T; index.push(o + i, o + T + i, o + n, o + n, o + T + i, o + T + n); } }
+    const shape = new THREE.BufferGeometry(); shape.setAttribute("position", new THREE.Float32BufferAttribute(spots, 3)); shape.setIndex(index); shape.computeVertexNormals();
+    const normals = shape.getAttribute("normal"); for (let i = 0; i < T; i++) { normals.setXYZ(i, 0, 0, 1); normals.setXYZ(P * T + i, 0, 0, -1); }
+    const size = new THREE.Vector2(wide * U, h * k * U), from = new THREE.Vector2(mid[0] / wide, 1 - mid[1] / (h * k));
+    const look = `uniform sampler2D uMap, uRelief; uniform vec2 uSize, uFrom; uniform float uSolid, uRise;
+      vec2 spot(vec2 p) { return uFrom + p / uSize; }
+      vec2 side(vec3 p, vec3 n) { return vec2(p.z * sign(n.x) * -.8, p.y * .72 + .03); }
+      vec2 over(vec3 p) { return vec2(p.x * .72, .02 - p.z * .8); }
+      vec3 share(vec3 n) { vec3 w = pow(vec3(abs(n.x) * .62, max(n.y, 0.) * .62, abs(n.z)), vec3(4.)) + vec3(0., 0., 1e-5); return w / (w.x + w.y + w.z); }
+      vec3 tops(vec3 p, vec3 n) { return vec3(texture2D(uRelief, spot(p.xy)).g, texture2D(uRelief, spot(side(p, n))).g, texture2D(uRelief, spot(over(p))).g); }
+      vec3 blend(vec3 h, vec3 n) { vec3 w = share(n), m = pow(w.zxy * (h + .1), vec3(5.)) + 1e-12; return m / (m.x + m.y + m.z); }
+      float high(vec3 p, vec3 n) { if (uSolid < .5) return texture2D(uRelief, spot(p.xy)).g * smoothstep(.1, .5, n.z); vec3 h = tops(p, n); return dot(h, blend(h, n)); }`;
+    const mesh = new THREE.Mesh(shape, new THREE.ShaderMaterial({ uniforms: { uMap: { value: map }, uRelief: { value: relief }, uSize: { value: size }, uFrom: { value: from }, uSolid: { value: solid ? 1 : 0 }, uRise: { value: rise } },
+      vertexShader: `${look} varying vec3 vSpot, vNormal2, vEye; void main(){ vSpot = position; vNormal2 = normal; vec4 p = modelViewMatrix * vec4(position + normal * high(position, normal) * uRise, 1.); vEye = -p.xyz; gl_Position = projectionMatrix * p; }`,
+      fragmentShader: `${look} uniform mat3 normalMatrix; varying vec3 vSpot, vNormal2, vEye;
+        vec3 ink(vec2 at) { vec4 art = texture2D(uMap, at); return pow(mix(vec3(.16, .06, .16), art.rgb, art.a), vec3(2.2)); }
+        void main(){
+          vec3 n = normalize(vNormal2), e = vec3(.0035, 0., 0.), color; float here = high(vSpot, n);
+          vec3 bump = vec3(high(vSpot + e.xyy, n), high(vSpot + e.yxy, n), high(vSpot + e.yyx, n)) - here;
+          vec3 normal = normalize(normalMatrix * normalize(n - (bump - n * dot(bump, n)) * uRise / e.x)), eye = normalize(vEye);
+          if (uSolid > .5) {
+            // Tre tegninger, forfra, fra siden og fra oven, hvor den lyseste fold altid ligger øverst. Derfor strækkes intet.
+            vec3 a = ink(spot(vSpot.xy)), b = ink(spot(side(vSpot, n))), c = ink(spot(over(vSpot))); vec3 m = blend(tops(vSpot, n), n); color = a * m.x + b * m.y + c * m.z;
+          } else color = mix(vec3(.034, .012, .042), ink(spot(vSpot.xy)), smoothstep(.12, .4, n.z));
+          vec3 key = normalize(vec3(-.55, .75, .8)); float lit = dot(normal, key) * .5 + .5, shine = pow(max(dot(normal, normalize(key + eye)), 0.), uSolid > .5 ? 60. : 26.), rim = pow(1. - max(dot(normal, eye), 0.), 3.);
+          color *= uSolid > .5 ? mix(.55, 1.18, smoothstep(.1, .95, lit)) : mix(.4, 1.14, smoothstep(.15, 1., lit));
+          color += uSolid > .5 ? vec3(1., .9, .78) * shine * .32 * smoothstep(.3, .8, here) : vec3(.6, .3, .75) * shine * .04;
+          color += (vec3(1., .16, .36) * smoothstep(-.1, .8, normal.x) + vec3(.4, .2, 1.) * smoothstep(-.1, .8, -normal.x) * .7) * rim * (uSolid > .5 ? .5 : .55);
+          gl_FragColor = vec4(pow(color, vec3(1. / 2.2)), 1.);
+        }` })); mesh.position.set(...at(left + mid[0], top + mid[1], z)); figure.add(mesh); return mesh;
   };
-  await body("/executive/jakke.png", 390, 820, 0, 0.24, 0.76, 420, 34, 3, true); await body("/executive/hjerne.png", 660, 197, 0.06, 0.26, 1, 0, 39, 4);
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.2, 0.3, 48), new THREE.MeshBasicMaterial({ color: "#2c1230" })); neck.position.set(...at(1215, 960, 0)); neck.scale.z = 0.7; figure.add(neck);
+  const drawn = (code: string) => URL.createObjectURL(new Blob([code], { type: "image/svg+xml" }));
+  await body(drawn(suitPaint), drawn(suitHeight), 1640, [815, 540], 390, 820, -0.02, 0.24, 0.62, 0.035, false);
+  await body("/executive/hjerne.png", null, 1080, [545, 440], 660, 197, 0.03, 0.34, 0.7, 0.03, true);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.2, 0.34, 48), new THREE.MeshBasicMaterial({ color: "#2c1230" })); neck.position.set(...at(1215, 970, 0)); neck.scale.z = 0.7; figure.add(neck);
   const word = await trimmed("/executive/ord.png"), line = await trimmed("/executive/linje.png");
-  const put = (art: HTMLCanvasElement, wide: number, y: number, z: number, depth: number, edge: number) => { const c = sticker(art, 1500, edge), grown = c.width / 1500, text = raised(c, (wide * U * grown * c.height) / c.width, 30, 0, depth); text.position.set(...at(1200, y, z - 30)); figure.add(text); };
-  put(word, 1764, 1515, 0.2, 0.13, 0.05); put(line, 1435, 1815, 0.24, 0.04, 0.24);
-  pose = (u) => { const a = sway(u, 0.46); turn.value = a; figure.rotation.set(-0.2 + Math.sin(TAU * 2 * u) * 0.025, a, 0); figure.position.y = Math.sin(TAU * u) * 0.015; light.x = -0.5 - Math.sin(a) * 0.8; };
-  figure.scale.setScalar(0.94); scene.rotation.z = -0.03;
+  const put = (art: HTMLCanvasElement, wide: number, y: number, z: number, depth: number, edge: number) => { const c = sticker(art, 1900, edge), grown = c.width / 1900, text = raised(c, (wide * U * grown * c.height) / c.width, 30, 0, depth); text.position.set(...at(1200, y, z - 30)); figure.add(text); };
+  put(word, 1764, 1535, 0.26, 0.13, 0.05); put(line, 1435, 1838, 0.3, 0.04, 0.24);
+  pose = (u) => { figure.rotation.set(-0.3 + Math.sin(TAU * 2 * u) * 0.02, sway(u, 0.44), 0); figure.position.y = 0.02 + Math.sin(TAU * u) * 0.012; };
+  figure.scale.setScalar(0.92); scene.rotation.z = 0;
 } else if (which === "neuro") {
   // Appens eget mærke: hjernen med ordet foran.
   const art = await load("/hjerne.webp"), [c, ctx] = sheet(1400, 1389); ctx.drawImage(art, 0, 0, 1400, 1389); const map = new THREE.CanvasTexture(c); map.anisotropy = 16; map.colorSpace = THREE.NoColorSpace;
