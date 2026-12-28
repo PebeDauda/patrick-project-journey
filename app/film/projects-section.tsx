@@ -2,6 +2,7 @@
 import { Arrow } from "../journey-experience";
 import { projectList } from "../project-list";
 import type { Locale, Project } from "../types";
+import HireLine from "./hire-line";
 import ProjectScreen from "./project-screen";
 import ShowcaseSection from "./showcase-section";
 
@@ -18,6 +19,7 @@ export default function ProjectsSection({ locale, projects }: { locale: Locale; 
       links={(selected) => <>
         <a href="/projekter">{da ? "Se alle projekter" : "See all projects"}<Arrow /></a>
         <a href={`/projekter#${items[selected].id}`}>{da ? "Gå til" : "Go to"} {items[selected].title}<Arrow /></a>
+        <HireLine locale={locale} about="project" />
       </>} />
   );
 }

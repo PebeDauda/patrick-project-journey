@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- fuld indlæsning giver browserens egen bløde overgang mellem siderne */
 import { Arrow } from "../journey-experience";
 import type { Locale } from "../types";
-import { MAIL, mailTo } from "../kontakt";
+import { mailTo } from "../kontakt";
+import HireLine from "./hire-line";
 import Klip from "./klip";
 import ShowcaseSection from "./showcase-section";
 
@@ -41,7 +42,7 @@ export default function DesignSection({ locale }: { locale: Locale }) {
       links={() => <>
         <a href="/hjemmesider">{da ? "Se alle hjemmesider" : "See all websites"}<Arrow /></a>
         <a href={mailTo(locale)}>{da ? "Skriv til mig" : "Write to me"}<Arrow /></a>
-        <p>{da ? "Vil du hyre mig? Fortæl kort om dit projekt på" : "Want to hire me? Tell me briefly about your project at"} <a href={mailTo(locale)}>{MAIL}</a></p>
+        <HireLine locale={locale} about="site" />
       </>} />
   );
 }
