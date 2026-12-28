@@ -31,11 +31,13 @@ body{background:#1d1020}
 .v4 .neural-opening{min-height:min(1050px,100svh);height:100svh;padding-block:110px 70px}
 .v4 .opening-sculpture{inset:136px 210px 64px 43%;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center}
 @media(min-width:761px){.v4 .opening-title>p{max-width:29ch}}
-[data-kredsloeb=klar] .opening-logo{visibility:hidden}
 .mind{position:relative;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
 .mind img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 [data-film=ready] .mind img{visibility:hidden}
-.opening-logo{position:absolute;bottom:9%;width:min(76%,540px);height:auto;transition:opacity .4s;filter:drop-shadow(0 10px 26px #140a18)}
+/* Stilbilledet er 3D-scenens første øjeblik (scripts/stillhjerne.mjs) og ligger præcis oven på hjernen, til den er klar. */
+.mind .hero-still{transform:scale(1.16);transition:opacity .25s}
+@media(max-width:759px){.mind .hero-still{transform:scale(1.083)}}
+[data-film=ready] .mind .hero-still{visibility:visible;opacity:0}
 
 .project-all{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:12px 4px 12px 14px;font-size:1rem;border-bottom:1px solid #d1808a}
 .tool-mark{display:grid;place-content:center;width:40px;height:40px;border:2px solid #f1e8ec;border-radius:9px;font-size:1.15rem;letter-spacing:-.03em}
@@ -88,7 +90,7 @@ body{background:#1d1020}
 
 /* Kapitlerne glider ind og ud af mørket i stedet for at blive skubbet af kanten. */
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
- .opening-title,.opening-logo{animation:film-leave linear both;animation-timeline:scroll();animation-range:4svh 62svh}
+ .opening-title{animation:film-leave linear both;animation-timeline:scroll();animation-range:4svh 62svh}
  .chapter>*,.v4-section-intro,.workshop>*{animation:film-enter linear both,film-exit linear both;animation-timeline:view();animation-range:entry 0% entry min(100%,60svh),exit 25% exit 100%}
  .about-patrick.chapter>*{animation:film-enter linear both;animation-timeline:view();animation-range:entry 0% entry min(100%,60svh)}
  .vision-pin .neural-copy{animation:film-enter linear both;animation-timeline:view();animation-range:entry 0% cover 45%}

@@ -8,6 +8,7 @@ import folds from "./folder.json";
 import { beat, clamp, pinned, ramp } from "./tid";
 
 const FOV = 40;
+const DEEP = 0.508; // hjernens størrelse i forhold til kameraets afstand på stilbilledet (scripts/stillhjerne.mjs)
 const WORD = 1.2; // så længe er ordet om at skifte (se playful-type.tsx), og så længe er hjernen om at skifte form
 const STATES = 9; // 0 frit · 1 spørgsmål · 2 skitse · 3 rigtigt billede · 4 ring · 5, 6 og 7 frit · 8 logo
 const JITTER = [16, 2.4, 0.9, 0, 5, 16, 16, 16, 0];
@@ -93,7 +94,9 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
   // ---------- Hjernen ----------
   const brain = new THREE.Group();
   brain.visible = false;
-  scene.add(brain);
+  const rig = new THREE.Group(); // hjernen og logoet om den, med fælles dybde
+  rig.add(brain);
+  scene.add(rig);
   const shared = { uSize: { value: 600 }, uSpread: { value: 0 }, uLeave: { value: 0 }, uTime: { value: 0 }, uAlpha: { value: 1 }, uDpr: { value: dpr }, uDepth: { value: 1000 }, uMorph: { value: 0 }, uForm: { value: new THREE.Vector3(1, 0, 0) }, uFrom: { value: new THREE.Vector3(1, 0, 0) }, uBlend: { value: 1 } };
   const whole = new THREE.ShaderMaterial({
     transparent: true, depthTest: true, depthWrite: true,
@@ -331,23 +334,25 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
   Promise.all([load(`/assets/hjerne/hel${suffix}.webp`), load(`/assets/hjerne/folder${suffix}.webp`), document.fonts?.load('600 80px "Journey Display"')]).then(([full, sheet]) => {
     if (!alive) return;
     whole.uniforms.uMap.value = texture(full, renderer); pieces.uniforms.uMap.value = texture(sheet, renderer); art.brain = full; whole.uniforms.uRelief.value = reliefMap(full);
-    shapes(); brain.visible = true; main.dataset.film = "ready";
+    shapes();
   }).catch(() => {});
+  // Hjernen og logoet om den vises først, når begge er klar. Så afløser de stilbilledet i ét og samme øjeblik.
+  let begun = false, settled = !at.logo;
   let orbit: ReturnType<typeof orbitLogo> | null = null;
   let solid: ReturnType<typeof solidLogo> | null = null;
-  if (at.logo) Promise.all([load("/assets/neurodevergents.png"), load("/assets/neurodevergents-3d.webp")]).then(([image, still3d]) => {
+  if (at.logo) Promise.all([load("/assets/neurodevergents.webp"), load("/assets/neurodevergents-3d.webp")]).then(([image, still3d]) => {
     if (!alive) return;
     art.logo = still3d; shapes();
     const map = texture(image, renderer), relief = reliefMap(image, 1400, 254, 9, 3), ratio = image.naturalWidth / image.naturalHeight;
     solid = solidLogo(map, relief, ratio);
     solid.mesh.visible = false;
     scene.add(solid.mesh);
+    settled = true;
     if (!at.hero) return;
     orbit = orbitLogo(map, relief, shared, ratio);
     orbit.ring.visible = false;
-    scene.add(orbit.ring);
-    main.dataset.kredsloeb = "klar";
-  }).catch(() => {});
+    rig.add(orbit.ring);
+  }).catch(() => { settled = true; });
 
   // ---------- Berøring ----------
   let px = 0, py = 0, tx = 0, ty = 0, play = 0, morph = 0, word = -1;
@@ -400,7 +405,8 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
     dust.visible = calm ? state === 1 || state === 2 : !assembled;
 
     // Hjernen: på forsiden åbner den sig, når man scroller videre. Senere samles den af støvet.
-    if (!rest) play += delta;
+    // Tiden begynder først, når hjernen kan ses. Under introen venter den i sin første stilling.
+    if (!rest && begun && !document.documentElement.classList.contains("launch-open")) play += delta;
     const front = hero && hero.bottom > -h * 0.6, box = front ? hero : mind;
     if (!box?.width) brain.visible = false;
     else {
@@ -424,8 +430,13 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
       shared.uMorph.value = morph;
       shared.uLeave.value = leave;
       shared.uAlpha.value = 1;
-      brain.visible = Boolean(art.brain) && leave < 1 && shared.uAlpha.value > 0.002 && box.bottom > -size && box.top < h + size;
+      brain.visible = Boolean(art.brain) && settled && leave < 1 && shared.uAlpha.value > 0.002 && box.bottom > -size && box.top < h + size;
     }
+    // Hver skærm ser hjernen fra sin egen vinkel. De første sekunder bruger alle stilbilledets vinkel, så skiftet ikke kan ses.
+    const same = front && brain.visible ? 1 - ramp(play, 0, 3.5) : 0;
+    rig.scale.z = 1 + ((DEEP * depth) / shared.uSize.value - 1) * same;
+    camera.position.x = brain.position.x * same; camera.position.y = brain.position.y * same;
+    camera.projectionMatrix.elements[8] = (-2 * camera.position.x) / w; camera.projectionMatrix.elements[9] = (-2 * camera.position.y) / h;
     // Logoet kredser roligt om hjernen. Det dvæler foran, hvor det kan læses, og glider hurtigere bagom.
     if (orbit) {
       const { ring, own } = orbit, leave = shared.uLeave.value;
@@ -458,6 +469,7 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
     }
     // Ét skift i samme frame. Rendererens clear fjerner også de sidste korn.
     renderer.render(scene, camera);
+    if (!begun && art.brain && settled) { begun = true; main.dataset.film = "ready"; }
     const logoMode = !ready || calm || assembled ? (live ? "levende" : "samlet") : "stov";
     if (main.dataset.logo !== logoMode) main.dataset.logo = logoMode;
   };
@@ -470,6 +482,6 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
     document.removeEventListener("visibilitychange", run); removeEventListener("pointermove", move);
     [whole.uniforms.uMap.value, whole.uniforms.uRelief.value, solid?.own.uMap.value, solid?.own.uRelief.value, pieces.uniforms.uMap.value, spotMap, tintMap].forEach((map) => map?.dispose());
     scene.traverse((item) => { const mesh = item as THREE.Mesh; mesh.geometry?.dispose(); (mesh.material as THREE.Material | undefined)?.dispose(); });
-    renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); delete main.dataset.film; delete main.dataset.logo; delete main.dataset.kredsloeb;
+    renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); delete main.dataset.film; delete main.dataset.logo;
   };
 }

@@ -23,8 +23,11 @@ export function PlayfulWord({ text: first, className = "", words }: { text: stri
   useEffect(() => {
     const el = host.current;
     if (!el) return;
+    // Et ord, der er på skærmen fra start, bliver stående. Kun ord, man ruller ned til, bliver læst frem.
+    let first = true;
     const observer = new IntersectionObserver(([entry]) => {
-      const before = visible.current;
+      const before = visible.current || (first && entry.isIntersecting);
+      first = false;
       visible.current = entry.isIntersecting;
       if (entry.isIntersecting && !before) play.current();
     }, { threshold: 0.25 });
@@ -36,7 +39,7 @@ export function PlayfulWord({ text: first, className = "", words }: { text: stri
     if (!all.includes("|")) return;
     const timer = setInterval(() => {
       const box = host.current?.getBoundingClientRect();
-      if (box && box.bottom > 0 && box.top < innerHeight && allowed(host.current)) setIndex((i) => i + 1);
+      if (box && box.bottom > 0 && box.top < innerHeight && allowed(host.current) && !document.documentElement.classList.contains("launch-open")) setIndex((i) => i + 1);
     }, HOLD);
     return () => clearInterval(timer);
   }, [all]);

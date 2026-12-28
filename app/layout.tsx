@@ -54,8 +54,11 @@ export default async function RootLayout({
   const {palette, fontPairing} = await loadDesignSettings();
 
   return (
-    <html lang="da" data-theme="dark" data-palette={palette} data-font={fontPairing}>
+    <html lang="da" suppressHydrationWarning data-theme="dark" data-palette={palette} data-font={fontPairing}>
       <body className="antialiased">
+        {/* Skrifterne hentes med det samme, så overskriften ikke først står i en forkert skrift. */}
+        <link rel="preload" as="font" type="font/ttf" href="/assets/fonts/barlow-condensed-600.ttf" crossOrigin="anonymous" />
+        <link rel="preload" as="font" type="font/ttf" href="/assets/fonts/manrope-400.ttf" crossOrigin="anonymous" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.png" type="image/png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

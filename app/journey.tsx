@@ -36,10 +36,11 @@ const ribbon = [
 export default function Journey({projects}:{projects:Record<Locale,Project[]>}) {
  const [locale,setLocale]=useLocale();const da=locale==="da";
  return <main className="v4" data-motion="running">
+ <LaunchSequence locale={locale}/>
  <Film lights={lights}/>
  <KineticNavigation locale={locale} onLocale={()=>setLocale(da?"en":"da")}/>
- <section className="neural-opening" id="top"><div className="opening-title"><OpeningHeadline locale={locale}/><p>{da?"Et levende univers af projekter, mennesker og forbindelser.":"A living universe of projects, people and connections."}</p><LaunchSequence locale={locale}/></div>
- <div className="opening-sculpture"><div className="mind" data-film="hero" aria-hidden="true"><img src="/assets/hjerne/hel-lille.webp" alt="" width="1400" height="1389" fetchPriority="high"/></div><img className="opening-logo" src="/assets/neurodevergents.png" alt="NeuroDevergents" width="4899" height="887"/></div></section>
+ <section className="neural-opening" id="top"><div className="opening-title"><OpeningHeadline locale={locale}/><p>{da?"Et levende univers af projekter, mennesker og forbindelser.":"A living universe of projects, people and connections."}</p></div>
+ <div className="opening-sculpture"><div className="mind" data-film="hero"><img className="hero-still" src="/assets/hjerne/forside.webp" srcSet="/assets/hjerne/forside-lille.webp 1000w, /assets/hjerne/forside.webp 1800w" sizes="(max-width: 760px) 100vw, 55vw" alt="NeuroDevergents" width="1800" height="1800" fetchPriority="high"/></div></div></section>
  <nav className="kinetic-ribbon" aria-label={da?"Projektgenveje":"Project shortcuts"}>
    <div>{[0,1,2,3,4,5].map(copy => (
      <div className="ribbon-group" key={copy} aria-hidden={copy > 0 || undefined}>
