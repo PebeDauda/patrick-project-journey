@@ -5,17 +5,32 @@ import { presence } from "./tid";
 
 type Light = { target: string; glow: string };
 
-/** Uden grafikkort skal processoren tegne 3D-scenen, og så hakker hele siden. Dér bliver det skarpe stilbillede stående. */
-function canPlay() {
+/** Processoren kan også tegne 3D, men så hakker hele siden. Navnet afslører det, når browseren ikke selv siger fra. */
+const SOFTWARE = "swiftshader|llvmpipe|softpipe|software|basic render";
+
+function probe(canvas: HTMLCanvasElement | OffscreenCanvas, software: string) {
+  const ask = (strict: boolean) => canvas.getContext("webgl2", { failIfMajorPerformanceCaveat: strict }) as WebGL2RenderingContext | null;
+  const gl = ask(true);
+  // Kan der slet ikke åbnes 3D her, ved vi ikke nok (ældre Safari kan det kun på selve siden).
+  if (!gl) return ask(false) ? "nej" : "ukendt";
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return new RegExp(software, "i").test(name) ? "nej" : "ja";
+}
+
+/** Uden grafikkort kan alene spørgsmålet låse siden i flere sekunder. Derfor stilles det i en baggrundstråd. */
+async function canPlay() {
+  const here = () => { try { return probe(document.createElement("canvas"), SOFTWARE) === "ja"; } catch { return false; } };
+  if (typeof Worker === "undefined" || typeof OffscreenCanvas === "undefined") return here();
+  let worker: Worker | undefined, url = "";
   try {
-    const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
-    if (!gl) return false;
-    // Nogle browsere siger ikke fra selv, men navnet afslører, at det er processoren, der tegner.
-    const info = gl.getExtension("WEBGL_debug_renderer_info");
-    const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
-    gl.getExtension("WEBGL_lose_context")?.loseContext();
-    return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
-  } catch { return false; }
+    url = URL.createObjectURL(new Blob([`let a="ukendt";try{a=(${probe})(new OffscreenCanvas(1,1),${JSON.stringify(SOFTWARE)})}catch{}postMessage(a)`], { type: "text/javascript" }));
+    const helper = worker = new Worker(url);
+    const answer = await new Promise<string>((resolve) => { helper.onmessage = (event) => resolve(event.data); helper.onerror = () => resolve("ukendt"); });
+    return answer === "ukendt" ? here() : answer === "ja";
+  } catch { return here(); }
+  finally { worker?.terminate(); URL.revokeObjectURL(url); }
 }
 
 /** Lyset og støvet bag hele siden. Hvert kapitel har sit eget lys, og de glider over i hinanden. */
@@ -40,9 +55,13 @@ export default function Film({ lights }: { lights: Light[] }) {
   useEffect(() => {
     const host = stage.current, main = host?.closest("main");
     if (!host || !main) return;
-    if (!canPlay()) { main.dataset.udenFilm = ""; return; }
     let dispose: (() => void) | undefined, gone = false;
-    import("./scene").then(({ mountFilm }) => { if (!gone) dispose = mountFilm(host, main); }).catch(() => {});
+    canPlay().then(async (yes) => {
+      if (gone) return;
+      if (!yes) { main.dataset.udenFilm = ""; return; }
+      const { mountFilm } = await import("./scene");
+      if (!gone) dispose = mountFilm(host, main);
+    }).catch(() => { main.dataset.udenFilm = ""; });
     return () => { gone = true; dispose?.(); };
   }, []);
 
