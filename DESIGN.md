@@ -41,3 +41,4 @@ Hjernen er Patricks eksisterende illustration, gjort skarp uden at ændre motive
 - «Send en impuls» er fjernet: «ligegyldig funktion».
 - I «Forbindelser» må støvhjernen og folderne aldrig ses samtidig. Folderne er hjemme, før hjernen glider over i støv.
 - **3D-logoet** (`app/film/logo3d.ts`) har tykke bogstaver og lys som logoet om hjernen. Det bruges i introen og nederst på siderne. Stillbilledet laves med `node scripts/logo3d.mjs`. Det lille logo i toppen er fladt, så det kan læses.
+- Portfolio er en hjemmeside og må ikke stå under Projekter (Patrick).
