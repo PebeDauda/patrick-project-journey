@@ -44,6 +44,7 @@ export function reliefMap(image: HTMLImageElement, W = MAP, H = MAP, round = 39,
     const i = y * W + x, o = ((H - 1 - y) * W + x) * 4;
     out[o] = half(Math.sqrt(Math.max(dome[i] * 1.9 - 0.75, 0)) * 0.894 * mask[i]);
     out[o + 1] = half(folds[i]);
+    out[o + 2] = half(Math.sqrt(Math.max(dome[i] * 1.9 - 0.75, 0)) * 0.894); // rundingen uden skarp kant, til selve formen
     out[o + 3] = half(1);
   }
   const map = new THREE.DataTexture(out, W, H, THREE.RGBAFormat, THREE.HalfFloatType);
@@ -56,7 +57,7 @@ export const reliefVertex = /* glsl */ `
   uniform sampler2D uRelief; uniform float uSize, uRise; varying vec2 vUv, vPlane;
   void main() {
     vUv = uv; vPlane = position.xy;
-    vec2 h = texture2D(uRelief, uv).rg;
+    vec2 h = texture2D(uRelief, uv).bg;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(vec3(position.xy, (h.r * .34 + h.g * .055 - .12) * uRise) * uSize, 1.);
   }`;
 

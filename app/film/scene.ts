@@ -148,7 +148,7 @@ export function mountFilm(host: HTMLElement, main: HTMLElement) {
         vec3 flight = mix(p, form.xyz * uSize, m); flight.z += sin(m * 3.1416) * uSize * (.12 + aRnd.y * .2);
         p = mix(whole, flight + vec3(turned, 0.) * uSize, step(.0001, m));
         vHome = vec2(mix(aBox.x, aBox.z, position.x), 1. - mix(aBox.w, aBox.y, position.y)); vSpin = spin + a;
-        vec2 h = texture2D(uRelief, vHome).rg;
+        vec2 h = texture2D(uRelief, vHome).bg;
         p.z += mix(h.r * .34 + h.g * .055 - .12, h.g * .055 * grown, m) * uRise * uSize;
         vUv = vec2(mix(aArt.x, aArt.z, position.x), 1. - mix(aArt.w, aArt.y, position.y));
         vGlow = pow(max(0., sin(uTime * .7 + aRnd.z * 6.3)), 10.) * .5;

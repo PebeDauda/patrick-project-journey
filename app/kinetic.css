@@ -32,7 +32,6 @@ html{scroll-padding-top:100px;scrollbar-color:#d1808a #1d1020}
 .opening-title{position:relative;z-index:2;pointer-events:none;width:55%}
 .opening-title h1{font-size:clamp(64px,8.7vw,138px);line-height:1.02;margin:0 0 28px;font-weight:400}
 .opening-title p{max-width:31ch;font-size:17px;line-height:1.7;color:#d8c4d6}
-.opening-enter{display:inline-flex;align-items:center;gap:32px;margin-top:32px;border-bottom:1px solid #d1808a;padding:12px 0;min-height:48px;font-size:13px;pointer-events:auto}
 .opening-sculpture{position:absolute;inset:100px -2vw 130px 32%;z-index:1}
 .sculpture-host,.sculpture-loading{width:100%;height:100%;position:relative;touch-action:pan-y;cursor:grab}
 .sculpture-host:active{cursor:grabbing}
@@ -101,7 +100,7 @@ html{scroll-padding-top:100px;scrollbar-color:#d1808a #1d1020}
 .footer-type:hover .arrow-icon{transform:rotate(-45deg)}
 .v4[data-motion="paused"] *, .v4[data-motion="paused"] *::before,.v4[data-motion="paused"] *::after{animation-play-state:paused!important}
 @media(max-width:1100px){.living-index{display:none}.neural-opening{padding-inline:6vw}.v4-projects,.v4 .process-experience,.v4 .neural-experience,.v4 .about-patrick{padding-left:6vw}.v4-footer{padding-left:6vw!important}.v4 .project-showcase{gap:24px;padding:24px}}
-@media(max-width:760px){.kinetic-header{height:74px;padding-inline:20px}.header-actions{gap:12px}.journey-wordmark small{display:none}.header-actions>button{font-size:9px}.header-actions .kinetic-toggle{font-size:21px;gap:10px}.neural-opening{height:auto;min-height:1000px;padding:120px 22px 270px;justify-content:flex-start}.opening-title{width:100%}.opening-title h1{font-size:64px;margin-bottom:16px}.opening-title p{font-size:14px;max-width:30ch}.opening-enter{margin-top:18px;font-size:12px}.opening-sculpture{inset:300px -10% 190px}.v4-projects{padding:64px 20px}.v4-section-intro h2{font-size:56px}.v4-section-intro p{font-size:14px}.project-jump{gap:6px}.project-jump button{padding:8px 10px;font-size:10px;gap:8px}.project-jump .arrow-icon{width:16px;flex-basis:16px}.project-sheet{position:relative;top:0;padding-bottom:24px}.v4 .project-showcase{grid-template-columns:1fr;min-height:0;gap:24px;padding:20px}.v4 .showcase-title h2{font-size:44px}.v4 .showcase-copy p{max-width:none;font-size:14px;margin:18px 0}.v4 .showcase-scene{padding:16px 8px 8px}.v4 .showcase-controls{gap:6px}.v4 .project-status{padding:24px 20px}.evidence-heading{gap:12px}.evidence-heading h3{font-size:32px}.evidence-heading select{margin-left:0;width:100%}.project-status>p{font-size:15px;min-height:180px}.v4 .process-experience,.v4 .neural-experience,.v4 .about-patrick{padding:64px 22px}.v4 .about-patrick{grid-template-columns:1fr}.v4 .process-heading h2,.v4 .neural-copy h2,.v4 .about-content h2{font-size:42px}.v4-footer{padding:48px 22px 24px!important}.v4-footer>div{font-size:10px;gap:12px}}
+@media(max-width:760px){.kinetic-header{height:74px;padding-inline:20px}.header-actions{gap:12px}.journey-wordmark small{display:none}.header-actions>button{font-size:9px}.header-actions .kinetic-toggle{font-size:21px;gap:10px}.neural-opening{height:auto;min-height:1000px;padding:120px 22px 270px;justify-content:flex-start}.opening-title{width:100%}.opening-title h1{font-size:64px;margin-bottom:16px}.opening-title p{font-size:14px;max-width:30ch}.opening-sculpture{inset:300px -10% 190px}.v4-projects{padding:64px 20px}.v4-section-intro h2{font-size:56px}.v4-section-intro p{font-size:14px}.project-jump{gap:6px}.project-jump button{padding:8px 10px;font-size:10px;gap:8px}.project-jump .arrow-icon{width:16px;flex-basis:16px}.project-sheet{position:relative;top:0;padding-bottom:24px}.v4 .project-showcase{grid-template-columns:1fr;min-height:0;gap:24px;padding:20px}.v4 .showcase-title h2{font-size:44px}.v4 .showcase-copy p{max-width:none;font-size:14px;margin:18px 0}.v4 .showcase-scene{padding:16px 8px 8px}.v4 .showcase-controls{gap:6px}.v4 .project-status{padding:24px 20px}.evidence-heading{gap:12px}.evidence-heading h3{font-size:32px}.evidence-heading select{margin-left:0;width:100%}.project-status>p{font-size:15px;min-height:180px}.v4 .process-experience,.v4 .neural-experience,.v4 .about-patrick{padding:64px 22px}.v4 .about-patrick{grid-template-columns:1fr}.v4 .process-heading h2,.v4 .neural-copy h2,.v4 .about-content h2{font-size:42px}.v4-footer{padding:48px 22px 24px!important}.v4-footer>div{font-size:10px;gap:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.footer-type,.footer-type .arrow-icon{transition:none!important}.project-sheet{position:relative;top:0}}
 
 /* Keep every project control reachable while the scroll composition moves. */
@@ -257,7 +256,6 @@ html{scroll-padding-top:100px;scrollbar-color:#d1808a #1d1020}
 .type-replay{display:inline-flex;align-items:center;gap:14px;font-size:1rem;border:0;border-bottom:1px solid #795e78;background:transparent;color:#edb2ba;min-height:44px;cursor:pointer;padding:8px 0;margin-bottom:16px}
 .type-replay>span{font-size:1.5rem}
 .v4 .opening-title>p{font-size:1.25rem;max-width:46ch;line-height:1.7}
-.v4 .opening-enter{font-size:1rem;margin-top:20px}
 
 
 
@@ -306,7 +304,7 @@ html{scroll-padding-top:100px;scrollbar-color:#d1808a #1d1020}
  .v4 .header-actions>button{font-size:.875rem}
  .v4 .neural-opening{min-height:1240px;padding-top:126px}.v4 .opening-title{width:100%}.v4 .opening-title h1{font-size:clamp(3.15rem,12vw,4.5rem)}
  .v4 .opening-title>p{font-size:1.125rem;max-width:40ch}.type-kicker{font-size:.8125rem;letter-spacing:.04em}.type-replay{margin-bottom:10px}
- .v4 .opening-enter{margin-top:12px}.v4 .opening-sculpture{inset:570px 2% 230px}
+ .v4 .opening-sculpture{inset:570px 2% 230px}
 
 
  .v4 .showcase-copy p{font-size:1.0625rem}.v4 .project-context p{font-size:1rem}.v4 .project-context li{font-size:.875rem}
@@ -469,9 +467,8 @@ html{scroll-padding-top:100px;scrollbar-color:#d1808a #1d1020}
   display:flex;align-items:center;justify-content:center;min-height:56px;
   padding-inline:clamp(24px,3.8vw,76px);color:inherit
 }
-.kinetic-ribbon a img{height:var(--mark);width:auto;max-width:none}
+.kinetic-ribbon a img{height:calc(var(--mark)*2.8);width:auto;max-width:none;margin-block:calc(var(--mark)*-.75)}
 .kinetic-ribbon picture{display:contents}
-.kinetic-ribbon a img.mark-neuro-ring{height:calc(var(--mark)*2.5);margin-block:calc(var(--mark)*-.75)}
 .kinetic-ribbon a:focus-visible{outline-offset:-3px}
 @media(prefers-reduced-motion:no-preference){
  .kinetic-ribbon>div{animation:journey-marquee 38s linear infinite}
