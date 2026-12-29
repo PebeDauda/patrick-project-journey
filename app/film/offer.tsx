@@ -1,6 +1,7 @@
 import { Arrow } from "../journey-experience";
 import { mailTo } from "../kontakt";
 import type { Locale } from "../types";
+import { Place } from "./idea-flow";
 
 // Procenten er Patricks egen (29.12.2026). Skriv aldrig priser i kroner, de varierer efter projekt og aftales direkte.
 const text = {
@@ -18,7 +19,13 @@ const text = {
   },
 };
 
-/** Tilbuddet: hjernen vokser ud af browservinduet, mens man ruller ned til prisen. */
+/** Figurerne laves med scripts/prisskilt-3d.mjs. Alle fire har samme udsnit, så de passer sammen. */
+const Part = ({ name }: { name: string }) => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img className={name} src={`/assets/pris/${name}.webp`} alt="" width="1600" height="1600" loading="lazy" decoding="async" />
+);
+
+/** Tilbuddet: prisskiltet hænger foran hjemmesiden, og saksen klipper prisen over, mens man ruller. */
 export default function Offer({ locale }: { locale: Locale }) {
   const t = text[locale];
   return <section className="offer" id="pris" aria-labelledby="pris-title">
@@ -29,9 +36,10 @@ export default function Offer({ locale }: { locale: Locale }) {
       <a className="offer-act" href={mailTo(locale, "project")}>{t.act}<Arrow /></a>
     </div>
     <div className="offer-scene" aria-hidden="true">
-      <div className="offer-window"><div><i /><i /><i /><b /></div></div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/assets/hjerne/hel-lille.webp" srcSet="/assets/hjerne/hel-lille.webp 1400w, /assets/hjerne/hel.webp 2800w" sizes="(max-width: 900px) 74vw, 36vw" alt="" width="1400" height="1389" loading="lazy" decoding="async" />
+      <div className="offer-window"><div><i /><i /><i /><b /></div><Place /></div>
+      <Part name="saks-under" />
+      <div className="offer-tag"><Part name="skilt-bund" /><Part name="skilt-top" /></div>
+      <Part name="saks-over" />
     </div>
   </section>;
 }

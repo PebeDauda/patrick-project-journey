@@ -20,7 +20,7 @@ const blocks = ["hero", "title", "line", "button", "photo", "one", "two", "three
 const walkers = ["#fbf4ea", "#f3b1bd", "#ffd9a0", "#fbf4ea", "#e98aa8", "#f3b1bd", "#ffd9a0"];
 
 /** Skitsens bjerge og sol er blevet til et sted: idéen lyser på toppen, og folk finder vej. Samme billede på skærm og telefon. */
-function Place({ phone = false }: { phone?: boolean }) {
+export function Place({ phone = false }: { phone?: boolean }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   return <svg className={phone ? "flow-place" : "flow-place flow-live"} viewBox={phone ? "366 0 185 400" : "0 0 640 400"} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
