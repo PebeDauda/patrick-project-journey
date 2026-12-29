@@ -4,6 +4,7 @@ import DesignSection from "./film/design-section";
 import ProjectsSection from "./film/projects-section";
 import ProcessFilm from "./film/process-film";
 import {useLocale} from "./use-locale";
+import Offer from "./film/offer";
 import Pitch from "./film/pitch";
 import {OpeningHeadline} from "./playful-type";
 import ToolsCloud from "./tools-cloud";
@@ -22,6 +23,7 @@ const lights=[
  {target:"#process",glow:"radial-gradient(ellipse 58% 62% at 70% 48%,#6d4650 0,#3a2234 50%,transparent 84%)"},
  {target:"#vision",glow:"radial-gradient(ellipse 60% 70% at 70% 50%,#662b57 0,#351a3d 50%,transparent 84%)"},
  {target:"#about",glow:"radial-gradient(ellipse 60% 75% at 20% 50%,#52304a 0,transparent 80%)"},
+ {target:"#pris",glow:"radial-gradient(ellipse 60% 75% at 74% 52%,#7a3558 0,#43203f 50%,transparent 85%)"},
  {target:"#slut",glow:"radial-gradient(ellipse 80% 60% at 50% 100%,#54294c 0,transparent 80%)"},
 ];
 
@@ -53,6 +55,7 @@ export default function Journey({projects}:{projects:Record<Locale,Project[]>}) 
    ))}</div>
  </nav>
  <DesignSection locale={locale}/>
+ <Offer locale={locale}/>
 
  <ProjectsSection locale={locale} projects={projects[locale]}/>
  <ToolsCloud locale={locale}/>

@@ -1,11 +1,12 @@
 # Project Journey · status
 
-**Næste handling:** Patrick slår selv opslaget op (LinkedIn eller Facebook). Tekster og billeder på dansk og engelsk ligger i hans mappe NEURODEVERGENTS, `Opslag-hjemmesider/`. Procenten 40 til 60 skal kunne dokumenteres.
+**Næste handling:** Patrick ser tilbuddet på forsiden igennem (https://neurodevergents.pages.dev/#pris) og finder et par sammenlignelige priser, så 40 til 60 % kan dokumenteres. Tekster og billeder til et opslag på sociale medier ligger klar i NEURODEVERGENTS, `Opslag-hjemmesider/`, men skal ikke slås op endnu.
 
 ## Senest, natten til 29.12.2026 (udgivet, kontrolleret og på GitHub til og med 3737119)
 - **Salgstalen** er én fortælling uden eksempler på arbejde og fylder præcis én skærm på computer med kontakt i bunden (`--h` i `film.css`). De fire grunde handler om flere besøg og kunder, uden tal og garantier.
 - **Hjemmesider:** hel skærm inden for kanten, topbjælke i scenens farve, ny intro, og Patricks rækkefølge fra `content/websites.json`.
 - **SiteOne-rapporten 29.12. kl. 00.09:** intet alvorligt. De tre små ting er rettet og udgivet: egen 404-side, `robots.txt` med sitemap, rækkefølgen i beskrivelsen af `/hjemmesider`.
+- **Tilbuddet på forsiden** (`app/film/offer.tsx`): 40 til 60 % billigere, DA og EN, lige efter Hjemmesidedesign. Hjernen vokser ud af browservinduet ved scroll.
 - **Portfolio opdateret (udgivet, Worker 2a4a6cfb):** ny adresse https://patrickbennett.pages.dev/, fire nye klip på dansk, ny tekst og mørkerød scene. «Næste skridt» er valgfrit i `content/websites.json` og er fjernet for Portfolio.
 - **PageSpeed 29.12. kl. 00.27, Googles egen måling:** computer 100, mobil 97, øvrige kategorier 100 (mobil før: 56). Resterende forslag er mindre billeder, som er valgt fra, fordi de skal være skarpe på Patricks skærm.
 - **PageSpeed-rettelser (udgivet, Worker 31acbc25):** 3D kun med grafikkort, spurgt i en baggrundstråd. Uden grafikkort vises stilbilleder. Logobåndet er AVIF (3,5 til 0,94 MB). Målt lokalt uden grafikkort, før og efter: computer 60 og 62, mobil 52 og 57, vægt 5,7 og 2,1 til 2,3 MB, øvrige kategorier 100. Blokeringstiden er stadig høj lokalt (3 og 9,7 sekunder), men sporet viser intet langt stop i sidens egen kode.
