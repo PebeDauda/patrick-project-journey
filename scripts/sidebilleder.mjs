@@ -12,7 +12,7 @@ await Promise.all(process.argv.slice(2).map(async arg => {
   const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: 'da-DK' })).newPage();
   const res = await page.goto(url, { waitUntil: 'load' }); console.log(id, res.status(), await page.title());
   // Dansk udgave, hvis siden har en sprogknap, og ingen mailadresse i billedet.
-  await page.getByText('DK', { exact: true }).first().click({ timeout: 2500 }).catch(() => {});
+  if (await page.evaluate(() => document.documentElement.lang.slice(0, 2)) !== 'da') await page.getByText('DK', { exact: true }).first().click({ timeout: 2500 }).catch(() => {});
   await page.waitForTimeout(7000);
   const height = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
   let y = 0, n = 0;

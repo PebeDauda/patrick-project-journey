@@ -38,9 +38,8 @@
     "index": "04",
     "name": "Portfolio",
     "state": "live",
-    "url": "https://patrick-bennett-portfolio.ppbb94.workers.dev",
-    "text": "Min portfolio med cases fra events, branding og kommercielle projekter. Findes på dansk og engelsk.",
-    "next": "Sikkerhedsgennemgang af siden.",
+    "url": "https://patrickbennett.pages.dev/",
+    "text": "Min portfolio, fortalt som en film. Hvert kapitel har sit eget lys og sin egen scene, fra events og branding til digitale produkter. Findes på dansk og engelsk.",
     "link": "Åbn siden"
   },
   {
@@ -104,9 +103,8 @@
     "index": "04",
     "name": "Portfolio",
     "state": "live",
-    "url": "https://patrick-bennett-portfolio.ppbb94.workers.dev",
-    "text": "My portfolio, with cases from events, branding and commercial projects. Available in Danish and English.",
-    "next": "A security review of the site.",
+    "url": "https://patrickbennett.pages.dev/",
+    "text": "My portfolio, told as a film. Every chapter has its own light and its own scene, from events and branding to digital products. Available in Danish and English.",
     "link": "Open the site"
   },
   {

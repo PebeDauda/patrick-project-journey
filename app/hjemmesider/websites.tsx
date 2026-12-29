@@ -19,7 +19,7 @@ export type Website = {
   state: "live" | "building";
   url: string;
   text: string;
-  next: string;
+  next?: string;
   link: string;
   /** Skærmbilleder fra Sanity. Uden dem bruges de lokale i public/assets/sider/. */
   screenshots?: string[] | null;
@@ -51,7 +51,7 @@ const lights: Record<string, string> = {
   teamnord: "radial-gradient(ellipse 75% 80% at 72% 50%,#17418f 0,#0a1c4c 55%,#070f2c 100%)",
   neuro: "radial-gradient(ellipse 75% 80% at 72% 50%,#7a4a78 0,#3a1c44 55%,#1f0f28 100%)",
   wobs: "radial-gradient(ellipse 75% 80% at 72% 50%,#7a3f52 0,#3a1d36 55%,#1d1020 100%)",
-  portfolio: "radial-gradient(ellipse 75% 80% at 72% 50%,#3d3b37 0,#191817 55%,#0e0e0d 100%)",
+  portfolio: "radial-gradient(ellipse 75% 80% at 72% 50%,#5a2418 0,#210d0c 55%,#0c0808 100%)",
   "project-journey": "radial-gradient(ellipse 75% 80% at 72% 50%,#5c2c55 0,#301a38 55%,#1d1020 100%)",
 };
 
@@ -126,7 +126,7 @@ export default function Websites({ websites }: { websites: Record<Locale, Websit
                 <p className="site-state" data-state={site.state}><i />{t[site.state]}</p>
                 <h2 id={`${site.id}-navn`}>{site.name}</h2>
                 <p>{site.text}</p>
-                <p className="site-next">{t.next}: {site.next}</p>
+                {site.next && <p className="site-next">{t.next}: {site.next}</p>}
                 <a className="site-link" href={site.url} {...(outside ? { target: "_blank", rel: "noopener" } : {})}>{site.link}<Arrow /></a>
               </div>
               <div className="site-window">

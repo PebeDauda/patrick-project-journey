@@ -59,6 +59,6 @@ export default function Journey({projects}:{projects:Record<Locale,Project[]>}) 
  <ProcessFilm locale={locale}/>
  <NeuralExperience locale={locale}/>
  <AboutPatrick locale={locale}/>
- <footer className="v4-footer" id="slut"><Pitch locale={locale}/><div><span className="footer-brand"><img src="/assets/neurodevergents-lille.webp" alt="NeuroDevergents" width="960" height="174" loading="lazy"/>Patrick Bennett · 2026</span><ContactLinks locale={locale} /><a href="https://patrick-bennett-portfolio.ppbb94.workers.dev/" target="_blank" rel="noreferrer">{da?"Se min portfolio":"See my portfolio"}<Arrow/></a></div></footer>
+ <footer className="v4-footer" id="slut"><Pitch locale={locale}/><div><span className="footer-brand"><img src="/assets/neurodevergents-lille.webp" alt="NeuroDevergents" width="960" height="174" loading="lazy"/>Patrick Bennett · 2026</span><ContactLinks locale={locale} /><a href="https://patrickbennett.pages.dev/" target="_blank" rel="noreferrer">{da?"Se min portfolio":"See my portfolio"}<Arrow/></a></div></footer>
  </main>;
 }

@@ -12,7 +12,7 @@ for (const arg of process.argv.slice(2)) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'da-DK' });
   await context.addInitScript(() => { try { sessionStorage.setItem('journey-launch-v18', 'seen'); } catch {} });
   const page = await context.newPage(); await page.goto(url, { waitUntil: 'load' });
-  await page.getByText('DK', { exact: true }).first().click({ timeout: 1500 }).catch(() => {});
+  if (await page.evaluate(() => document.documentElement.lang.slice(0, 2)) !== 'da') await page.getByText('DK', { exact: true }).first().click({ timeout: 1500 }).catch(() => {});
   await page.waitForTimeout(6000);
   const cdp = await context.newCDPSession(page); let shots = null, tmp = '';
   cdp.on('Page.screencastFrame', ({ data, metadata, sessionId }) => { cdp.send('Page.screencastFrameAck', { sessionId }).catch(() => {}); if (shots) { const f = path.join(tmp, `${shots.length}.jpg`); fs.writeFileSync(f, Buffer.from(data, 'base64')); shots.push([f, metadata.timestamp]); } });
